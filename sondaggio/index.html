@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corso Claude: sondaggio</title>
+<meta name="description" content="Un nome e sette domande da un tocco, per preparare il corso su Claude di mercoledì 16 dicembre 2026.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FAF7F2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FC4F3F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --canvas:#FAF7F2;
+  --surface:#FFFFFF;
+  --ink:#2E204D;
+  --ink-hover:#3F2D66;
+  --muted:#6A6280;
+  --line:#E8E4DE;
+  --hair:#EFEBF4;
+  --line-strong:#948BA0;
+  --coral:#FC4F3F;
+  --purple:#5B35F2;
+  --on-ink:#FAF7F2;
+  --on-ink-soft:rgba(250,247,242,.8);
+  --on-ink-line:rgba(250,247,242,.3);
+  --error-fg:#8E271D;
+  --error-bg:#FFF0EE;
+  --r-card:12px;
+  --r-control:6px;
+  --shadow-card:0 0 0 1px rgba(46,32,77,.12),0 1px 2px rgba(46,32,77,.06),0 8px 22px -12px rgba(46,32,77,.22);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-ui:cubic-bezier(.2,0,0,1);
+  --font-display:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;background:var(--canvas);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-width:320px;overflow-x:hidden;background:var(--canvas);color:var(--ink);font:400 16px/1.55 var(--font-body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+::selection{color:var(--ink);background:#D5D5FF}
+:where(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.trap{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
+.noscript{margin:0;padding:12px 18px;background:var(--ink);color:var(--on-ink);font-size:14px;line-height:1.5}
+
+/* ---------- Page, shell, top bar ---------- */
+.page{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+.shell{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr;max-width:516px;min-height:100vh;min-height:100svh;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.bar{display:flex;align-items:center;height:56px}
+.back{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 14px 0 0;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px rgba(46,32,77,.12);cursor:pointer;-webkit-appearance:none;appearance:none;transition:opacity .2s var(--ease-ui),transform .2s var(--ease-ui),visibility 0s}
+.back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.back:active{transform:scale(.96)}
+.back:disabled{opacity:.5;cursor:default;transform:none}
+.bar[data-screen="welcome"] .back{opacity:0;visibility:hidden;transform:scale(.9);transition:opacity .2s var(--ease-ui),transform .2s var(--ease-ui),visibility 0s .2s}
+.steps{display:flex;align-items:center;gap:7px;transition:transform .32s var(--ease-out)}
+.bar[data-screen="welcome"] .steps{transform:translateX(-58px)}
+
+/* ---------- Dot grid: outlined until it counts, coral when it does ---------- */
+.dot{position:relative;flex:0 0 auto;display:block;width:12px;height:12px;border:1.5px solid var(--coral);border-radius:50%;transition:box-shadow .15s var(--ease-ui)}
+.dot i{position:absolute;top:-1.5px;right:-1.5px;bottom:-1.5px;left:-1.5px;border-radius:50%;background:var(--coral);opacity:0}
+.dot.is-on i{opacity:1}
+.dot.is-current{box-shadow:0 0 0 4px rgba(252,79,63,.18)}
+.dot--lg{width:14px;height:14px}
+
+/* ---------- Orbit: one thin arc cut by the frame, one coral dot that rides it ---------- */
+.orbit{position:absolute;z-index:0;top:-88px;right:-80px;width:200px;height:200px;border:1px solid rgba(46,32,77,.26);border-radius:50%;pointer-events:none}
+.orbit__arm{position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;transform:rotate(var(--angle,178deg))}
+.orbit__dot{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--coral)}
+
+/* ---------- Screens ---------- */
+.stage{display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
+.screen{grid-area:1 / 1;min-width:0;padding-top:20px}
+.screen--top{align-self:start}
+.screen--bottom{align-self:end}
+.pill{display:inline-block;vertical-align:top;margin:0;padding:4px 12px;border-radius:999px;background:var(--purple);color:#fff;font:600 14px/20px var(--font-body);white-space:nowrap}
+.title{margin:12px 0 0;color:var(--ink);font:500 34px/1.16 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
+.title:focus{outline:none}
+.title--q{line-height:1.2}
+.title--small{font-size:26px;line-height:1.25;letter-spacing:-.025em}
+.coral{color:var(--coral)}
+.mask{display:block;overflow:hidden;padding:.15em .15em .25em;margin:-.15em -.15em -.25em}
+.mask__in{display:block}
+.lead{margin:12px 0 0;color:var(--ink);font-size:16px;line-height:1.55}
+
+/* ---------- Fields and buttons ---------- */
+.form{margin:24px 0 0}
+.field-label{display:block;margin:0 0 8px;color:var(--ink);font:500 20px/1.3 var(--font-display);letter-spacing:-.015em}
+.field{display:block;width:100%;min-height:52px;margin:0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--r-control);background:var(--surface);color:var(--ink);font:400 16px/1.4 var(--font-body);caret-color:var(--purple);-webkit-appearance:none;appearance:none;transition:border-color .15s var(--ease-ui),box-shadow .15s var(--ease-ui)}
+.field::placeholder{color:var(--muted);opacity:1}
+.field:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 1px var(--purple),0 0 0 4px rgba(91,53,242,.16)}
+.btn-wrap{margin-top:12px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:0 20px;border:1px solid transparent;border-radius:var(--r-control);font:600 16px/20px var(--font-body);cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color .15s var(--ease-ui),opacity .15s var(--ease-ui),transform .12s var(--ease-ui)}
+.btn--primary{background:var(--ink);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn__in{position:relative;display:inline-block;vertical-align:top}
+.spinner{position:absolute;top:50%;right:100%;width:16px;height:16px;margin:-8px 10px 0 0;opacity:0;transition:opacity .2s var(--ease-ui)}
+.spinner svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-dasharray:12 30;animation:spin .8s linear infinite}
+.btn.is-waiting .spinner{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.roll{position:relative;display:inline-block;vertical-align:top;-webkit-clip-path:inset(0 -240px);clip-path:inset(0 -240px)}
+.roll__now{display:inline-block;white-space:nowrap}
+.roll__old{position:absolute;top:0;right:0;left:0;display:flex;justify-content:center;white-space:nowrap;pointer-events:none}
+.privacy,.foot{margin:16px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.foot{margin-top:12px}
+.error{margin:16px 0 0;padding:12px 14px;border-radius:var(--r-card);background:var(--error-bg);color:var(--error-fg);font-size:14px;line-height:1.5}
+.error:empty{display:none}
+
+/* ---------- Answers ---------- */
+.choices{display:grid;gap:10px;margin-top:20px}
+.choice{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:56px;margin:0;padding:12px 16px;border:0;border-radius:var(--r-card);background:var(--surface);color:var(--ink);font:500 16px/1.35 var(--font-body);text-align:left;box-shadow:var(--shadow-card);cursor:pointer;-webkit-appearance:none;appearance:none;transition:box-shadow .15s var(--ease-ui),opacity .15s var(--ease-ui),transform .12s var(--ease-ui)}
+button.choice:active{transform:scale(.98)}
+.choice.is-on{box-shadow:0 0 0 2px var(--ink)}
+.choices.is-locked .choice:not(.is-on){opacity:.5}
+.is-sending .choice{pointer-events:none}
+.choice__label{flex:1 1 auto;min-width:0}
+.choice__dot{position:relative;flex:0 0 auto;display:block;width:22px;height:22px;border:1.5px solid var(--line-strong);border-radius:50%;transition:border-color .15s var(--ease-ui)}
+.choice.is-on .choice__dot{border-color:var(--coral)}
+.choice__fill{position:absolute;top:-1.5px;right:-1.5px;bottom:-1.5px;left:-1.5px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--coral);opacity:0}
+.choice.is-on .choice__fill{opacity:1}
+.choice__fill svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.choice--field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:4px;padding-bottom:14px;cursor:text}
+.choice--field .choice__label{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.choice__input{grid-column:1 / -1;display:block;width:100%;min-height:44px;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;background:transparent;color:var(--ink);font:400 16px/1.4 var(--font-body);caret-color:var(--purple);-webkit-appearance:none;appearance:none;transition:border-color .15s var(--ease-ui),box-shadow .15s var(--ease-ui)}
+.choice__input:focus{outline:none;border-bottom-color:var(--purple);box-shadow:0 1px 0 var(--purple)}
+
+/* ---------- Result: the arrival surface ---------- */
+.result{position:relative;z-index:2;min-height:100vh;min-height:100svh;background:var(--canvas)}
+.result.is-arriving{position:absolute;top:0;right:0;left:0;z-index:5;will-change:transform}
+.band{position:relative;overflow:hidden;background:var(--ink);color:var(--on-ink)}
+.band .orbit{border-color:var(--on-ink-line)}
+.band :focus-visible{outline-color:var(--on-ink)}
+.band__in{position:relative;z-index:1;max-width:516px;margin:0 auto;padding:max(36px,calc(env(safe-area-inset-top) + 24px)) max(18px,env(safe-area-inset-right)) 36px max(18px,env(safe-area-inset-left))}
+.band__status{max-width:calc(100% - 112px);margin:0;color:var(--on-ink-soft);font:500 16px/1.4 var(--font-body);overflow-wrap:anywhere}
+.band__word{margin:60px 0 0;color:var(--on-ink);font:500 clamp(40px,12.5vw,64px)/1 var(--font-display);letter-spacing:-.04em;white-space:nowrap}
+.band__word:focus{outline:none}
+.letter{display:inline-block}
+.band__line{max-width:34ch;margin:14px 0 0;color:var(--on-ink-soft);font-size:16px;line-height:1.55}
+.scale{display:flex;gap:clamp(12px,5vw,20px);margin:28px 0 0}
+.scale__group{flex:0 0 auto}
+.scale__name{width:0;margin:0 0 8px;color:var(--on-ink-soft);font-size:14px;line-height:1.4;white-space:nowrap}
+.scale__group.is-reached .scale__name{color:var(--on-ink);font-weight:600}
+.scale__dots{display:flex;gap:6px}
+.after{max-width:516px;margin:0 auto;padding:28px max(18px,env(safe-area-inset-right)) max(36px,calc(env(safe-area-inset-bottom) + 20px)) max(18px,env(safe-area-inset-left))}
+.h2{margin:12px 0 16px;color:var(--ink);font:500 24px/1.2 var(--font-display);letter-spacing:-.025em;text-wrap:balance}
+.card{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.prep{margin:0;padding:2px 16px;list-style:none}
+.prep li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--hair);line-height:1.5}
+.prep li:first-child{border-top:0}
+.icon{display:block;width:24px;height:24px;fill:none;stroke:var(--coral);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.nudge{margin:16px 0 0;padding:16px}
+.nudge__lead{display:block;margin:0 0 4px;font-weight:600}
+.nudge p{margin:0}
+.closing{margin:24px 0 0}
+.closing + .closing{margin-top:8px}
+
+/* ---------- Narrow phones, laptops, pointers, reduced motion ---------- */
+@media (max-width:379px){
+  .title{font-size:30px}
+  .title--small{font-size:24px}
+}
+@media (max-width:359px){
+  .scale{gap:10px}
+  .scale__dots{gap:5px}
+  .dot--lg{width:12px;height:12px}
+  .scale__group:not(.is-reached) .scale__name{visibility:hidden}
+}
+@media (min-width:560px){
+  .shell{padding-top:10vh}
+  .screen--bottom{align-self:start}
+}
+@media (hover:hover) and (pointer:fine){
+  .btn--primary:hover:not(:disabled){background:var(--ink-hover)}
+  .back:hover:not(:disabled){box-shadow:0 0 0 1px rgba(91,53,242,.5)}
+  button.choice:hover,.choice--field:hover{box-shadow:0 0 0 1px #B7A4CC,0 3px 10px rgba(46,32,77,.08)}
+  .choice.is-on:hover{box-shadow:0 0 0 2px var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;scroll-behavior:auto !important}
+  .spinner svg{animation:none !important}
+}
+</style>
+</head>
+<body>
+<noscript><p class="noscript">Questa pagina ha bisogno di JavaScript. Scrivi le risposte a Dan su WhatsApp.</p></noscript>
+
+<div class="page" id="page">
+  <div class="orbit" id="orbit" aria-hidden="true"><div class="orbit__arm" id="orbit-arm"><i class="orbit__dot"></i></div></div>
+
+  <div class="shell" id="shell">
+    <header class="bar" id="bar" data-screen="welcome">
+      <button class="back" id="back" type="button" aria-label="Indietro" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="steps" id="steps" aria-hidden="true"></div>
+    </header>
+
+    <main class="stage">
+
+      <!-- ===== welcome and name ===== -->
+      <section class="screen screen--top" id="s-welcome" aria-labelledby="welcome-title">
+        <p class="pill" data-rise>Corso Claude</p>
+        <h1 class="title" id="welcome-title" tabindex="-1"><span class="mask"><span class="mask__in">Prima di costruire, <span class="coral">da dove parti?</span></span></span></h1>
+        <p class="lead" data-rise>Un nome e sette domande da un tocco. Due minuti: servono a Dan per tarare il corso di mercoledì 16 dicembre 2026 e formare le coppie.</p>
+        <form class="form" id="name-form" novalidate>
+          <label class="field-label" id="name-label" for="name" data-rise>Chi sei?</label>
+          <input class="field" id="name" name="nome" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="40" placeholder="Nome" data-rise>
+          <div class="btn-wrap" data-rise><button class="btn btn--primary" id="start" type="submit" disabled>Si parte</button></div>
+        </form>
+        <p class="privacy" data-rise>Le risposte arrivano solo a Dan e servono a preparare il corso del 16 dicembre 2026. Stanno in un database in Europa e vengono cancellate dopo il corso. Per toglierle prima, scrivi a Dan.</p>
+      </section>
+
+      <!-- ===== questions: title and answers are drawn from SURVEY in the script ===== -->
+      <section class="screen screen--bottom" id="s-question" hidden>
+        <p class="pill" id="count" aria-hidden="true">Domanda <span class="roll" id="count-n"><span class="roll__now">1</span></span> di <span id="count-of">7</span></p>
+        <p class="sr-only" id="count-live" aria-live="polite"></p>
+        <div class="qbody" id="qbody"></div>
+      </section>
+
+      <!-- ===== shared word: shown only when the server asks for one ===== -->
+      <section class="screen screen--top" id="s-word" aria-labelledby="word-title" hidden>
+        <p class="pill" data-rise>Ultimo passo</p>
+        <h1 class="title" id="word-title" tabindex="-1"><span class="mask"><span class="mask__in">Parola d'ordine?</span></span></h1>
+        <p class="lead" id="word-lead" data-rise>È nel messaggio di Dan su WhatsApp.</p>
+        <form class="form" id="word-form" novalidate>
+          <input class="field" id="word" name="parola" type="text" aria-labelledby="word-title" aria-describedby="word-lead" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" data-rise>
+          <div class="btn-wrap" data-rise><button class="btn btn--primary" id="word-send" type="submit" disabled><span class="btn__in"><span class="spinner" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/></svg></span><span class="roll" id="word-send-label"><span class="roll__now">Entra e invia</span></span></span></button></div>
+          <div class="error" id="word-error"></div>
+        </form>
+      </section>
+
+    </main>
+
+    <div class="trap" aria-hidden="true" inert><label for="sito">Lascia vuoto questo campo</label><input id="sito" name="sito" type="text" tabindex="-1" autocomplete="off"></div>
+  </div>
+
+  <!-- ===== result ===== -->
+  <main class="result" id="result" hidden>
+    <section class="band" aria-labelledby="level-word">
+      <div class="orbit" aria-hidden="true"><div class="orbit__arm" id="band-arm"><i class="orbit__dot"></i></div></div>
+      <div class="band__in">
+        <p class="band__status" id="result-status">Fatto, <span id="result-name"></span>.</p>
+        <h1 class="band__word" id="level-word" tabindex="-1"><span class="mask"><span class="letters" id="level-letters" aria-hidden="true"></span></span></h1>
+        <p class="band__line" id="level-line"></p>
+        <div class="scale" id="scale" role="img"></div>
+      </div>
+    </section>
+    <section class="after" id="after" aria-labelledby="prep-title">
+      <p class="pill" data-rise>Prima del corso</p>
+      <h2 class="h2" id="prep-title" data-rise>Da preparare per la chiamata</h2>
+      <ul class="prep card" data-rise>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+          <span>Claude con un piano a pagamento (basta Pro) e l'app desktop installata</span>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2"/><circle cx="7" cy="18.5" r="2"/><circle cx="17" cy="8.5" r="2"/><path d="M7 7.5v9M17 10.5v.5a4 4 0 0 1-4 4H7"/></svg>
+          <span>Un account GitHub</span>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5a4 4 0 0 1-.7-7.94 5.5 5.5 0 0 1 10.55-1.2A4.6 4.6 0 0 1 17 18.5z"/></svg>
+          <span>Un account Cloudflare</span>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"/></svg>
+          <span>Un account Supabase</span>
+        </li>
+      </ul>
+      <div class="nudge card" id="nudge" data-rise hidden>
+        <strong class="nudge__lead">Una cosa prima.</strong>
+        <p>Per il corso serve un computer dove puoi installare app e usare i tuoi account: fattene prestare uno o fai coppia con qualcuno.</p>
+      </div>
+      <p class="closing" data-rise>Ci vediamo mercoledì 16 dicembre 2026, dalle 15:00 alle 17:00 a Londra (dalle 16:00 alle 18:00 in Italia).</p>
+      <p class="closing" data-rise>I dettagli arrivano nel gruppo prima del 16 dicembre.</p>
+    </section>
+  </main>
+
+  <div class="sr-only" id="alerts" role="alert"></div>
+</div>
+
+<template id="tpl-choice-dot"><span class="choice__dot" aria-hidden="true"><span class="choice__fill"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></span></template>
+<template id="tpl-send"><button class="btn btn--primary" type="button"><span class="btn__in"><span class="spinner" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/></svg></span><span class="roll"><span class="roll__now"></span></span></span></button></template>
+
+<script>
+const ENDPOINT = "https://rkuumbfnngunmxaigbnf.supabase.co/functions/v1/formazione-sondaggio";
+
+// Text of record (PLAN.md section 7) and everything the server validates.
+// Kept as strict JSON (double quotes, no trailing commas, no expressions) so the
+// parity test can cut this object out of the file and parse it without running the page.
+const SURVEY = {
+  "name": { "key": "nome", "title": "Chi sei?", "placeholder": "Nome", "maxLength": 40 },
+  "questions": [
+    {
+      "key": "claude",
+      "title": "Tu e Claude?",
+      "scores": true,
+      "options": ["Mai visti", "Ci sentiamo ogni tanto", "Tutti i giorni", "Senza non lavoro"]
+    },
+    {
+      "key": "computer",
+      "title": "Hai un tuo computer non di lavoro?",
+      "scores": false,
+      "options": ["Sì, un Mac", "Sì, un PC Windows", "No, solo quello del lavoro", "No, solo il telefono"],
+      "codes": ["mac", "windows", "solo_lavoro", "solo_telefono"]
+    },
+    {
+      "key": "connettori",
+      "title": "Connettori?",
+      "scores": true,
+      "options": ["Mai sentiti", "So cosa sono", "Ne uso un paio", "Mi gestiscono la vita"]
+    },
+    {
+      "key": "artifact",
+      "title": "Artifact?",
+      "scores": true,
+      "options": ["Mai visto uno", "Ne ho fatto uno per sbaglio", "Li faccio apposta", "Li mando in giro"]
+    },
+    {
+      "key": "github",
+      "title": "GitHub?",
+      "scores": true,
+      "options": ["Parli ostrogoto", "So cos'è", "Ho un account, da qualche parte", "Ci pubblico codice"]
+    },
+    {
+      "key": "cloud",
+      "title": "Cloud computing?",
+      "scores": true,
+      "options": ["È dove stanno le mie foto", "So cos'è", "Ho usato Supabase o simili", "Ho roba in produzione"]
+    },
+    {
+      "key": "obiettivo",
+      "title": "Con cosa vuoi uscire dal corso?",
+      "scores": false,
+      "options": ["Voglio saper creare un mio agente", "Voglio creare un sito e pubblicarlo", "Voglio creare una mia applicazione tipo Todoist", "Altro (una riga)"],
+      "codes": ["agente", "sito", "app", "altro"],
+      "freeText": { "key": "obiettivo_altro", "code": "altro", "maxLength": 140 }
+    }
+  ],
+  "levels": [
+    { "code": "esploratore", "name": "Esploratore", "upTo": 4, "line": "Perfetto così. Si parte dalla mappa ed esci comunque con un'app viva su un link." },
+    { "code": "smanettone", "name": "Smanettone", "upTo": 10, "line": "I pezzi li conosci. Al corso li colleghiamo." },
+    { "code": "costruttore", "name": "Costruttore", "upTo": 15, "line": "Qui si fa sul serio. Aspettati missioni bonus e qualcuno da aiutare." }
+  ],
+  "nudge": { "key": "computer", "codes": ["solo_lavoro", "solo_telefono"] },
+  "word": { "key": "parola" },
+  "trap": { "key": "sito" }
+};
+
+(function () {
+  "use strict";
+
+  const EASE_OUT = "cubic-bezier(.16,1,.3,1)";
+  const EASE_IN = "cubic-bezier(.7,0,.84,0)";
+  const EASE_UI = "cubic-bezier(.2,0,0,1)";
+  const EASE_FULL = "cubic-bezier(.33,1,.68,1)";
+  const HOLD_MS = 280;
+  const TAP_GUARD_MS = 350;
+  const SPINNER_AFTER_MS = 400;
+  const TIMEOUT_MS = 12000;
+  const WORD_MAX = 80;
+
+  // The orbit dot starts low on the right and climbs clockwise. Name and answers
+  // share the first stretch; the last stretch is kept for the confirmed send.
+  const ORBIT_START = 178;
+  const ORBIT_END = 272;
+  const ORBIT_ANSWERS_SHARE = 0.45;
+
+  const TEXT = {
+    send: "Invia le risposte",
+    sendWord: "Entra e invia",
+    sending: "Invio in corso",
+    retry: "Riprova",
+    reload: "Ricarica la pagina",
+    sendFoot: "Le risposte arrivano solo a Dan.",
+    sent: "Risposte inviate.",
+    chosen: "Scelta: ",
+    countLead: "Domanda ",
+    countJoin: " di ",
+    scaleLead: "Il tuo livello: ",
+    errors: {
+      dati: "Qualcosa non torna nelle risposte. Ricarica la pagina e riprova.",
+      troppe: "Troppe risposte in poco tempo. Riprova tra un'ora.",
+      rete: "Non è partita. Controlla la connessione e riprova.",
+      parola: "Non è quella. Controlla il messaggio."
+    }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    orbit: $("orbit"),
+    orbitArm: $("orbit-arm"),
+    shell: $("shell"),
+    bar: $("bar"),
+    back: $("back"),
+    steps: $("steps"),
+    count: $("count"),
+    countN: $("count-n"),
+    countOf: $("count-of"),
+    countLive: $("count-live"),
+    qbody: $("qbody"),
+    nameForm: $("name-form"),
+    nameLabel: $("name-label"),
+    name: $("name"),
+    start: $("start"),
+    wordForm: $("word-form"),
+    word: $("word"),
+    trap: $("sito"),
+    alerts: $("alerts"),
+    result: $("result"),
+    bandArm: $("band-arm"),
+    resultStatus: $("result-status"),
+    resultName: $("result-name"),
+    levelWord: $("level-word"),
+    levelLetters: $("level-letters"),
+    levelLine: $("level-line"),
+    scale: $("scale"),
+    after: $("after"),
+    nudge: $("nudge")
+  };
+  const sections = { welcome: $("s-welcome"), question: $("s-question"), word: $("s-word") };
+
+  const QUESTIONS = SURVEY.questions;
+  const LAST = QUESTIONS.length - 1;
+  const STEPS = QUESTIONS.length + 1;
+  const stepDots = [];
+
+  const state = {
+    id: uuid(),
+    screen: "welcome",
+    q: 0,
+    name: "",
+    nameGiven: false,
+    answers: {},
+    other: "",
+    word: wordFromLink(),
+    wordRequired: false,
+    busy: false,
+    sending: false
+  };
+
+  const wordUi = {
+    root: sections.word,
+    button: $("word-send"),
+    label: $("word-send-label"),
+    error: $("word-error"),
+    idle: TEXT.sendWord,
+    mode: "send",
+    above: []
+  };
+  let sendUi = null;
+  let spinnerTimer = 0;
+  let lastTap = 0;
+
+  // The second tap of a double tap lands on whatever the next screen puts under the
+  // finger. An accepted tap that moves the flow shuts out the ones right behind it.
+  function freshTap() {
+    const now = Date.now();
+    if (now - lastTap < TAP_GUARD_MS) return false;
+    lastTap = now;
+    return true;
+  }
+
+  /* ---------- Small tools ---------- */
+
+  function uuid() {
+    const c = window.crypto;
+    if (c && typeof c.randomUUID === "function") return c.randomUUID();
+    const bytes = new Uint8Array(16);
+    if (c && typeof c.getRandomValues === "function") c.getRandomValues(bytes);
+    else for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.prototype.map.call(bytes, (b) => (b + 0x100).toString(16).slice(1)).join("");
+    return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
+  }
+
+  // A link that ends in #word carries the shared word, so the word screen never shows.
+  function wordFromLink() {
+    try {
+      return decodeURIComponent(window.location.hash.replace(/^#/, "")).trim().slice(0, WORD_MAX);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function make(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function fromTemplate(id) {
+    return $(id).content.firstElementChild.cloneNode(true);
+  }
+
+  function empty(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function each(list, fn) {
+    Array.prototype.forEach.call(list, fn);
+  }
+
+  function wait(ms) {
+    return new Promise((resolve) => window.setTimeout(resolve, ms));
+  }
+
+  function pageTop(el) {
+    return el.getBoundingClientRect().top + window.pageYOffset;
+  }
+
+  function focusOn(el) {
+    if (!el) return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch (e) {
+      el.focus();
+    }
+  }
+
+  function announce(text) {
+    els.alerts.textContent = "";
+    window.setTimeout(() => { els.alerts.textContent = text; }, 60);
+  }
+
+  function cleanName() {
+    return state.name.replace(/\s+/g, " ").trim().slice(0, SURVEY.name.maxLength);
+  }
+
+  /* ---------- Motion: transform and opacity, once, from the real resting CSS ---------- */
+
+  const motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  const canAnimate = typeof Element.prototype.animate === "function" && typeof Element.prototype.getAnimations === "function";
+
+  function still() {
+    return !canAnimate || (motionQuery !== null && motionQuery.matches);
+  }
+
+  function play(el, keyframes, options) {
+    if (!el || still()) return null;
+    try {
+      el.getAnimations().forEach((a) => a.cancel());
+      return el.animate(keyframes, Object.assign({ fill: "backwards" }, options));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // The flow never waits on painting alone: a page that is not drawing frames
+  // (in the background, or throttled) settles its animations late, the timer does not.
+  function whenDone(animation, duration) {
+    const done = () => {};
+    return Promise.race([animation.finished.then(done, done), wait(duration + 80)]);
+  }
+
+  function rise(list, o) {
+    const opt = o || {};
+    const y = opt.y == null ? 8 : opt.y;
+    const stagger = opt.stagger == null ? 55 : opt.stagger;
+    each(list, (el, i) => {
+      play(
+        el,
+        [{ opacity: opt.from || 0, transform: "translateY(" + y + "px)" }, { opacity: 1, transform: "none" }],
+        { duration: opt.dur || 320, delay: (opt.delay || 0) + Math.min(i, 8) * stagger, easing: EASE_UI }
+      );
+    });
+  }
+
+  function maskRise(inner, o) {
+    const opt = o || {};
+    const sign = opt.dir < 0 ? -1 : 1;
+    play(
+      inner,
+      [{ transform: "translateY(calc(" + sign * 100 + "% + " + sign * 0.4 + "em))" }, { transform: "none" }],
+      { duration: 560, delay: opt.delay || 0, easing: EASE_OUT }
+    );
+  }
+
+  function pop(el, delay) {
+    play(el, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 200, delay: delay || 0, easing: EASE_UI });
+  }
+
+  function stamp(el) {
+    play(el, [{ opacity: 0, transform: "scale(1.4)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: EASE_UI });
+  }
+
+  function fadeOut(el) {
+    play(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: EASE_IN });
+  }
+
+  function glide(el, topBefore) {
+    const dy = topBefore - pageTop(el);
+    if (Math.abs(dy) < 1) return;
+    play(el, [{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 320, easing: EASE_OUT });
+  }
+
+  function leave(el, dir) {
+    if (still()) return Promise.resolve(null);
+    let out;
+    try {
+      el.getAnimations().forEach((a) => a.cancel());
+      out = el.animate(
+        [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(" + -8 * dir + "px)" }],
+        { duration: 120, easing: EASE_IN, fill: "forwards" }
+      );
+    } catch (e) {
+      return Promise.resolve(null);
+    }
+    return whenDone(out, 120).then(() => out);
+  }
+
+  function setRoll(cell, text) {
+    cell.querySelector(".roll__now").textContent = text;
+  }
+
+  function roll(cell, text) {
+    const now = cell.querySelector(".roll__now");
+    if (now.textContent === text) return;
+    each(cell.querySelectorAll(".roll__old"), (old) => old.remove());
+    if (still()) {
+      now.textContent = text;
+      return;
+    }
+    const old = make("span", "roll__old", now.textContent);
+    old.setAttribute("aria-hidden", "true");
+    cell.appendChild(old);
+    now.textContent = text;
+    const gone = () => old.remove();
+    try {
+      whenDone(old.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 320, easing: EASE_OUT, fill: "forwards" }), 320).then(gone);
+      now.getAnimations().forEach((a) => a.cancel());
+      now.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 320, easing: EASE_OUT, fill: "backwards" });
+    } catch (e) {
+      gone();
+    }
+  }
+
+  /* ---------- Progress: seven dots in the bar, one dot on the orbit ---------- */
+
+  function isAnswered(i) {
+    const q = QUESTIONS[i];
+    const a = state.answers[q.key];
+    if (a == null) return false;
+    if (q.freeText && q.codes[a] === q.freeText.code) return state.other.trim().length > 0;
+    return true;
+  }
+
+  function firstOpen() {
+    for (let i = 0; i < QUESTIONS.length; i++) if (!isAnswered(i)) return i;
+    return -1;
+  }
+
+  function doneCount() {
+    let n = state.nameGiven ? 1 : 0;
+    QUESTIONS.forEach((q, i) => { if (isAnswered(i)) n += 1; });
+    return n;
+  }
+
+  function orbitAngle(done) {
+    return ORBIT_START + (ORBIT_END - ORBIT_START) * ORBIT_ANSWERS_SHARE * (done / STEPS);
+  }
+
+  function shownAngle(arm, fallback) {
+    try {
+      const m = new DOMMatrixReadOnly(window.getComputedStyle(arm).transform);
+      const deg = Math.atan2(m.b, m.a) * 180 / Math.PI;
+      return deg < 0 ? deg + 360 : deg;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function moveArm(arm, to, delay) {
+    const from = shownAngle(arm, to);
+    arm.style.setProperty("--angle", to + "deg");
+    if (Math.abs(from - to) < 0.5) return;
+    play(arm, [{ transform: "rotate(" + from + "deg)" }, { transform: "rotate(" + to + "deg)" }], { duration: 560, delay: delay || 0, easing: EASE_OUT });
+  }
+
+  function paintProgress() {
+    stepDots.forEach((dot, i) => {
+      const on = isAnswered(i);
+      if (dot.classList.contains("is-on") !== on) {
+        dot.classList.toggle("is-on", on);
+        if (on) stamp(dot.firstElementChild);
+        else fadeOut(dot.firstElementChild);
+      }
+      dot.classList.toggle("is-current", state.screen === "question" && state.q === i);
+    });
+    moveArm(els.orbitArm, orbitAngle(doneCount()));
+  }
+
+  function paintBar() {
+    els.bar.setAttribute("data-screen", state.screen);
+    els.back.disabled = state.screen === "welcome" || state.sending;
+  }
+
+  /* ---------- Questions ---------- */
+
+  function setCount(animated) {
+    const n = String(state.q + 1);
+    if (animated) roll(els.countN, n);
+    else setRoll(els.countN, n);
+    els.countLive.textContent = TEXT.countLead + n + TEXT.countJoin + QUESTIONS.length;
+  }
+
+  function buildChoice(q, index, text) {
+    const row = make("button", "choice");
+    row.type = "button";
+    row.setAttribute("aria-pressed", "false");
+    row.appendChild(make("span", "choice__label", text));
+    row.appendChild(fromTemplate("tpl-choice-dot"));
+    row.addEventListener("click", () => {
+      if (q.freeText) selectGoal(index);
+      else choose(index);
+    });
+    return row;
+  }
+
+  function buildOtherRow(q, index, text) {
+    const row = make("div", "choice choice--field");
+    const label = make("button", "choice__label", text);
+    label.type = "button";
+    label.setAttribute("aria-pressed", "false");
+    const input = make("input", "choice__input");
+    input.id = "other";
+    input.type = "text";
+    input.maxLength = q.freeText.maxLength;
+    input.value = state.other;
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("autocapitalize", "sentences");
+    input.setAttribute("enterkeyhint", "done");
+    input.setAttribute("aria-label", text);
+    row.appendChild(label);
+    row.appendChild(fromTemplate("tpl-choice-dot"));
+    row.appendChild(input);
+    // Typing or a tap picks this answer; passing through with Tab does not.
+    input.addEventListener("input", () => {
+      state.other = input.value;
+      selectGoal(index);
+    });
+    row.addEventListener("click", (event) => {
+      selectGoal(index);
+      if (event.target !== input) input.focus();
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        input.blur();
+      }
+    });
+    return row;
+  }
+
+  function buildSendBlock(title, group) {
+    const live = make("p", "sr-only");
+    live.id = "choice-live";
+    live.setAttribute("aria-live", "polite");
+    const error = make("div", "error");
+    const wrap = make("div", "btn-wrap");
+    const button = fromTemplate("tpl-send");
+    button.id = "send";
+    const label = button.querySelector(".roll");
+    setRoll(label, TEXT.send);
+    button.addEventListener("click", onSendClick);
+    wrap.appendChild(button);
+    const foot = make("p", "foot", TEXT.sendFoot);
+    sendUi = { root: els.qbody, button: button, label: label, error: error, idle: TEXT.send, mode: "send", above: [els.count, title, group] };
+    return [live, error, wrap, foot];
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[state.q];
+    sendUi = null;
+    empty(els.qbody);
+    els.qbody.classList.remove("is-sending");
+
+    const title = make("h1", "title title--q" + (q.freeText ? " title--small" : ""));
+    title.id = "q-title";
+    title.tabIndex = -1;
+    const mask = make("span", "mask");
+    const titleIn = make("span", "mask__in", q.title);
+    mask.appendChild(titleIn);
+    title.appendChild(mask);
+
+    const group = make("div", "choices");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-labelledby", "q-title");
+    q.options.forEach((text, i) => {
+      const isOther = q.freeText && q.codes[i] === q.freeText.code;
+      group.appendChild(isOther ? buildOtherRow(q, i, text) : buildChoice(q, i, text));
+    });
+
+    els.qbody.appendChild(title);
+    els.qbody.appendChild(group);
+    const rows = Array.prototype.slice.call(group.children);
+    if (q.freeText) {
+      buildSendBlock(title, group).forEach((node) => {
+        els.qbody.appendChild(node);
+        if (node.className === "btn-wrap" || node.className === "foot") rows.push(node);
+      });
+    }
+    paintChoices(null, false);
+    paintSend();
+    return { titleIn: titleIn, rows: rows };
+  }
+
+  function paintChoices(popIndex, lock) {
+    const q = QUESTIONS[state.q];
+    const chosen = state.answers[q.key];
+    const group = els.qbody.querySelector(".choices");
+    if (!group) return;
+    each(group.children, (row, i) => {
+      const on = chosen === i;
+      row.classList.toggle("is-on", on);
+      const toggle = row.tagName === "BUTTON" ? row : row.querySelector("button");
+      if (toggle) toggle.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on && popIndex === i) pop(row.querySelector(".choice__fill"));
+    });
+    group.classList.toggle("is-locked", !!lock);
+  }
+
+  function paintSend() {
+    if (!sendUi || sendUi.mode === "reload") return;
+    sendUi.button.disabled = state.sending || !isAnswered(LAST);
+  }
+
+  async function choose(index) {
+    if (state.busy || state.sending || state.screen !== "question") return;
+    const q = QUESTIONS[state.q];
+    if (q.freeText || !freshTap()) return;
+    state.busy = true;
+    try {
+      state.answers[q.key] = index;
+      paintChoices(index, true);
+      paintProgress();
+      await wait(HOLD_MS);
+      await go({ screen: "question", q: state.q + 1 }, 1);
+    } finally {
+      state.busy = false;
+    }
+  }
+
+  function selectGoal(index) {
+    if (state.busy || state.sending || state.screen !== "question") return;
+    const q = QUESTIONS[state.q];
+    if (!q.freeText || Date.now() - lastTap < TAP_GUARD_MS) return;
+    const changed = state.answers[q.key] !== index;
+    state.answers[q.key] = index;
+    paintChoices(changed ? index : null, false);
+    if (changed) {
+      const live = $("choice-live");
+      if (live) live.textContent = TEXT.chosen + q.options[index];
+    }
+    paintSend();
+    paintProgress();
+  }
+
+  /* ---------- Moving between screens ---------- */
+
+  function enter(parts, dir, countTop) {
+    if (state.screen === "question") {
+      if (countTop === null) rise([els.count], { y: 8 * dir });
+      else glide(els.count, countTop);
+      maskRise(parts.titleIn, { dir: dir });
+      rise(parts.rows, { y: 8 * dir, delay: 60 });
+      return;
+    }
+    const section = sections[state.screen];
+    maskRise(section.querySelector(".mask__in"), { dir: dir });
+    rise(section.querySelectorAll("[data-rise]"), { y: 8 * dir });
+  }
+
+  function focusTitle() {
+    focusOn(state.screen === "question" ? $("q-title") : sections[state.screen].querySelector(".title"));
+  }
+
+  // Callers hold state.busy for the move itself; freshTap() covers the moment after it,
+  // when the next screen is already live under a second tap.
+  async function go(dest, dir) {
+    const from = state.screen;
+    const within = from === "question" && dest.screen === "question";
+    const countTop = within ? pageTop(els.count) : null;
+    const out = await leave(within ? els.qbody : sections[from], dir);
+    if (!within) {
+      sections[from].hidden = true;
+      sections[dest.screen].hidden = false;
+    }
+    state.screen = dest.screen;
+    let parts = null;
+    if (dest.screen === "question") {
+      state.q = dest.q;
+      parts = renderQuestion();
+      setCount(within);
+    }
+    if (out) out.cancel();
+    els.alerts.textContent = "";
+    if (window.pageYOffset > 0) window.scrollTo(0, 0);
+    paintBar();
+    paintProgress();
+    enter(parts, dir, countTop);
+    focusTitle();
+  }
+
+  async function start() {
+    if (state.busy || state.screen !== "welcome" || !state.name.trim() || !freshTap()) return;
+    state.busy = true;
+    try {
+      state.nameGiven = true;
+      els.name.blur();
+      const open = firstOpen();
+      await go({ screen: "question", q: open < 0 ? LAST : open }, 1);
+    } finally {
+      state.busy = false;
+    }
+  }
+
+  async function goBack() {
+    if (state.busy || state.sending) return;
+    let dest = null;
+    if (state.screen === "question") dest = state.q === 0 ? { screen: "welcome" } : { screen: "question", q: state.q - 1 };
+    else if (state.screen === "word") dest = { screen: "question", q: LAST };
+    if (!dest || !freshTap()) return;
+    state.busy = true;
+    try {
+      await go(dest, -1);
+    } finally {
+      state.busy = false;
+    }
+  }
+
+  async function toWord() {
+    if (state.busy || state.screen === "word") return;
+    state.busy = true;
+    try {
+      els.word.value = state.word;
+      wordUi.mode = "send";
+      wordUi.error.textContent = "";
+      setRoll(wordUi.label, wordUi.idle);
+      wordUi.button.disabled = !state.word.trim();
+      await go({ screen: "word" }, 1);
+    } finally {
+      state.busy = false;
+    }
+  }
+
+  function onKeydown(event) {
+    if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (state.screen !== "question") return;
+    const target = event.target;
+    if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+    const q = QUESTIONS[state.q];
+    const index = "123456789".indexOf(event.key);
+    if (event.key.length !== 1 || index < 0 || index >= q.options.length) return;
+    event.preventDefault();
+    if (!q.freeText) {
+      choose(index);
+    } else if (q.codes[index] === q.freeText.code) {
+      selectGoal(index);
+      focusOn($("other"));
+    } else {
+      selectGoal(index);
+    }
+  }
+
+  /* ---------- Sending ---------- */
+
+  function buildBody() {
+    const body = { id: state.id };
+    body[SURVEY.name.key] = cleanName();
+    QUESTIONS.forEach((q) => {
+      const a = state.answers[q.key];
+      body[q.key] = q.codes ? q.codes[a] : a;
+      if (q.freeText) {
+        const line = state.other.trim().slice(0, q.freeText.maxLength);
+        body[q.freeText.key] = q.codes[a] === q.freeText.code && line ? line : null;
+      }
+    });
+    body[SURVEY.word.key] = state.wordRequired && state.word.trim() ? state.word.trim() : null;
+    body[SURVEY.trap.key] = els.trap.value;
+    return body;
+  }
+
+  async function post(body) {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? window.setTimeout(() => controller.abort(), TIMEOUT_MS) : 0;
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: "POST",
+        credentials: "omit",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(body),
+        signal: controller ? controller.signal : undefined
+      });
+      if (response.ok) return "ok";
+      if (response.status === 400) return "dati";
+      if (response.status === 401) return "parola";
+      if (response.status === 429) return "troppe";
+      return "rete";
+    } catch (e) {
+      return "rete";
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  function setSending(ui, on) {
+    state.sending = on;
+    window.clearTimeout(spinnerTimer);
+    ui.button.classList.remove("is-waiting");
+    ui.root.classList.toggle("is-sending", on);
+    const other = $("other");
+    if (other) other.readOnly = on;
+    els.word.readOnly = on;
+    if (on) {
+      ui.button.disabled = true;
+      roll(ui.label, TEXT.sending);
+      spinnerTimer = window.setTimeout(() => ui.button.classList.add("is-waiting"), SPINNER_AFTER_MS);
+    }
+    paintBar();
+  }
+
+  function showError(ui, text) {
+    const first = ui.error.textContent === "";
+    const ref = ui.above[0];
+    const topBefore = ref ? pageTop(ref) : 0;
+    ui.error.textContent = text;
+    if (first) {
+      play(ui.error, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: EASE_UI });
+      const dy = ref ? topBefore - pageTop(ref) : 0;
+      if (Math.abs(dy) >= 1) {
+        ui.above.forEach((el) => play(el, [{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 200, easing: EASE_UI }));
+      }
+    } else {
+      play(ui.error, [{ opacity: 0.3 }, { opacity: 1 }], { duration: 200, easing: EASE_UI });
+    }
+    announce(text);
+  }
+
+  async function send() {
+    if (state.sending || state.screen === "result") return;
+    const ui = state.screen === "word" ? wordUi : sendUi;
+    if (!ui) return;
+    // A disabled button drops the focus to the page: note it, to hand it back on a failure.
+    const hadFocus = document.activeElement === ui.button;
+    setSending(ui, true);
+    const body = buildBody();
+    const outcome = await post(body);
+
+    if (outcome === "ok") {
+      window.clearTimeout(spinnerTimer);
+      state.sending = false;
+      reveal();
+      return;
+    }
+
+    setSending(ui, false);
+
+    if (outcome === "parola") {
+      const tried = body[SURVEY.word.key] !== null;
+      state.wordRequired = true;
+      roll(ui.label, ui.idle);
+      ui.mode = "send";
+      if (!tried && state.word.trim()) {
+        send();
+        return;
+      }
+      if (ui === wordUi) ui.button.disabled = !state.word.trim();
+      else ui.button.disabled = false;
+      await toWord();
+      if (tried) showError(wordUi, TEXT.errors.parola);
+      if (hadFocus && ui === wordUi) focusOn(ui.button);
+      return;
+    }
+
+    ui.mode = outcome === "dati" ? "reload" : "send";
+    roll(ui.label, outcome === "dati" ? TEXT.reload : TEXT.retry);
+    ui.button.disabled = false;
+    if (hadFocus) focusOn(ui.button);
+    showError(ui, TEXT.errors[outcome]);
+    // On a short screen the error box opens above the button and pushes it under the fold.
+    ui.button.scrollIntoView({ block: "nearest" });
+  }
+
+  function onSendClick() {
+    if (state.busy || state.sending || state.screen !== "question" || !sendUi || Date.now() - lastTap < TAP_GUARD_MS) return;
+    if (sendUi.mode === "reload") {
+      window.location.reload();
+      return;
+    }
+    const open = firstOpen();
+    if (open >= 0) {
+      if (open !== LAST) {
+        state.busy = true;
+        go({ screen: "question", q: open }, -1).then(() => { state.busy = false; }, () => { state.busy = false; });
+      }
+      return;
+    }
+    if (state.wordRequired && !state.word.trim()) {
+      toWord();
+      return;
+    }
+    send();
+  }
+
+  function onWordSubmit(event) {
+    event.preventDefault();
+    if (state.busy || state.sending || state.screen !== "word") return;
+    if (wordUi.mode === "reload") {
+      window.location.reload();
+      return;
+    }
+    if (!state.word.trim()) return;
+    send();
+  }
+
+  /* ---------- Result ---------- */
+
+  function buildResult() {
+    let score = 0;
+    QUESTIONS.forEach((q) => { if (q.scores) score += state.answers[q.key]; });
+    let reached = SURVEY.levels.length - 1;
+    for (let i = 0; i < SURVEY.levels.length; i++) {
+      if (score <= SURVEY.levels[i].upTo) {
+        reached = i;
+        break;
+      }
+    }
+    const level = SURVEY.levels[reached];
+
+    els.resultName.textContent = cleanName();
+    els.levelWord.setAttribute("aria-label", level.name);
+    empty(els.levelLetters);
+    const letters = Array.from(level.name).map((character) => {
+      const letter = make("span", "letter", character);
+      els.levelLetters.appendChild(letter);
+      return letter;
+    });
+    els.levelLine.textContent = level.line;
+
+    empty(els.scale);
+    const fills = [];
+    let from = 1;
+    SURVEY.levels.forEach((item, i) => {
+      const group = make("div", "scale__group" + (i === reached ? " is-reached" : ""));
+      group.appendChild(make("p", "scale__name", item.name));
+      const row = make("div", "scale__dots");
+      for (let n = from; n <= item.upTo; n++) {
+        const dot = make("span", "dot dot--lg" + (n <= score ? " is-on" : ""));
+        const fill = make("i");
+        dot.appendChild(fill);
+        row.appendChild(dot);
+        if (n <= score) fills.push(fill);
+      }
+      from = item.upTo + 1;
+      group.appendChild(row);
+      els.scale.appendChild(group);
+    });
+    els.scale.setAttribute("aria-label", TEXT.scaleLead + level.name + ". " + SURVEY.levels.map((item) => item.name).join(", ") + ".");
+
+    const nudgeQuestion = QUESTIONS.filter((q) => q.key === SURVEY.nudge.key)[0];
+    const code = nudgeQuestion ? nudgeQuestion.codes[state.answers[nudgeQuestion.key]] : "";
+    els.nudge.hidden = SURVEY.nudge.codes.indexOf(code) < 0;
+
+    return { letters: letters, fills: fills };
+  }
+
+  function reveal() {
+    const built = buildResult();
+    state.screen = "result";
+    els.bandArm.style.setProperty("--angle", orbitAngle(STEPS) + "deg");
+    els.result.hidden = false;
+    if (window.pageYOffset > 0) window.scrollTo(0, 0);
+    announce(TEXT.sent);
+
+    const settle = () => {
+      els.shell.hidden = true;
+      els.orbit.hidden = true;
+      els.result.classList.remove("is-arriving");
+      const theme = document.querySelector('meta[name="theme-color"]');
+      if (theme) theme.setAttribute("content", "#2E204D");
+      focusOn(els.levelWord);
+    };
+
+    if (still()) {
+      els.bandArm.style.setProperty("--angle", ORBIT_END + "deg");
+      settle();
+      return;
+    }
+
+    els.result.classList.add("is-arriving");
+    let surface = null;
+    try {
+      surface = els.result.animate(
+        [{ transform: "translateY(" + Math.max(window.innerHeight, 320) + "px)" }, { transform: "none" }],
+        { duration: 560, easing: EASE_FULL, fill: "backwards" }
+      );
+    } catch (e) {
+      surface = null;
+    }
+    if (surface) whenDone(surface, 560).then(settle);
+    else settle();
+
+    const t = 300;
+    rise([els.resultStatus], { delay: t });
+    built.letters.forEach((letter, i) => {
+      play(letter, [{ transform: "translateY(112%) rotate(6deg)" }, { transform: "none" }], { duration: 900, delay: t + 90 + i * 32, easing: EASE_OUT });
+    });
+    rise([els.levelLine], { delay: t + 420 });
+    rise(els.scale.children, { delay: t + 540 });
+    built.fills.forEach((fill, i) => pop(fill, t + 820 + i * 32));
+    moveArm(els.bandArm, ORBIT_END, t + 820);
+    rise(els.after.querySelectorAll("[data-rise]"), { from: 0.3, delay: t + 300 });
+  }
+
+  /* ---------- Start ---------- */
+
+  // The keyboard must not move the layout: the shell keeps the height it had when
+  // the page opened, and follows the window again only when the width changes.
+  function lockHeight() {
+    if (window.innerHeight >= 320) els.shell.style.minHeight = window.innerHeight + "px";
+  }
+
+  function askServer() {
+    if (typeof fetch !== "function") return;
+    fetch(ENDPOINT, { method: "GET", credentials: "omit" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => { if (data && data.parola_richiesta === true) state.wordRequired = true; })
+      .catch(() => {});
+  }
+
+  function init() {
+    els.nameLabel.textContent = SURVEY.name.title;
+    els.name.placeholder = SURVEY.name.placeholder;
+    els.name.maxLength = SURVEY.name.maxLength;
+    els.word.maxLength = WORD_MAX;
+    els.word.value = state.word;
+    els.countOf.textContent = String(QUESTIONS.length);
+    QUESTIONS.forEach(() => {
+      const dot = make("span", "dot");
+      dot.appendChild(make("i"));
+      els.steps.appendChild(dot);
+      stepDots.push(dot);
+    });
+
+    state.name = els.name.value;
+    els.start.disabled = !state.name.trim();
+    els.name.addEventListener("input", () => {
+      state.name = els.name.value;
+      els.start.disabled = !state.name.trim();
+    });
+    els.nameForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      start();
+    });
+    els.back.addEventListener("click", goBack);
+    els.word.addEventListener("input", () => {
+      state.word = els.word.value;
+      if (!state.sending && wordUi.mode !== "reload") wordUi.button.disabled = !state.word.trim();
+    });
+    els.wordForm.addEventListener("submit", onWordSubmit);
+    document.addEventListener("keydown", onKeydown);
+
+    lockHeight();
+    let width = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      lockHeight();
+    });
+
+    paintBar();
+    paintProgress();
+
+    enter(null, 1, null);
+    stepDots.forEach((dot, i) => pop(dot, 160 + i * 32));
+    play(els.orbit, [{ opacity: 0 }, { opacity: 1 }], { duration: 560, easing: EASE_UI });
+
+    askServer();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
