@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Due ore con Claude</title>
+<meta name="claude:search" content="Guida interattiva a un corso pratico di due ore su Claude, in nove capitoli: dalla posta ai propri viaggi, fino a un'app con una pagina, un database e un link. Prompt da copiare interi, una mappa da scorrere un pezzo alla volta, interruttori che mostrano cosa cambia con i file di contesto e spunte salvate sul dispositivo, che fanno volare degli adesivi. Un menu «Chi sei?» per comparire nella corsa del gruppo. Pagina chiara su fondo avorio, titoli grandi, accenti corallo e una banda scura in chiusura.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E204D'/%3E%3Cg fill='%23FAF7F2'%3E%3Cpath d='M20 19.5L18.2 10.9C16.2 7.5 19.3 3.6 23.5 2.6Q22.6 5.6 22.3 7.2C22.6 3.3 27.2 1.8 31.1 3.4Q28.7 5.4 27.6 6.5C30 3.5 34.5 4.8 36.9 8.3Q33.9 8.6 32.3 8.9C36 7.7 39 11.4 39 15.6Q36.3 14.2 34.8 13.5C38.6 14.6 39 19.4 36.6 22.9Q35.2 20.2 34.3 18.8C36.9 21.8 34.6 26 30.7 27.5Q31 24.5 31 22.9C31.4 26.8 27.2 28.9 23.1 28.1Q25.1 25.8 26 24.4C24.8 27.9 21.6 28.3 18.5 26Q21.2 24.6 22.6 23.7Z'/%3E%3Cpath d='M22 4.6C19 4.2 16 4.8 14 6.4C12.8 7.4 11.6 7.9 10.6 8.3C9.4 8.8 9.3 10.6 9.8 11.6L10.8 12.6L11.6 13.8L12.4 12.9L17.4 13.6L12 15.4C11.6 16.6 12.2 17.8 13.6 18.6C16 19.8 19.4 20.6 22.4 20.8L26 11Z'/%3E%3Cpath d='M21 20C18 24 17.5 29 20.5 33C23 36 27 36.5 30.5 38C32 39.5 33 42 34 44L44 50C48 49 49.5 44 47.5 40.5C45.5 37 41.5 36 39.4 33C37.8 30.6 37.2 27.6 37 23Z'/%3E%3Cpath d='M27 25C23 25.5 20 26.8 17.5 26.8C15.5 26.8 13.5 24.4 10 22.6Q6.6 20.4 5 21.8L7.4 23.4Q4.8 23.2 4.2 25L7.4 25.6Q5.2 25.8 5 27.8L9.4 27.6C12 28.2 14 30 16.5 31.6C19 33 22 33.4 24.5 33Z'/%3E%3Cpath d='M26.5 34.5C23.5 35.4 20.8 35.8 18.4 36.6C15.8 37.4 13.4 38.8 10.6 39.4Q7.2 38.4 6.4 40.2L9 41.2Q6.4 41.2 5.8 43.2L9.4 43.2Q7 43.6 7.2 45.8L11.4 44.6C14.2 43.8 16.6 42.6 19.4 41.6C22.4 40.6 25 40.2 29 39Z'/%3E%3Cpath d='M34 41.5C30 42.4 27 43.6 24.6 45.6C22.4 47.4 19.6 49.6 15.4 49.8Q12 49 11.2 50.6L13.6 51.6Q10.8 51.8 10.4 53.6L13.8 53.6Q11.8 54 11.6 56L15.8 55.2C19 55 21.6 53.6 24.6 52.4C28 51.2 31 52.8 34.6 52.4C36.6 52.2 37.6 51.4 38 50Z'/%3E%3Cpath d='M38.5 46C38.2 49.2 39 51.4 41 53.2C42.2 54.3 42.4 55.3 41.4 55.9L37 56.1Q34.6 55.8 34 57L36.2 57.9Q34 58 33.6 59.7L46 59.7C45.4 57.8 45.6 56.2 46.8 55C47.8 54 48.6 53.2 49 52C49.6 50 49.6 47.6 48.6 45.4Z'/%3E%3Cpath d='M46 46.2C51.6 49.2 58 47.6 59.8 42C61.6 37 60.2 32 57.2 28.4C54.8 25.6 54.2 22 55.4 18.6L50.4 18C48.8 22.4 49.6 27 52 30.4C54.4 33.6 55 37 54.2 39.4C53.2 42 49.8 42.8 46.8 41.2Z'/%3E%3Cpath d='M50.4 19.6C48.4 16.4 48.6 12 51.4 8.6C51.6 10.8 52.4 12.2 53.4 12.8C53.2 10.2 54 7.8 55.8 6.2C55.8 8.4 56.6 10 57.8 11C58.4 10.4 59 9.8 60 9.6C60.4 13.6 59.2 17.6 55.2 20Z'/%3E%3C/g%3E%3Ccircle cx='15.8' cy='9.4' r='1' fill='%232E204D'/%3E%3Cpath fill='%23FC4F3F' d='M16.6 13.8C13.6 13.8 10.8 14.3 8.2 15.4C9 15.8 9.2 16.6 8.8 17.4C11 16 13.8 15.2 16.6 14.6Z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* VOICE   everyday learning: a workshop handout kept open beside the Claude app during a call
+   IDEA    a travel itinerary: nine chapters as stops on one line, each exercise a ticket you tick
+   PICTURE the chapters as signal lines on the cover; the map as a line of four stops, one piece at a time
+   COLOUR  off-white canvas, dark amethyst ink, coral leads, purple only for structure
+   TYPE    Plus Jakarta Sans 500 for headings, Figtree for text, system mono for file names
+   LAYOUT  laptop: sticky rail of chapter names beside one column; phone: one column, chapters behind a button */
+
+/* ===== 1. Tokens ===== */
+:root {
+  color-scheme: light;
+  --canvas: #FAF7F2;
+  --ink: #2E204D; --soft: #4A4358; --muted: #6A6280;
+  --line: #E8E4DE; --line-warm: #E4DED6; --line-strong: #948BA0; --hair: #EFEBF4; --track: #EEEAF5;
+  --coral: #FC4F3F; --coral-700: #C51F10; --coral-200: #FFCBC6; --coral-soft: #FFF3F1;
+  --purple: #5B35F2; --purple-200: #D5D5FF; --purple-soft: #F0ECFF;
+  --on-ink: #FAF7F2; --on-ink-soft: rgba(250,247,242,.8); --on-ink-line: rgba(250,247,242,.5); --on-ink-track: rgba(250,247,242,.16);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --shadow-float: 0 0 0 1px rgba(46,32,77,.08), 0 6px 18px -10px rgba(46,32,77,.25);
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-ui: cubic-bezier(.2,0,0,1);
+  --gutter: 24px;
+}
+@media (max-width: 699px) { :root { --gutter: 18px; } }
+
+/* ===== 2. Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #FAF7F2; scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; background: #FAF7F2 radial-gradient(70vmax 34vmax at 50% -6%, #fff 0, rgba(255,255,255,0) 70%) no-repeat; color: #2E204D; font: 400 16px/1.55 var(--font-body); }
+::selection { color: var(--ink); background: var(--purple-200); }
+:where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+h1, h2, h3, h4 { margin: 0; color: var(--ink); font-family: var(--font-display); font-weight: 500; text-wrap: balance; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0; padding: 0; }
+a { color: var(--coral-700); text-underline-offset: .2em; }
+button { font: inherit; color: inherit; }
+code { font: 500 .92em/1.5 var(--font-mono); color: var(--ink); overflow-wrap: anywhere; }
+strong { font-weight: 600; color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+[hidden] { display: none !important; }
+
+/* ===== 3. Motion cells: a word in a mask, a label that rolls ===== */
+.mask { display: inline-block; overflow: hidden; padding: .15em .15em .25em; margin: -.15em -.15em -.25em; vertical-align: bottom; }
+.mask-in { display: inline-block; }
+.rullo { display: inline-block; position: relative; overflow: hidden; vertical-align: top; max-width: 100%; }
+.rullo > .rullo-via { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.rullo > .rullo-dentro { display: inline-block; }
+
+/* ===== 4. The line, the dots, the track ===== */
+.filo { position: relative; display: block; height: 2px; background: var(--line-warm); border-radius: 2px; }
+.filo-pieno { position: absolute; inset: 0; border-radius: inherit; background: var(--coral); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.punti { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.punto { display: block; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--coral); background: transparent; transition: background-color .15s var(--ease-ui); }
+.punto.pieno { background: var(--coral); }
+.traccia { position: relative; flex: none; display: block; width: 44px; height: 24px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--ink); background: transparent; }
+.traccia::after { content: ""; position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--ink); transition: transform .2s var(--ease-ui), background-color .2s var(--ease-ui), box-shadow .2s var(--ease-ui); }
+[aria-pressed="true"] > .traccia::after, [aria-checked="true"] > .traccia::after { transform: translateX(20px); background: var(--coral); box-shadow: none; }
+.interruttore { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px 0 2px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: 600 14px/1.25 var(--font-body); text-align: left; cursor: pointer; }
+.interruttore:active > .traccia { transform: scale(.96); }
+.interruttore .si { display: none; }
+.interruttore[aria-pressed="true"] .si { display: inline; }
+.interruttore[aria-pressed="true"] .no { display: none; }
+
+/* ===== 5. Labels, tags, buttons, links, chips ===== */
+.etichetta { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 16px; border-radius: 999px; background: var(--purple); color: #fff; font: 500 14px/1.4 var(--font-body); white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; max-width: 100%; padding: 2px 8px; border-radius: 999px; background: var(--track); color: var(--soft); font: 500 14px/1.4 var(--font-body); vertical-align: baseline; }
+.tag.prova { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.tag.prova::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--coral-700); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 6px; background: var(--ink); color: #fff; font: 600 15px/1.2 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color .15s var(--ease-ui), color .15s var(--ease-ui), border-color .15s var(--ease-ui), opacity .15s var(--ease-ui), transform .12s var(--ease-ui); }
+.btn:active { transform: scale(.97); }
+.btn.quiet { background: transparent; color: var(--ink); }
+.btn.stretto { padding: 0 12px; font-size: 14px; }
+.btn .ico { width: 18px; height: 18px; }
+.btn[aria-disabled="true"] { opacity: .38; cursor: default; }
+.btn[aria-disabled="true"]:active { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:not([aria-disabled="true"]):hover { background: #43336A; border-color: #43336A; }
+  .btn.quiet:not([aria-disabled="true"]):hover { background: rgba(46,32,77,.06); border-color: var(--ink); }
+}
+.fuori { display: inline-flex; align-items: center; gap: 4px; color: var(--coral-700); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.fuori .ico { width: 16px; height: 16px; transition: transform .15s var(--ease-ui); }
+@media (hover: hover) and (pointer: fine) { .fuori:hover { text-decoration: underline; } .fuori:hover .ico { transform: translate(2px, -2px); } }
+.chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); font: 600 14px/1.2 var(--font-body); }
+.chip.piena { background: var(--ink); box-shadow: none; color: #fff; }
+.chip.quieta { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--soft); font-weight: 500; }
+
+/* ===== 6. Surfaces ===== */
+.carta { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.riquadro { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+.riquadro > :last-child { margin-bottom: 0; }
+.riquadro-titolo { margin: 0 0 8px; font-size: 18px; line-height: 1.3; letter-spacing: -.015em; }
+.riquadro ul, .riquadro ol { padding-left: 1.3em; color: var(--soft); }
+.riquadro li { margin-bottom: 6px; }
+.riquadro li:last-child { margin-bottom: 0; }
+.inchiostro { position: relative; overflow: hidden; isolation: isolate; background: var(--ink); color: var(--on-ink); border-radius: 12px; }
+.inchiostro::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); opacity: .09; pointer-events: none; }
+
+/* ===== 7. Top bar ===== */
+.salta { position: absolute; left: 16px; top: -64px; z-index: 70; padding: 10px 14px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.salta:focus { top: 6px; }
+.barra { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+.barra-dentro { display: flex; align-items: center; gap: 12px; min-height: 56px; max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+.barra-nome { color: var(--ink); font: 500 16px/1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+.barra-stato { flex: 1; min-width: 0; margin: 0; color: var(--ink); font: 500 14px/1.4 var(--font-body); }
+.barra-stato .rullo { display: block; white-space: nowrap; text-overflow: ellipsis; }
+.barra-conto { display: flex; align-items: center; gap: 8px; color: var(--ink); font: 500 14px/1.4 var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.barra-filo { position: absolute; left: 0; right: 0; bottom: -1px; border-radius: 0; }
+@media (max-width: 759px) { .barra-nome { display: none; } }
+@media (max-width: 479px) { .barra-conto .punti, .barra-parola { display: none; } }
+
+/* ===== 8. Page grid and the rail of chapters ===== */
+.pagina { max-width: calc(760px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) 72px; }
+.tappe { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.tappe-lista { list-style: none; }
+.tappe-lista a { display: grid; grid-template-columns: 20px 18px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 4px; border-radius: 8px; color: var(--ink); font: 400 14px/1.3 var(--font-body); text-decoration: none; }
+.tappe-lista a[aria-current="true"] { background: var(--purple-soft); font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .tappe-lista a:hover { background: #F6F3FB; } .tappe-lista a[aria-current="true"]:hover { background: var(--purple-soft); } }
+.tappa-punto { justify-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+.tappa-es .tappa-punto { width: 12px; height: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--coral); transition: background-color .15s var(--ease-ui); }
+.tappa-es.passata .tappa-punto { background: var(--coral); }
+.tappa-num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.nota-memoria { margin: 12px 0 0; color: var(--soft); font-size: 14px; line-height: 1.45; }
+@media (max-width: 999px) {
+  .js .tappe { position: fixed; z-index: 60; top: 64px; right: max(12px, calc((100% - 808px) / 2 + 12px)); width: min(340px, calc(100% - 24px)); max-height: calc(100dvh - 80px); overflow-y: auto; box-shadow: var(--shadow-float); display: none; }
+  .js .tappe.aperta { display: block; }
+  .tappe { margin-top: 24px; }
+}
+@media (min-width: 1000px) {
+  .pagina { max-width: 1200px; display: grid; grid-template-columns: 232px minmax(0, 760px); gap: 0 48px; justify-content: center; align-items: start; }
+  .tappe { position: sticky; top: 72px; margin-top: 16px; max-height: calc(100dvh - 88px); overflow-y: auto; }
+  #tappe-btn { display: none; }
+}
+
+/* ===== 9. Sections ===== */
+.sezione { padding: 56px 0 0; }
+.testa { margin-bottom: 20px; }
+.testa-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.sezione h2 { max-width: 20ch; font-size: clamp(30px, 4.8vw, 44px); line-height: 1.08; letter-spacing: -.035em; }
+.sezione h3 { font-size: 20px; line-height: 1.25; letter-spacing: -.02em; }
+.attacco { max-width: 62ch; margin: 0 0 16px; color: var(--ink); font-size: 18px; line-height: 1.55; }
+.testo { max-width: 65ch; color: var(--soft); }
+.cenno { max-width: 65ch; margin: 0 0 12px; color: var(--soft); }
+.cenno > .tag { margin-right: 8px; }
+.sotto-titolo { margin: 32px 0 12px; }
+.nota { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.spazio { margin-top: 16px; }
+
+/* ===== 10. Cover ===== */
+.copertina { position: relative; overflow: hidden; isolation: isolate; margin: 0 calc(-1 * var(--gutter)); padding: 44px var(--gutter) 0; }
+.orbita { position: absolute; top: 0; right: 0; z-index: -1; width: 460px; height: 300px; pointer-events: none; }
+.orbita-arco { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .5; }
+.orbita-giro { transform-origin: 400px -40px; transform: rotate(calc(var(--k, 0) * -13deg)); }
+.orbita-punto { fill: var(--coral); }
+@media (max-width: 899px) { .copertina .orbita { width: 360px; height: 235px; } }
+@media (max-width: 559px) { .copertina .orbita { width: 190px; height: 124px; } }
+.copertina h1 { max-width: 11ch; font-size: clamp(46px, 6.4vw, 76px); line-height: 1; letter-spacing: -.045em; }
+.t-corallo { color: var(--coral); }
+.copertina .attacco { max-width: 34em; margin-top: 22px; font-size: 20px; line-height: 1.5; }
+.promessa { max-width: 60ch; margin: 0; color: var(--soft); font-size: 18px; }
+.cap-fig { margin: 32px 0 0; }
+.segnali { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); height: 112px; }
+.segnale { position: relative; display: block; height: 100%; border-radius: 6px; text-decoration: none; }
+.segnale::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed rgba(46,32,77,.42); }
+.segnale-punto { position: absolute; left: 50%; bottom: calc(var(--h, .3) * 100%); width: 14px; height: 14px; margin: 0 0 -7px -7px; border-radius: 50%; background: var(--canvas); box-shadow: inset 0 0 0 1.5px var(--coral); transition: background-color .15s var(--ease-ui), transform .15s var(--ease-ui); }
+.segnale.guarda .segnale-punto { width: 8px; height: 8px; margin: 0 0 -4px -4px; background: var(--line-strong); box-shadow: none; }
+.segnale.passata .segnale-punto { background: var(--coral); }
+@media (hover: hover) and (pointer: fine) { .segnale:hover .segnale-punto { transform: scale(1.3); } }
+.asse { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin-top: 8px; color: var(--muted); font: 500 14px/1 var(--font-body); text-align: center; font-variant-numeric: tabular-nums; }
+.cap-fig figcaption { margin: 12px 0 0; color: var(--ink); font: 500 16px/1.45 var(--font-body); }
+.leggere { margin-top: 32px; }
+.leggere ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.leggere li { color: var(--soft); }
+.leggere .tag { margin-right: 6px; }
+
+/* ===== 11. Tick rows ===== */
+.spunte { list-style: none; padding: 0 !important; }
+.spunte > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--hair); }
+.spunte > li:last-child { border-bottom: 0; }
+.spunta-titolo { margin: 0; color: var(--ink); line-height: 1.45; }
+.spunta-come { margin: 4px 0 0; color: var(--soft); font-size: 15px; line-height: 1.45; }
+.spunta-link { margin: 6px 0 0; font-size: 15px; }
+.carta-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 16px 20px; border-bottom: 1px solid var(--hair); }
+.carta-testa h3 { margin-right: auto; }
+.conto { color: var(--ink); font: 500 15px/1.4 var(--font-body); font-variant-numeric: tabular-nums; }
+.spunte-dentro { margin: 8px -20px 0; border-top: 1px solid var(--hair); }
+.conto-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0 0; }
+@media (max-width: 519px) { .spunte > li { grid-template-columns: 1fr; } }
+
+/* ===== 12. Copy rows ===== */
+.copia { margin: 12px 0; }
+.copia-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.copia-segno { display: inline-flex; align-items: center; gap: 4px; color: var(--purple); font: 600 14px/1.4 var(--font-body); }
+.copia-segno .ico { width: 16px; height: 16px; }
+.copia-btn { margin-left: auto; }
+.copia-btn .ico { color: var(--coral); }
+.prompt { margin: 0; padding: 12px 14px; border: 1px solid transparent; border-radius: 8px; background: var(--canvas); color: var(--ink); font: 500 17px/1.55 var(--font-body); white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; transition: border-color .15s var(--ease-ui); }
+.copia.copiato .prompt { border-color: var(--purple); }
+@media (hover: hover) and (pointer: fine) { .copia:hover .prompt { border-color: var(--line-strong); } .copia.copiato:hover .prompt { border-color: var(--purple); } }
+.carta > .copia { margin: 0; padding: 14px 16px 16px; }
+.ripiego { display: block; margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--purple); border-radius: 8px; background: #fff; color: var(--ink); font: 500 15px/1.5 var(--font-body); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow: auto; }
+.dato { margin: 18px 0 0; color: var(--ink); font-weight: 600; }
+.dato + .copia { margin-top: 8px; }
+
+/* ===== 13. Exercise cards: "Cosa impariamo" first, then the exercise ===== */
+.esercizio { margin-top: 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.es-testa { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; padding: 16px 16px 16px 20px; border-bottom: 1px solid var(--hair); }
+.es-num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--coral); color: var(--ink); font: 500 16px/1 var(--font-display); transition: background-color .15s var(--ease-ui); }
+.es-num .ico { display: none; width: 18px; height: 18px; stroke-width: 2; }
+.esercizio.fatto .es-num { background: var(--coral); box-shadow: none; color: #fff; }
+.esercizio.fatto .es-num .ico { display: block; }
+.esercizio.fatto .es-num .es-cifra { display: none; }
+.impariamo { margin: 0; color: var(--ink); font-size: 17px; line-height: 1.5; }
+.es-titolo { margin: 0; }
+.parte { padding: 16px 20px; border-bottom: 1px solid var(--hair); }
+.parte:last-child { border-bottom: 0; }
+.parte > :last-child { margin-bottom: 0; }
+.parte p, .parte li { color: var(--soft); }
+.parte .prompt, .parte .spunta-titolo, .parte .dato, .parte .parte-nome, .parte .figura-riga { color: var(--ink); }
+.parte ol:not(.spunte), .parte ul:not(.spunte) { padding-left: 1.3em; margin: 0 0 12px; }
+.parte :is(ol, ul):not(.spunte) > li { margin-bottom: 6px; padding-left: 2px; }
+.parte :is(ol, ul):not(.spunte) > li:last-child { margin-bottom: 0; }
+.parte-nome { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--ink); font: 600 15px/1.4 var(--font-body); letter-spacing: 0; }
+.parte-nome .ico { color: var(--coral); }
+.capisci { position: relative; margin: 14px 0 0; padding-left: 22px; color: var(--ink) !important; }
+.capisci::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+.parte.bonus { background: var(--canvas); border-radius: 0 0 11px 11px; }
+.parte.bonus .prompt { background: #fff; }
+@media (max-width: 619px) { .es-testa { grid-template-columns: 32px minmax(0, 1fr); } .es-testa .interruttore { grid-column: 1 / -1; } }
+
+/* ===== 14. The list of chapters ===== */
+.indice { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.indice a { display: flex; align-items: center; gap: 12px; min-height: 56px; height: 100%; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 500 15px/1.3 var(--font-body); text-decoration: none; transition: border-color .15s var(--ease-ui); }
+@media (hover: hover) and (pointer: fine) { .indice a:hover { border-color: var(--line-strong); } }
+.indice-num { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--soft); font: 500 15px/1 var(--font-display); transition: background-color .15s var(--ease-ui), color .15s var(--ease-ui); }
+.indice-es .indice-num { box-shadow: inset 0 0 0 1.5px var(--coral); color: var(--ink); }
+.indice-es.passata .indice-num { background: var(--coral); box-shadow: none; color: #fff; }
+@media (max-width: 699px) { .indice { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 459px) { .indice { grid-template-columns: 1fr; } .indice a { min-height: 48px; } }
+
+/* ===== 15. Figures ===== */
+.figura { margin: 0; }
+.figura + .figura { margin-top: 20px; }
+.figura-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.figura-testa h4 { margin-right: auto; font-size: 17px; letter-spacing: -.01em; }
+.figura-riga { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 0; color: var(--ink); font: 500 15px/1.45 var(--font-body); }
+.figura-riga::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); transform: translateY(-1px); }
+
+/* the map: a line of four stops, one panel at a time */
+.passi-testa { position: relative; padding: 12px 8px 4px; border-bottom: 1px solid var(--hair); }
+.passi-filo { position: absolute; left: calc(12.5% + 2px); right: calc(12.5% + 2px); top: 33px; }
+.passi { list-style: none; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.passo-btn { display: grid; justify-items: center; align-content: start; gap: 6px; width: 100%; min-height: 44px; padding: 8px 4px 10px; border: 0; border-radius: 8px; background: none; color: var(--soft); font: 500 14px/1.3 var(--font-body); text-align: center; cursor: pointer; }
+.passo-punto { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--coral); color: var(--ink); font: 600 14px/1 var(--font-body); transition: background-color .15s var(--ease-ui), color .15s var(--ease-ui), box-shadow .15s var(--ease-ui); }
+.passi li.passato .passo-punto { background: var(--coral); box-shadow: none; color: #fff; }
+.passo-btn[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.passo-btn[aria-selected="true"] .passo-punto { box-shadow: 0 0 0 3px var(--purple-200); }
+@media (hover: hover) and (pointer: fine) { .passo-btn:hover { background: #F6F3FB; } }
+.pannello { padding: 20px; }
+.js .pannello:not(.mostra) { display: none; }
+.pannello + .pannello { border-top: 1px solid var(--hair); }
+.js .pannello + .pannello { border-top: 0; }
+.pannello h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.pannello h3 .ico { width: 24px; height: 24px; color: var(--coral); }
+.pannello > p { max-width: 65ch; color: var(--soft); }
+.passi-nav { display: flex; align-items: center; gap: 12px; padding: 12px 20px 16px; border-top: 1px solid var(--hair); }
+.passi-nav .conto { margin-right: auto; }
+.quadro { margin: 0 0 16px; padding: 16px; border-radius: 12px; background: var(--canvas); }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.duo-pezzo { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.duo-pezzo .ico { width: 24px; height: 24px; margin-bottom: 6px; color: var(--coral); }
+.duo-pezzo b { color: var(--ink); font: 500 22px/1.15 var(--font-display); letter-spacing: -.02em; }
+.duo-pezzo span { color: var(--soft); }
+.duo-pezzo.scuro { border-color: var(--ink); background: var(--ink); }
+.duo-pezzo.scuro b { color: #fff; }
+.duo-pezzo.scuro span { color: var(--on-ink-soft); }
+.presa { display: grid; grid-template-columns: auto 28px minmax(0, 1fr); align-items: center; gap: 14px 0; }
+.presa-filo { height: 2px; background: var(--coral); }
+.presa-servizi { display: flex; flex-wrap: wrap; gap: 8px; }
+.pacchetto { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border: 1px dashed var(--purple); border-radius: 12px; }
+.pacchetto-nome { margin-right: 4px; color: var(--ink); font-weight: 600; }
+.finestra { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; }
+.finestra-barra { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-bottom: 1px solid var(--line); background: #F4F1EC; color: var(--soft); font: 600 13px/1 var(--font-body); }
+.finestra-barra i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); opacity: .6; }
+.finestra-barra span { margin-left: 6px; }
+.finestra-corpo { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; }
+.scheda-finta { width: 64px; height: 14px; margin-left: 6px; border-radius: 5px 5px 0 0; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.browser-corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 34%); min-height: 120px; }
+.pagina-finta { display: grid; align-content: start; gap: 10px; padding: 16px; }
+.pagina-finta b, .pannello-claude b { display: block; height: 9px; border-radius: 4px; background: var(--line); }
+.pagina-finta b.corta, .pannello-claude b.corta { width: 60%; }
+.pannello-claude { display: grid; align-content: start; gap: 10px; padding: 12px 14px; border-left: 1px solid var(--line); background: var(--coral-soft); }
+.pannello-claude span { color: var(--coral-700); font: 600 13px/1.2 var(--font-body); }
+.pannello-claude b { background: var(--coral-200); }
+.demo { margin-top: 16px; border-left: 2px solid var(--coral); border-radius: 0 12px 12px 0; }
+.demo .riquadro-titolo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.demo ol { padding-left: 1.3em; color: var(--soft); margin: 0 0 4px; }
+@media (max-width: 519px) { .duo { grid-template-columns: 1fr; } .browser-corpo { grid-template-columns: minmax(0, 1fr) 42%; } }
+
+/* context: the formula, a new session with and without files, signal and noise */
+.formula-carta { padding: 16px 18px; }
+.formula { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.formula .chip { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.formula button.chip, .cartella button.chip { min-height: 44px; }
+.formula-casa { display: inline-flex; }
+.formula-piu { color: var(--muted); font-size: 18px; }
+button.chip { border: 0; min-height: 44px; cursor: pointer; transition: transform .12s var(--ease-ui); }
+button.chip:active { transform: scale(.97); }
+.chip.buco { min-width: 104px; background: transparent; box-shadow: none; border: 1px dashed var(--line-strong); }
+.cartella { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--soft); font: 500 14px/1.5 var(--font-mono); }
+.cartella-nome { color: var(--ink); font-weight: 600; }
+.cartella-posto { display: inline-flex; }
+.cartella-posto:empty { display: none; }
+.simula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.simula > div { padding: 16px 20px; }
+.simula > div + div { border-left: 1px solid var(--hair); }
+.simula-file { list-style: none; display: grid; gap: 2px; padding: 0 !important; margin: 0 !important; }
+.simula-file li { display: grid; margin: 0 !important; padding: 0 !important; }
+.simula-file .interruttore code { font-size: 14px; }
+.bolla { display: inline-block; max-width: 100%; margin: 4px 0 12px !important; padding: 10px 14px; border-radius: 12px; background: var(--canvas); color: var(--ink) !important; font-weight: 500; }
+.contatore { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px !important; font-size: 15px; }
+.contatore b { color: var(--ink); font: 500 40px/1 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.risposta-cella { display: grid; }
+.risposta-cella > * { grid-area: 1 / 1; min-width: 0; }
+.risposta p, .risposta li { color: var(--ink) !important; }
+.risposta ul { padding-left: 1.2em !important; }
+.risposta li { margin-bottom: 4px !important; }
+.barre { display: grid; gap: 14px; padding: 16px 18px; }
+.barra-riga { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--ink); font: 500 14px/1.4 var(--font-body); }
+.barra-riga .filo { height: 10px; border-radius: 5px; }
+.barra-segno { margin-top: -10px; color: var(--muted); font-size: 13px; line-height: 1.3; }
+.segno-dentro { position: relative; height: 18px; }
+.segno-dentro > span { position: absolute; left: 35%; top: 0; padding-left: 6px; border-left: 1px solid var(--line-strong); white-space: nowrap; }
+.rumore-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 14px 0; }
+@media (max-width: 619px) { .simula { grid-template-columns: 1fr; } .simula > div + div { border-left: 0; border-top: 1px solid var(--hair); } }
+
+/* three boxes that light up one per prompt (chapter 7) */
+.catena { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; }
+.catena > .filo { height: 2px; }
+.nodo { position: relative; display: grid; gap: 2px; align-self: stretch; min-height: 44px; margin: 0; padding: 12px 30px 12px 14px; border: 1px dashed var(--line-strong); border-radius: 12px; background: transparent; color: var(--ink); font: 600 16px/1.3 var(--font-body); text-align: left; cursor: pointer; transition: border-color .15s var(--ease-ui), background-color .15s var(--ease-ui); }
+.nodo small { color: var(--soft); font: 400 14px/1.4 var(--font-body); }
+.nodo .tag { width: fit-content; margin-top: 6px; }
+.nodo-punto { position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--coral); transition: background-color .15s var(--ease-ui); }
+.nodo.pieno { border: 1px solid var(--line); background: #fff; }
+.nodo.pieno .nodo-punto { background: var(--coral); }
+@media (hover: hover) and (pointer: fine) { .nodo:hover { border-color: var(--ink); } }
+@media (max-width: 559px) { .catena { grid-template-columns: 1fr; } .catena > .filo { width: 2px; height: 16px; justify-self: center; } .catena > .filo > .filo-pieno { transform-origin: 50% 0; transform: scaleY(var(--p, 0)); } }
+
+/* the break */
+.pausa-scena { display: grid; gap: 14px; justify-items: start; margin-top: 8px; padding: 24px 20px; }
+.pausa-numero { display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--ink); font: 500 clamp(64px, 12vw, 104px)/1 var(--font-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.pausa-numero small { color: var(--soft); font: 500 18px/1 var(--font-body); letter-spacing: 0; }
+.pausa-scena .filo { width: 100%; height: 3px; }
+
+/* ===== 16. Closing band ===== */
+.fascia { margin-top: 16px; padding: 44px 28px 48px; }
+.fascia .orbita { width: 240px; height: 157px; }
+.fascia .orbita-arco { stroke: var(--on-ink); opacity: .3; }
+.tre-righe { list-style: none; display: grid; gap: 28px; padding-right: 72px; }
+.tre-righe li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 8px; }
+.tre-numero { display: grid; justify-items: start; align-content: start; gap: 10px; grid-row: span 2; padding-top: .5em; color: rgba(250,247,242,.6); font: 500 15px/1 var(--font-display); }
+.tre-numero .ico { width: 22px; height: 22px; color: var(--coral); stroke-width: 2; }
+.tre-frase { margin: 0; color: var(--on-ink); font: 500 clamp(26px, 4.2vw, 42px)/1.08 var(--font-display); letter-spacing: -.035em; }
+.tre-sotto { margin: 0; color: var(--on-ink-soft); max-width: 46ch; }
+.fascia > .filo { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 0; background: var(--on-ink-track); }
+@media (max-width: 559px) { .fascia { padding: 76px 20px 44px; } .fascia .orbita { width: 150px; height: 98px; } .tre-righe { padding-right: 0; } }
+
+/* ===== 17. After the course ===== */
+.letture { list-style: none; display: grid; gap: 12px; max-width: 65ch; }
+.letture li { position: relative; padding-left: 22px; color: var(--soft); }
+.letture li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--coral); }
+.letture .fuori { display: flex; width: fit-content; margin-top: 2px; }
+.piede { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* ===== 18. Who you are: the name for the race ===== */
+.barra-chi { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; max-width: 168px; padding: 0 10px; border-radius: 6px; color: var(--ink); font: 600 14px/1.2 var(--font-body); text-decoration: none; white-space: nowrap; }
+.barra-chi .ico { width: 18px; height: 18px; color: var(--coral); }
+.barra-chi-testo { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) and (pointer: fine) { .barra-chi:hover { background: rgba(46,32,77,.06); } }
+@media (max-width: 479px) { .barra-chi { padding: 0 8px; } .barra-chi-testo { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); } }
+.chi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; align-items: center; max-width: 600px; margin-top: 24px; padding: 14px 16px 16px; }
+.chi-titolo { margin: 0; color: var(--ink); font: 500 22px/1.2 var(--font-display); letter-spacing: -.02em; }
+.campo { display: block; width: 100%; min-height: 44px; margin: 0; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background-color: #fff; color: var(--ink); font: 400 16px/1.4 var(--font-body); caret-color: var(--purple); transition: border-color .15s var(--ease-ui), box-shadow .15s var(--ease-ui); }
+.campo:focus-visible { outline: 0; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,53,242,.14); }
+.campo::placeholder { color: var(--muted); opacity: 1; }
+.campo[aria-invalid="true"] { border-color: var(--coral-700); }
+select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FC4F3F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px 18px; cursor: pointer; text-overflow: ellipsis; }
+.chi-nuovo { grid-column: 1 / -1; display: flex; gap: 8px; margin: 0; }
+.chi-nuovo .campo { flex: 1; min-width: 0; }
+.chi-nuovo .btn { flex: none; }
+.chi-errore, .chi-nota { grid-column: 1 / -1; margin: 0; font-size: 15px; line-height: 1.45; }
+.chi-errore { color: var(--coral-700); font-weight: 500; }
+.chi-nota { color: var(--soft); }
+@media (max-width: 479px) { .chi { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+
+/* ===== 19. A closed card that opens on a click: GitHub da zero ===== */
+.apri { margin-top: 16px; }
+.apri > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 56px; padding: 10px 16px 10px 20px; border-radius: 11px; list-style: none; cursor: pointer; }
+.apri > summary::-webkit-details-marker { display: none; }
+.apri[open] > summary { border-radius: 11px 11px 0 0; border-bottom: 1px solid var(--hair); }
+@media (hover: hover) and (pointer: fine) { .apri > summary:hover { background: #F6F3FB; } }
+.apri-titolo { margin-right: auto; color: var(--ink); font: 500 18px/1.3 var(--font-display); letter-spacing: -.015em; }
+.apri-segno { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font: 600 14px/1.2 var(--font-body); }
+.apri-segno .ico { width: 18px; height: 18px; color: var(--coral); transition: transform .2s var(--ease-ui); }
+.apri[open] .apri-segno .ico { transform: rotate(180deg); }
+.apri .si, .apri[open] .no { display: none; }
+.apri[open] .si { display: inline; }
+.apri-corpo { padding: 4px 20px 20px; }
+.glossario { display: grid; gap: 10px; margin: 14px 0 0; }
+.glossario > div { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 2px 16px; }
+.glossario dt { color: var(--ink); font-weight: 600; }
+.glossario dd { margin: 0; color: var(--soft); }
+.apri-corpo .dato { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 10px; }
+.apri-corpo .letture .fuori { display: block; width: auto; }
+.apri-corpo .letture .fuori .ico { display: inline-block; margin-left: 4px; vertical-align: -3px; }
+@media (max-width: 519px) { .glossario > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== 20. Stickers: a burst from a tick, gone in under two seconds ===== */
+.adesivi { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; contain: strict; }
+.adesivo { position: absolute; top: 0; left: 0; display: block; max-width: none; margin: 0; pointer-events: none; -webkit-user-select: none; user-select: none; will-change: transform; }
+.adesivo-taglio > img { position: relative; display: block; width: 100%; height: 100%; }
+.adesivo-ombra { position: absolute; pointer-events: none; }
+.adesivo-clip { border: 2px solid #FAF7F2; border-radius: 14px; box-shadow: 0 0 0 1px rgba(46,32,77,.1), 0 8px 20px -6px rgba(46,32,77,.45); }
+</style>
+</head>
+<body>
+
+<!-- Icons: outlined, 1.5px stroke, drawn once and reused with <use> -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-spunta" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-prova" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5l4.5 3.5-4.5 3.5z"/></symbol>
+  <symbol id="i-bonus" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z"/></symbol>
+  <symbol id="i-rompe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M6 6l3.5 3.5M14.5 14.5L18 18M18 6l-3.5 3.5M9.5 14.5L6 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-cartella" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-spina" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol>
+  <symbol id="i-finestra" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M7 6.8h.01M9.5 6.8h.01"/></symbol>
+  <symbol id="i-browser" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M14.5 9v10.5"/></symbol>
+  <symbol id="i-avanti" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-indietro" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-giu" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"/></symbol>
+</svg>
+
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<!-- ===== barra ===== -->
+<header class="barra" id="barra">
+  <div class="barra-dentro">
+    <span class="barra-nome">Due ore con Claude</span>
+    <p class="barra-stato"><span class="rullo" id="stato-qui">Inizio</span></p>
+    <div class="barra-conto">
+      <span class="punti" id="punti-barra" aria-hidden="true"><i class="punto"></i><i class="punto"></i><i class="punto"></i><i class="punto"></i><i class="punto"></i><i class="punto"></i></span>
+      <span><span class="rullo" id="conto-barra">0</span> di 6 <span class="barra-parola">fatti</span><span class="sr"> capitoli con esercizio</span></span>
+    </div>
+    <a class="barra-chi" href="#chi-sei" id="barra-chi"><svg class="ico" aria-hidden="true"><use href="#i-persona"/></svg><span class="barra-chi-testo" id="barra-chi-testo">Chi sei?</span></a>
+    <button type="button" class="btn quiet stretto" id="tappe-btn" aria-expanded="false" aria-controls="tappe">Capitoli</button>
+  </div>
+  <div class="filo barra-filo" aria-hidden="true"><span class="filo-pieno" id="filo-barra" style="--p:0"></span></div>
+</header>
+
+<div class="pagina">
+
+<!-- ===== tappe: the rail of chapter names, no times ===== -->
+<nav class="tappe" id="tappe" aria-label="Capitoli">
+  <ol class="tappe-lista" id="tappe-lista">
+    <li><a href="#inizio"><i class="tappa-punto"></i><span class="tappa-num"></span><span>Inizio</span></a></li>
+    <li class="tappa-es" data-fatto="prima"><a href="#prima"><i class="tappa-punto punto-fatto"></i><span class="tappa-num"></span><span>Prima del corso</span></a></li>
+    <li><a href="#capitoli"><i class="tappa-punto"></i><span class="tappa-num"></span><span>I capitoli</span></a></li>
+    <li><a href="#apertura"><i class="tappa-punto"></i><span class="tappa-num">1</span><span>Apertura</span></a></li>
+    <li><a href="#mappa"><i class="tappa-punto"></i><span class="tappa-num">2</span><span>La mappa, un pezzo alla volta</span></a></li>
+    <li class="tappa-es" data-fatto="collegati"><a href="#collegati"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">3</span><span>Collegati</span></a></li>
+    <li class="tappa-es" data-fatto="viaggi"><a href="#viaggi"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">4</span><span>I miei viaggi, in chat</span></a></li>
+    <li class="tappa-es" data-fatto="contesto"><a href="#contesto"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">5</span><span>Il contesto</span></a></li>
+    <li><a href="#pausa"><i class="tappa-punto"></i><span class="tappa-num">6</span><span>Pausa</span></a></li>
+    <li class="tappa-es" data-fatto="app"><a href="#app"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">7</span><span>Dall'artifact a un'app tua</span></a></li>
+    <li class="tappa-es" data-fatto="viva"><a href="#viva"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">8</span><span>Rendila viva</span></a></li>
+    <li class="tappa-es" data-fatto="sessione"><a href="#sessione"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">9</span><span>Sessione nuova</span></a></li>
+    <li><a href="#dopo"><i class="tappa-punto"></i><span class="tappa-num"></span><span>Dopo</span></a></li>
+  </ol>
+</nav>
+
+<main id="contenuto">
+
+<!-- ===== inizio ===== -->
+<section id="inizio" class="copertina">
+  <!-- orbit: the coral dot moves one step each time a chapter with an exercise is ticked -->
+  <svg class="orbita" viewBox="0 0 460 300" aria-hidden="true" focusable="false">
+    <circle class="orbita-arco" cx="400" cy="-40" r="230"/>
+    <circle class="orbita-arco" cx="330" cy="40" r="112"/>
+    <g class="orbita-giro" id="orbita-inizio" style="--k:0"><circle class="orbita-punto" cx="183.9" cy="38.7" r="9"/></g>
+  </svg>
+  <h1 id="titolo"><span class="mask"><span class="mask-in">Due</span></span> <span class="mask"><span class="mask-in">ore</span></span> <span class="mask"><span class="mask-in t-corallo">con</span></span> <span class="mask"><span class="mask-in t-corallo">Claude</span></span></h1>
+  <p class="attacco">Corso pratico, in chiamata. Mercoledì 16 dicembre 2026, dalle 15:00 alle 17:00 a Londra (dalle 16:00 alle 18:00 in Italia).</p>
+  <p class="promessa">Una storia sola: i tuoi viaggi. Parti dalla tua posta e chiudi con un link a un'app tua, con un database dietro, senza scrivere codice.</p>
+
+  <!-- who you are: the name the race page shows. The names come from the race endpoint only on the course site (see the script); elsewhere a few made-up ones -->
+  <div class="riquadro chi" id="chi-sei">
+    <label class="chi-titolo" for="chi-nome">Chi sei?</label>
+    <select class="campo" id="chi-nome">
+      <option value="" disabled selected>Scegli il tuo nome</option>
+      <option value="" id="chi-aggiungi">Aggiungi il tuo nome</option>
+    </select>
+    <form class="chi-nuovo" id="chi-nuovo" hidden>
+      <label class="sr" for="chi-testo">Il tuo nome</label>
+      <input class="campo" type="text" id="chi-testo" maxlength="40" autocomplete="given-name" spellcheck="false" placeholder="Nome, più l'iniziale se c'è già">
+      <button type="submit" class="btn stretto">Conferma</button>
+    </form>
+    <p class="chi-errore" id="chi-errore" hidden>Scrivi un nome da 1 a 40 caratteri.</p>
+    <p class="chi-nota" id="chi-dentro" hidden>Sei nella corsa: Dan la mostra sullo schermo. <a class="fuori" href="../corsa/">Guarda la corsa<svg class="ico"><use href="#i-ne"/></svg></a></p>
+    <p class="chi-nota" id="chi-anteprima" hidden>Anteprima: la corsa vera funziona sulla pagina del corso.</p>
+  </div>
+
+  <!-- the nine chapters as signal lines: a high filled-ring dot is a chapter with an exercise, a small grey one is a chapter you watch -->
+  <figure class="cap-fig">
+    <div class="segnali" id="segnali">
+      <a class="segnale guarda" href="#apertura" style="--h:.46"><i class="segnale-punto"></i><span class="sr">Capitolo 1: Apertura</span></a>
+      <a class="segnale guarda" href="#mappa" style="--h:.46"><i class="segnale-punto"></i><span class="sr">Capitolo 2: La mappa, un pezzo alla volta</span></a>
+      <a class="segnale" href="#collegati" data-fatto="collegati" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 3: Collegati</span></a>
+      <a class="segnale" href="#viaggi" data-fatto="viaggi" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 4: I miei viaggi, in chat</span></a>
+      <a class="segnale" href="#contesto" data-fatto="contesto" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 5: Il contesto</span></a>
+      <a class="segnale guarda" href="#pausa" style="--h:.2"><i class="segnale-punto"></i><span class="sr">Capitolo 6: Pausa</span></a>
+      <a class="segnale" href="#app" data-fatto="app" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 7: Dall'artifact a un'app tua</span></a>
+      <a class="segnale" href="#viva" data-fatto="viva" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 8: Rendila viva</span></a>
+      <a class="segnale" href="#sessione" data-fatto="sessione" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 9: Sessione nuova</span></a>
+    </div>
+    <div class="filo" aria-hidden="true"></div>
+    <div class="asse" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+    <figcaption><span class="rullo" id="didascalia">9 capitoli</span></figcaption>
+  </figure>
+
+  <div class="riquadro leggere">
+    <h2 class="riquadro-titolo">Come leggere questa pagina</h2>
+    <ul>
+      <li>Ogni esercizio comincia con <strong>Cosa impariamo</strong>. I prompt si copiano interi.</li>
+      <li><span class="tag prova">da provare</span> nessuna fonte ufficiale lo garantisce. Dan lo prova su un computer pulito prima del corso: se non funziona, non sei tu.</li>
+      <li><span class="tag">dal vivo</span> lo fa Dan, tu guardi. <span class="tag">esempio</span> risposte inventate.</li>
+      <li>Stato al 9 dicembre 2026. I nomi dei menu sono tradotti dalla documentazione in inglese: se la tua app mostra altro, vale la tua app.</li>
+    </ul>
+    <p class="nota-memoria" hidden>Su questo dispositivo le spunte non si salvano.</p>
+  </div>
+</section>
+
+<!-- ===== prima ===== -->
+<section id="prima" class="sezione">
+  <header class="testa">
+    <h2>Prima del corso</h2>
+  </header>
+  <p class="attacco">In chiamata installare costa caro: queste cose si fanno prima.</p>
+
+  <div class="carta">
+    <div class="carta-testa">
+      <h3>Tre cose da avere</h3>
+      <span class="punti" data-punti="prima-cose" aria-hidden="true"><i class="punto"></i><i class="punto"></i><i class="punto"></i></span>
+      <span class="conto"><span class="rullo" data-conto="prima-cose" data-tutto="Pronto">0 di 3</span></span>
+    </div>
+    <ol class="spunte">
+      <li>
+        <div>
+          <p class="spunta-titolo"><strong>Claude con un piano a pagamento</strong> (basta Pro) e l'app desktop installata, con l'accesso fatto.</p>
+          <p class="spunta-come">Devi vedere la scheda Code; non serve installare altro.</p>
+          <p class="spunta-link"><a class="fuori" href="https://code.claude.com/docs/en/desktop-quickstart">code.claude.com/docs/en/desktop-quickstart<svg class="ico"><use href="#i-ne"/></svg></a></p>
+        </div>
+        <button type="button" class="interruttore" aria-pressed="false" data-tick="prima-claude" data-gruppo="prima prima-cose"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: Claude</span></button>
+      </li>
+      <li>
+        <div>
+          <p class="spunta-titolo"><strong>Un account GitHub</strong>, gratuito.</p>
+          <p class="spunta-link"><a class="fuori" href="https://github.com/signup">github.com/signup<svg class="ico"><use href="#i-ne"/></svg></a></p>
+        </div>
+        <button type="button" class="interruttore" aria-pressed="false" data-tick="prima-github" data-gruppo="prima prima-cose"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: GitHub</span></button>
+      </li>
+      <li>
+        <div>
+          <p class="spunta-titolo"><strong>Un account Supabase</strong>, gratuito, con un progetto vuoto chiamato <code>viaggi</code>.</p>
+          <p class="spunta-come">Il piano gratuito tiene al massimo due progetti attivi, e mette in pausa un progetto dopo una settimana senza uso: la mattina del corso aprilo e, se serve, premi Resume project. La password del database che ti chiede non serve.</p>
+          <p class="spunta-link"><a class="fuori" href="https://supabase.com/dashboard">supabase.com/dashboard<svg class="ico"><use href="#i-ne"/></svg></a></p>
+        </div>
+        <button type="button" class="interruttore" aria-pressed="false" data-tick="prima-supabase" data-gruppo="prima prima-cose"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: Supabase</span></button>
+      </li>
+    </ol>
+  </div>
+
+  <!-- the deep-dive for GitHub beginners: closed until clicked; chapter 7 links here -->
+  <details class="carta apri" id="github-da-zero">
+    <summary><span class="apri-titolo">GitHub da zero</span><span class="apri-segno"><span class="no">Apri</span><span class="si">Chiudi</span><svg class="ico" aria-hidden="true"><use href="#i-giu"/></svg></span></summary>
+    <div class="apri-corpo">
+      <dl class="glossario">
+        <div><dt>Repository</dt><dd>La cartella del progetto, con tutta la sua storia.</dd></div>
+        <div><dt>Commit</dt><dd>Una foto della cartella, con una frase che dice cosa è cambiato.</dd></div>
+        <div><dt>Push</dt><dd>Manda le foto su GitHub.</dd></div>
+        <div><dt>GitHub Pages</dt><dd>Pubblica la cartella come sito, a un indirizzo come <code>https://nome.github.io/progetto/</code>.</dd></div>
+        <div><dt>Pubblico o privato</dt><dd>Sul piano gratuito Pages vuole il repository pubblico. Chiunque può leggere i file, quindi niente segreti; la chiave pubblicabile di Supabase è fatta per stare in chiaro.</dd></div>
+      </dl>
+      <p class="dato">Tre guide ufficiali <span class="tag">in inglese</span></p>
+      <ul class="letture">
+        <li>Hello World: il tutorial di base, senza codice e senza riga di comando. <a class="fuori" href="https://docs.github.com/en/get-started/using-github/hello-world">docs.github.com/en/get-started/using-github/hello-world<svg class="ico"><use href="#i-ne"/></svg></a></li>
+        <li>Getting started with Git. <a class="fuori" href="https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git">docs.github.com/en/get-started/learning-to-code/getting-started-with-git<svg class="ico"><use href="#i-ne"/></svg></a></li>
+        <li>GitHub for Beginners. <a class="fuori" href="https://github.blog/developer-skills/github/github-for-beginners-your-roadmap-to-mastering-the-github-essentials/">github.blog/developer-skills/github/github-for-beginners-your-roadmap-to-mastering-the-github-essentials<svg class="ico"><use href="#i-ne"/></svg></a></li>
+      </ul>
+    </div>
+  </details>
+
+  <article class="esercizio spazio" id="es-prima">
+    <header class="es-testa">
+      <span class="es-num" aria-hidden="true"><svg class="ico" style="display:block"><use href="#i-cartella"/></svg></span>
+      <h3 class="es-titolo">Un prompt che prepara il computer</h3>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="prima-computer" data-gruppo="prima"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il computer</span></button>
+    </header>
+    <div class="parte">
+      <p>Claude installa git e GitHub CLI, gli strumenti per pubblicare su GitHub, e ti fa entrare in GitHub dal browser. I comandi li scrive lui.</p>
+      <p><strong>Dove:</strong> in Documenti crea una cartella <code>viaggi</code>: è la cartella di tutto il corso. App Claude, scheda Code, sessione nuova, Local, apri <code>viaggi</code>. Sotto la casella, nei permessi, scegli <strong>Accetta modifiche</strong>: Claude scrive i file da solo e ti chiede prima di ogni comando. Quando chiede, leggi e consenti.</p>
+    </div>
+    <div class="parte">
+      <div class="copia" data-prompt="prima-computer">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Preparami il computer per pubblicare su GitHub. Fai tu, un passo alla volta, e spiegami ogni passo in una riga senza gergo.
+1. Controlla se ci sono git e GitHub CLI (gh). Installa solo quello che manca, nel modo ufficiale per il mio sistema. Usa solo comandi che non aspettano risposte da tastiera: su Windows, winget con le opzioni che accettano da sole gli accordi. Su Mac, se manca Homebrew non installarlo: usa i file ufficiali di gh dalla pagina delle release di GitHub CLI.
+2. Fammi entrare in GitHub con gh, dal browser e in HTTPS. Avvia l'accesso in modo da darmi subito il codice e il link, poi aspetta che io abbia finito. Fai in modo che anche git usi questo accesso.
+3. Imposta nome ed email per i commit prendendoli dal mio account GitHub (va bene l'indirizzo noreply di GitHub).
+4. Alla fine controlla che tutto funzioni e dimmi con quale nome sono dentro GitHub.
+Se ti serve un mio clic o la password del computer, fermati e dimmi esattamente cosa fare. Non chiedermi mai la password di GitHub.</p>
+      </div>
+      <p class="capisci"><strong>Fatto quando:</strong> Claude ti dice il tuo nome utente GitHub.</p>
+    </div>
+    <div class="parte">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+      <ul>
+        <li>Il computer chiede un permesso, o il Mac propone gli strumenti per sviluppatori: è l'installazione. Consenti, aspetta, poi scrivi a Claude «fatto».</li>
+        <li>Il Mac chiede se Claude può accedere a Documenti o a Download: consenti. <span class="tag prova">da provare</span></li>
+        <li>git o gh «non trovati» appena installati: chiudi del tutto l'app Claude (su Mac Cmd+Q, su Windows anche dall'icona vicino all'orologio), riaprila, sessione nuova in <code>viaggi</code>, incolla di nuovo il prompt. Salta da solo quello che è fatto.</li>
+        <li>L'accesso a GitHub non parte: scrivi a Claude «L'accesso non funziona: trova un'altra strada e guidami un clic alla volta.» Se ancora niente, scrivilo nel gruppo prima del corso: lo sistemiamo insieme.</li>
+      </ul>
+    </div>
+  </article>
+
+  <p class="testo spazio">Ti manca qualcosa il giorno del corso? Fai coppia con chi ha tutto.</p>
+</section>
+
+<!-- ===== capitoli ===== -->
+<section id="capitoli" class="sezione">
+  <header class="testa">
+    <h2>I capitoli</h2>
+  </header>
+  <ol class="indice">
+    <li><a href="#apertura"><span class="indice-num">1</span><span>Apertura</span></a></li>
+    <li><a href="#mappa"><span class="indice-num">2</span><span>La mappa, un pezzo alla volta</span></a></li>
+    <li class="indice-es" data-fatto="collegati"><a href="#collegati"><span class="indice-num punto-fatto">3</span><span>Collegati</span></a></li>
+    <li class="indice-es" data-fatto="viaggi"><a href="#viaggi"><span class="indice-num punto-fatto">4</span><span>I miei viaggi, in chat</span></a></li>
+    <li class="indice-es" data-fatto="contesto"><a href="#contesto"><span class="indice-num punto-fatto">5</span><span>Il contesto</span></a></li>
+    <li><a href="#pausa"><span class="indice-num">6</span><span>Pausa</span></a></li>
+    <li class="indice-es" data-fatto="app"><a href="#app"><span class="indice-num punto-fatto">7</span><span>Dall'artifact a un'app tua</span></a></li>
+    <li class="indice-es" data-fatto="viva"><a href="#viva"><span class="indice-num punto-fatto">8</span><span>Rendila viva</span></a></li>
+    <li class="indice-es" data-fatto="sessione"><a href="#sessione"><span class="indice-num punto-fatto">9</span><span>Sessione nuova</span></a></li>
+  </ol>
+  <p class="testo spazio">E alla fine: <a href="#dopo">Dopo</a>, compiti e dove imparare.</p>
+
+  <div class="riquadro spazio">
+    <h3 class="riquadro-titolo">Se ti blocchi</h3>
+    <ul>
+      <li>Un errore che non capisci: incollalo a Claude così com'è e chiedi cosa vuol dire.</li>
+      <li>Sei indietro: non saltare il passo, chiedi a chi l'ha finito di condividere lo schermo.</li>
+      <li>Scrivi nella chat della chiamata a che capitolo sei.</li>
+      <li>Claude ti dice che hai finito il limite: segui lo schermo condiviso, e riprendi a casa.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== apertura (capitolo 1) ===== -->
+<section id="apertura" class="sezione" data-num="1">
+  <header class="testa">
+    <div class="testa-riga"><span class="etichetta">Capitolo 1</span></div>
+    <h2>Apertura</h2>
+  </header>
+  <p class="cenno"><span class="tag">dal vivo</span>Claude legge le risposte del sondaggio dal database dove sono finite.</p>
+  <div class="carta">
+    <div class="copia" data-prompt="apertura">
+      <div class="copia-testa"><span class="tag">la usa Dan</span><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+      <p class="prompt">Leggi le risposte del sondaggio da Supabase e dimmi in cinque righe che gruppo siamo oggi: quanti per livello e cosa vogliono costruire. Niente nomi.</p>
+    </div>
+  </div>
+  <p class="attacco spazio">Il sondaggio è il tipo di app che costruisci oggi: una pagina, un database, un link. E i vostri tre obiettivi ci sono tutti: un sito pubblicato (<a href="#app">capitolo 7</a>), un'app tipo Todoist (<a href="#viva">capitolo 8</a>), e il primo pezzo di un agente, Claude che legge la tua posta e lavora da solo a orari fissi (<a href="#collegati">capitolo 3</a>, e i <a href="#dopo">compiti</a>).</p>
+</section>
+
+<!-- ===== mappa (capitolo 2): four pieces, one at a time. Without the script every panel shows, in order ===== -->
+<section id="mappa" class="sezione" data-num="2">
+  <header class="testa">
+    <div class="testa-riga"><span class="etichetta">Capitolo 2</span></div>
+    <h2>La mappa, un pezzo alla volta</h2>
+  </header>
+
+  <figure class="figura carta" id="mappa-passi">
+    <div class="passi-testa">
+      <div class="filo passi-filo" aria-hidden="true"><span class="filo-pieno" id="passi-filo" style="--p:0"></span></div>
+      <ol class="passi" role="tablist" aria-label="La mappa, un pezzo alla volta">
+        <li role="presentation" class="passato"><button type="button" class="passo-btn" role="tab" id="passo-1-tab" aria-controls="passo-1" aria-selected="true"><span class="passo-punto">1</span><span>Chat e Code</span></button></li>
+        <li role="presentation"><button type="button" class="passo-btn" role="tab" id="passo-2-tab" aria-controls="passo-2" aria-selected="false" tabindex="-1"><span class="passo-punto">2</span><span>Plugin e connettori</span></button></li>
+        <li role="presentation"><button type="button" class="passo-btn" role="tab" id="passo-3-tab" aria-controls="passo-3" aria-selected="false" tabindex="-1"><span class="passo-punto">3</span><span>Artifact</span></button></li>
+        <li role="presentation"><button type="button" class="passo-btn" role="tab" id="passo-4-tab" aria-controls="passo-4" aria-selected="false" tabindex="-1"><span class="passo-punto">4</span><span>Claude in Chrome</span></button></li>
+      </ol>
+    </div>
+
+    <!-- passo 1 -->
+    <div class="pannello mostra" role="tabpanel" id="passo-1" aria-labelledby="passo-1-tab">
+      <h3><svg class="ico"><use href="#i-chat"/></svg>Chat e Code</h3>
+      <div class="quadro" aria-hidden="true">
+        <div class="duo">
+          <div class="duo-pezzo"><svg class="ico"><use href="#i-chat"/></svg><b>Chat</b><span>risponde</span></div>
+          <div class="duo-pezzo scuro"><svg class="ico"><use href="#i-cartella"/></svg><b>Code</b><span>costruisce</span></div>
+        </div>
+      </div>
+      <p>La chat è la casella dei messaggi: chiedi, deleghi, e le affidi lavori da fare da sola a orari fissi. Code è una scheda dell'app desktop che lavora in una cartella del tuo computer: crea file, esegue comandi, controlla nell'anteprima, e il lavoro resta lì. La chat risponde, Code costruisce.</p>
+    </div>
+
+    <!-- passo 2 -->
+    <div class="pannello" role="tabpanel" id="passo-2" aria-labelledby="passo-2-tab">
+      <h3><svg class="ico"><use href="#i-spina"/></svg>Plugin e connettori</h3>
+      <div class="quadro presa" aria-hidden="true">
+        <span class="chip piena">Claude</span>
+        <span class="presa-filo"></span>
+        <span class="presa-servizi"><span class="chip">Gmail</span><span class="chip">Google Calendar</span><span class="chip">Supabase</span></span>
+        <span class="pacchetto"><span class="pacchetto-nome">Plugin</span><span class="chip quieta">connettori</span><span class="chip quieta">skill</span></span>
+      </div>
+      <p>Un connettore collega Claude a un tuo servizio: posta, calendario, database. Un plugin è un pacchetto pronto che mette insieme connettori e istruzioni per fare un lavoro (le skill). Si aggiungono una volta, da Personalizza, e valgono anche in Code. Oggi colleghi tre connettori: Gmail, Google Calendar e Supabase.</p>
+      <p>Piccola nota: «Verificato da Anthropic» vuol dire provato, non garantito. Aggiungi solo quello che ti serve.</p>
+    </div>
+
+    <!-- passo 3 -->
+    <div class="pannello" role="tabpanel" id="passo-3" aria-labelledby="passo-3-tab">
+      <h3><svg class="ico"><use href="#i-finestra"/></svg>Artifact</h3>
+      <div class="quadro" aria-hidden="true">
+        <div class="finestra">
+          <div class="finestra-barra"><i></i><i></i><i></i><span>Claude</span></div>
+          <div class="finestra-corpo"><span class="chip">la cambi chiedendo</span><span class="chip">la usi subito</span><span class="chip">la condividi con un link</span><span class="chip">tiene dei dati</span></div>
+        </div>
+      </div>
+      <p>Una piccola app dentro Claude, fatta con un prompt: la cambi chiedendo, la usi subito, la condividi con un link, tiene dei dati e da Pro in su usa i connettori. Il limite: vive dentro Claude. Se legge dai connettori, chi la apre vede i suoi dati, non i tuoi; e un artifact che si collega ad altri siti non si condivide con «Chiunque abbia il link». Per un'app che chiunque apre da un link, con un database tuo, dopo l'artifact costruisci un'app tua.</p>
+    </div>
+
+    <!-- passo 4 -->
+    <div class="pannello" role="tabpanel" id="passo-4" aria-labelledby="passo-4-tab">
+      <h3><svg class="ico"><use href="#i-browser"/></svg>Claude in Chrome</h3>
+      <div class="quadro" aria-hidden="true">
+        <div class="finestra">
+          <div class="finestra-barra"><i></i><i></i><i></i><span class="scheda-finta"></span><span class="scheda-finta"></span></div>
+          <div class="browser-corpo">
+            <div class="pagina-finta"><b></b><b></b><b class="corta"></b><b></b><b class="corta"></b></div>
+            <div class="pannello-claude"><span>Claude</span><b></b><b class="corta"></b><b></b></div>
+          </div>
+        </div>
+      </div>
+      <p>Un'estensione di Chrome, per tutti i piani a pagamento: Claude legge le pagine, clicca, scrive e compila moduli nelle tue schede, con i tuoi accessi. Serve sui siti senza connettore. Oggi lo vedi in una demo.</p>
+
+      <div class="riquadro demo">
+        <h4 class="riquadro-titolo">Demo di Dan: Claude in Chrome <span class="tag">dal vivo</span></h4>
+        <ol>
+          <li>Chrome aperto, il pannello di Claude accanto alla pagina: «Lavora qui, con i miei accessi, dove non c'è un connettore.»</li>
+          <li>Su un sito di voli, il prompt qui sotto. Fai notare che cerca, clicca e legge da solo.</li>
+          <li>La regola di casa: acquisti e pagamenti non li fa mai, e non crea account. Prima di inserire dati sensibili, concedere autorizzazioni o cancellare per sempre, chiede a te. Con «Approva manualmente» chiede prima di ogni azione.</li>
+        </ol>
+        <div class="copia" data-prompt="mappa-chrome">
+          <div class="copia-testa"><span class="tag">la usa Dan</span><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+          <p class="prompt">Cerca su questo sito un volo da Londra a [una destinazione dei miei viaggi] per un weekend del mese prossimo e dimmi le tre opzioni più economiche, con orari e prezzo. Non prenotare niente: fermati alla pagina dei risultati.</p>
+        </div>
+        <p class="testo">Piano B, se il sito mostra un controllo anti robot (Claude si ferma, ed è giusto): sulla pagina dei viaggi costruita provando il corso, «Dimmi cosa vedi, poi sposta un viaggio in Da rifare.»</p>
+      </div>
+    </div>
+
+    <div class="passi-nav" id="passi-nav">
+      <span class="conto"><span class="rullo" id="passo-conto">1 di 4</span></span>
+      <button type="button" class="btn quiet stretto" id="passo-prima" aria-disabled="true"><svg class="ico"><use href="#i-indietro"/></svg>Indietro</button>
+      <button type="button" class="btn stretto" id="passo-dopo">Avanti<svg class="ico"><use href="#i-avanti"/></svg></button>
+    </div>
+  </figure>
+
+  <div class="riquadro spazio" id="approfondire">
+    <h3 class="riquadro-titolo">Per approfondire</h3>
+    <p class="testo">Da leggere dopo.</p>
+    <ul>
+      <li><strong>Memoria.</strong> Claude può ricordare cose di te tra una chat e l'altra, e si può correggere. Il CLAUDE.md di oggi è la memoria che scrivi tu.</li>
+      <li><strong>Progetti.</strong> Uno spazio con istruzioni e file che ogni chat del progetto legge: il cugino, in chat, della cartella con CLAUDE.md.</li>
+      <li><strong>Piani e limiti.</strong> Il piano Free non ha Code. Il limite di cinque ore e quello settimanale valgono insieme per chat e Code. In Code il modello predefinito è Opus: oggi il selettore non si tocca.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== collegati (capitolo 3) ===== -->
+<section id="collegati" class="sezione" data-num="3">
+  <header class="testa">
+    <div class="testa-riga"><span class="etichetta">Capitolo 3</span></div>
+    <h2>Collegati</h2>
+  </header>
+  <article class="esercizio">
+    <header class="es-testa">
+      <span class="es-num" aria-hidden="true"><span class="es-cifra">3</span><svg class="ico"><use href="#i-spunta"/></svg></span>
+      <p class="impariamo"><strong>Cosa impariamo:</strong> un connettore si collega una volta, da Personalizza, e da lì Claude può leggere posta e calendario in ogni chat, e anche in Code.</p>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="collegati"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 3</span></button>
+    </header>
+    <div class="parte">
+      <p>Entri dal browser con il tuo account: nessuna password o token in chat.</p>
+      <p><strong>Dove:</strong> app Claude, barra laterale, <strong>Personalizza</strong>, poi <strong>Connettori</strong>. Se la barra mostra <strong>Plugin</strong>, apri Plugin. Oppure, nel browser, <a class="fuori" href="https://claude.ai/customize/connectors">claude.ai/customize/connectors<svg class="ico"><use href="#i-ne"/></svg></a>.</p>
+      <ol>
+        <li>Se vedi <strong>Scopri</strong>, aprilo e cerca il servizio.</li>
+        <li>Aggiungi Gmail, poi Google Calendar, con il tuo account Google.</li>
+        <li>Aggiungi Supabase (serve al <a href="#app">capitolo 7</a>) e scegli l'organizzazione con il progetto <code>viaggi</code>.</li>
+        <li>Torna alla chat, conversazione nuova.</li>
+      </ol>
+    </div>
+    <div class="parte">
+      <div class="copia" data-prompt="collegati">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Guarda la mia posta degli ultimi due giorni e il mio calendario di oggi e domani. Dimmi cosa richiede la mia attenzione oggi, in ordine di urgenza, in dieci righe al massimo. Salta newsletter e pubblicità.</p>
+      </div>
+      <p class="capisci"><strong>Fatto quando:</strong> hai una lista corta, con mittenti e appuntamenti veri.</p>
+    </div>
+    <div class="parte">
+      <p><strong>Poi prova:</strong> «Elenca i miei progetti Supabase.» Deve comparire <code>viaggi</code>, attivo. Se è in pausa: «Riattivalo.» Ci mette qualche minuto: intanto vai avanti.</p>
+    </div>
+    <div class="parte">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+      <ul>
+        <li>Non vede la posta: nella casella premi <strong>+</strong>, poi Connettori, e controlla che Gmail sia acceso in questa chat. Se Claude chiede il permesso per uno strumento, scegli «Consenti sempre». Se non basta, chat nuova, poi rifai l'accesso a Gmail.</li>
+        <li>Account Google di lavoro: l'amministratore può bloccare i connettori. Usa quello personale.</li>
+        <li>Troppo rumore: aggiungi «escludi il marketing e le mail automatiche».</li>
+      </ul>
+    </div>
+    <div class="parte bonus">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-bonus"/></svg>Bonus</h4>
+      <p>Le attività programmate girano nel cloud, anche a computer spento. Scrivi la riga qui sotto, controlla la proposta di Claude e premi <strong>Pianifica</strong>. Perché giri da sola, nella pagina del connettore Gmail metti gli strumenti di lettura su «Consenti sempre».</p>
+      <div class="copia" data-prompt="collegati-ogni-giorno">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Fallo ogni giorno feriale alle 8:00.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===== viaggi (capitolo 4) ===== -->
+<section id="viaggi" class="sezione" data-num="4">
+  <header class="testa">
+    <div class="testa-riga"><span class="etichetta">Capitolo 4</span></div>
+    <h2>I miei viaggi, in chat</h2>
+  </header>
+  <article class="esercizio">
+    <header class="es-testa">
+      <span class="es-num" aria-hidden="true"><span class="es-cifra">4</span><svg class="ico"><use href="#i-spunta"/></svg></span>
+      <p class="impariamo"><strong>Cosa impariamo:</strong> dalla posta a un'app in due prompt, e un terzo per portare i viaggi fuori dalla chat. Un artifact si cambia chiedendo, si usa e si condivide.</p>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="viaggi"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 4</span></button>
+    </header>
+    <div class="parte">
+      <p>I tuoi ultimi dieci viaggi sono la storia di tutto il corso. Pochi viaggi nella posta? Claude te lo dice, e gli altri li aggiungi tu, a voce.</p>
+      <p><strong>Dove:</strong> nella chat, conversazione nuova.</p>
+    </div>
+    <div class="parte">
+      <p class="dato">Prompt 1, trova i viaggi:</p>
+      <div class="copia" data-prompt="viaggi-trova">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Cerca nella mia posta le conferme dei viaggi che ho già fatto, niente viaggi futuri: voli, treni, hotel, Airbnb, noleggi. Raggruppale in viaggi (stessa destinazione, date vicine) finché ne hai 10. Dammi una tabella: destinazione, paese, partenza, ritorno, tipo di viaggio (lavoro, vacanza, weekend, famiglia: scegli tu e dimmi perché), spesa per il trasporto, spesa per l'alloggio, totale. Importi in euro: se un importo era in un'altra valuta, convertilo e dimmelo. Se un importo non c'è, scrivi «non trovato»: non inventare niente. Lascia fuori codici di prenotazione e nomi di altre persone. Se ne trovi meno di 10, dimmelo: gli altri te li dico io.</p>
+      </div>
+      <p class="dato">Prompt 2, l'artifact:</p>
+      <div class="copia" data-prompt="viaggi-artifact">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Con questa tabella fammi un artifact: il mio tracker delle spese. In alto il totale e la spesa per tipo, con un grafico semplice. Sotto, una card per ogni riga, con i dettagli. Filtri per tipo, ordinamento per data o per spesa. Pulito e leggibile anche da telefono.</p>
+      </div>
+      <p class="capisci"><strong>Fatto quando:</strong> l'artifact si apre accanto alla chat e i filtri funzionano.</p>
+    </div>
+    <div class="parte">
+      <p><strong>Poi prova</strong> le tre cose che un artifact sa fare:</p>
+      <ul>
+        <li><strong>Cambialo chiedendo:</strong> «Aggiungi un grafico della spesa per mese», «Colori più caldi, stile rivista di viaggi».</li>
+        <li><strong>Usalo:</strong> filtra, ordina per spesa, trova il viaggio più caro.</li>
+        <li><strong>Condividilo:</strong> pulsante <strong>Condividi</strong>, accesso «Chiunque abbia il link», copia il link e aprilo dal telefono. Dentro ci sono i tuoi viaggi: mandalo solo a chi vuoi.</li>
+      </ul>
+    </div>
+    <div class="parte">
+      <p class="dato">Prompt 3, porta i viaggi fuori dalla chat:</p>
+      <div class="copia" data-prompt="viaggi-csv">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Metti la tabella in un file viaggi.csv da scaricare, con una riga per ogni viaggio e le stesse colonne. Date nel formato 2026-12-16, importi solo come numero, cella vuota se non trovato.</p>
+      </div>
+      <p>Scaricalo nella cartella <code>viaggi</code>; se finisce in Download va bene lo stesso, Code lo trova.</p>
+    </div>
+    <div class="parte">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+      <ul>
+        <li>Meno di dieci viaggi: vanno bene anche cinque, oppure detti tu gli altri: destinazione, mese, spesa a occhio.</li>
+        <li>Un importo sembra inventato: «Ricontrolla gli importi sulle email e segna quelli che non hai trovato.»</li>
+        <li>Niente artifact o niente file: nelle Impostazioni accendi «Crea e modifica file», poi chat nuova.</li>
+        <li>Niente file da scaricare: «Mettilo in un blocco di codice». Copia il blocco e tienilo per il <a href="#app">capitolo 7</a>.</li>
+      </ul>
+    </div>
+    <div class="parte bonus">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-bonus"/></svg>Bonus</h4>
+      <p>Installa l'artifact come app, con finestra e icona sue (beta, Mac e Windows). <span class="tag prova">da provare: dove sta il comando</span></p>
+    </div>
+  </article>
+</section>
+
+<!-- ===== contesto (capitolo 5) ===== -->
+<section id="contesto" class="sezione" data-num="5">
+  <header class="testa">
+    <div class="testa-riga"><span class="etichetta">Capitolo 5</span></div>
+    <h2>Il contesto</h2>
+  </header>
+  <article class="esercizio">
+    <header class="es-testa">
+      <span class="es-num" aria-hidden="true"><span class="es-cifra">5</span><svg class="ico"><use href="#i-spunta"/></svg></span>
+      <p class="impariamo"><strong>Cosa impariamo:</strong> il contesto è la chiave. Scrivi una volta cosa vuoi, in file, e ogni sessione nuova lo sa.</p>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="contesto"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 5</span></button>
+    </header>
+    <div class="parte">
+      <p>Ogni sessione parte vuota: resta solo quello che è scritto. Il modello è lo stesso per tutti; la differenza è quello che sa del tuo progetto. Un buon prompt ha tre parti, contesto, richiesta e formato: il contesto ora lo scrivi una volta, in tre file.</p>
+      <ul>
+        <li><code>CLAUDE.md</code>: le regole. Code lo legge da solo all'inizio di ogni sessione.</li>
+        <li><code>context/brief.md</code>: la tua app, con le tue parole.</li>
+        <li><code>DECISIONS.md</code>: cosa hai scelto e perché.</li>
+      </ul>
+      <p>Corto batte lungo: solo quello che Claude non trova da solo.</p>
+    </div>
+
+    <!-- the interactive part: the formula, a new session with and without the files, signal and noise -->
+    <div class="parte">
+      <figure class="figura" id="formula">
+        <div class="figura-testa"><h4>La formula, oggi.</h4></div>
+        <div class="carta formula-carta">
+          <div class="formula">
+            <span class="formula-casa" id="formula-casa"><button type="button" class="chip piena" id="formula-chip" aria-pressed="false">Contesto</button><span class="chip buco" id="formula-buco" aria-hidden="true" hidden></span></span>
+            <span class="formula-piu" aria-hidden="true">+</span><span class="chip">Richiesta</span><span class="formula-piu" aria-hidden="true">+</span><span class="chip">Formato</span>
+          </div>
+          <div class="cartella"><span class="cartella-nome">viaggi/</span><span class="cartella-posto" id="formula-posto"></span><span>CLAUDE.md</span><span>context/brief.md</span><span>DECISIONS.md</span></div>
+        </div>
+        <p class="figura-riga" aria-live="polite"><span class="rullo" id="formula-riga" data-fuori="Clicca «Contesto»." data-dentro="Lo scrivi una volta, lo legge ogni sessione.">Clicca «Contesto».</span></p>
+      </figure>
+
+      <figure class="figura" id="simula">
+        <div class="figura-testa"><h4>Una sessione nuova, con e senza i file</h4><span class="tag">esempio</span></div>
+        <div class="carta simula">
+          <div>
+            <p class="parte-nome"><code>viaggi/</code></p>
+            <ul class="simula-file">
+              <li><button type="button" class="interruttore" role="switch" aria-checked="true" data-file data-domanda="Che regole seguo? Dove stanno i dati?"><span class="traccia"></span><code>CLAUDE.md</code></button></li>
+              <li><button type="button" class="interruttore" role="switch" aria-checked="true" data-file data-domanda="Di che app parliamo? Quali tipi di viaggio?"><span class="traccia"></span><code>context/brief.md</code></button></li>
+              <li><button type="button" class="interruttore" role="switch" aria-checked="true" data-file data-domanda="Cosa avete già scelto su colori e stile?"><span class="traccia"></span><code>DECISIONS.md</code></button></li>
+            </ul>
+          </div>
+          <div>
+            <p class="parte-nome">Arriva una riga:</p>
+            <p class="bolla">Aggiungi un filtro per tipo di viaggio</p>
+            <p class="contatore"><b><span class="rullo" id="simula-conto">0</span></b><span id="simula-parola">domande</span></p>
+            <div class="risposta-cella"><div class="risposta" id="simula-risposta" aria-live="polite" data-fatto="Fatto: filtro con i tuoi tipi, nello stile del resto, una riga in DECISIONS.md."><p>Fatto: filtro con i tuoi tipi, nello stile del resto, una riga in DECISIONS.md.</p></div></div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="figura" id="rumore-fig">
+        <div class="figura-testa"><h4>Segnale e rumore.</h4></div>
+        <div class="carta">
+          <div class="rumore-testa"><button type="button" class="interruttore" role="switch" aria-checked="false" id="rumore"><span class="traccia"></span><span>Più testo</span></button></div>
+          <div class="barre" aria-hidden="true">
+            <div class="barra-riga"><span>Testo</span><span class="filo"><span class="filo-pieno" id="barra-testo" style="--p:.35"></span></span></div>
+            <div class="barra-riga barra-segno"><span></span><span class="segno-dentro"><span>lo stretto necessario</span></span></div>
+            <div class="barra-riga"><span>Segnale</span><span class="filo"><span class="filo-pieno" id="barra-segnale" style="--p:1"></span></span></div>
+          </div>
+        </div>
+        <p class="figura-riga">Oltre lo stretto necessario, più testo vuol dire meno segnale.</p>
+      </figure>
+    </div>
+
+    <div class="parte">
+      <p><strong>Dove:</strong> scheda Code, sessione nuova, cartella <code>viaggi</code>. Rispondi a voce se puoi: Win+H su Windows, Dettatura su Mac.</p>
+      <p class="dato">Prompt 1, l'intervista:</p>
+      <div class="copia" data-prompt="contesto-intervista">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Intervistami per scrivere il brief della mia app dei viaggi. Una domanda alla volta, al massimo otto, e aspetta ogni risposta prima della successiva.
+Il punto di partenza: una pagina con i miei ultimi 10 viaggi, come card in tre colonne (Da decidere, Da rifare, Mai più), e io sposto le card da una colonna all'altra. Chiedimi per chi è, che tipi di viaggio uso, cosa voglio vedere su ogni card, che aspetto deve avere (colori, atmosfera, un sito che mi piace), cosa non deve fare mai e quando la considero finita.
+Alla fine scrivi context/brief.md, sotto le 60 righe e con le mie parole, senza nomi di altre persone (il progetto sarà pubblico), e DECISIONS.md, con una riga per ogni scelta e la data di oggi. Non costruire niente.</p>
+      </div>
+      <p class="dato">Prompt 2, le regole:</p>
+      <div class="copia" data-prompt="contesto-regole">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Ora scrivi CLAUDE.md, sotto le 40 righe. In cima metti la riga @context/brief.md, da sola, senza backtick né virgolette (altrimenti non viene letta), così ogni sessione nuova legge anche il brief. Poi queste regole, in parole semplici:
+una pagina sola, index.html, senza build;
+i dati stanno su Supabase, nel progetto viaggi; nella pagina solo l'URL del progetto e la chiave pubblicabile, mai la chiave segreta;
+ogni tabella ha grant espliciti, row level security e policy: la pagina può fare solo quello che le serve;
+il repository sarà pubblico: niente dati personali nei file, e viaggi.csv mai su GitHub;
+prova ogni modifica nell'anteprima prima di dire che è fatta: apri index.html direttamente come file, e non installare Node, Python o altro per avviare un server;
+scrivi ogni scelta in DECISIONS.md, una riga con la data;
+quando il repository esiste, dopo ogni modifica provata fai commit e push su main.
+Chiudi dicendomi in tre righe cosa hai capito della mia app.</p>
+      </div>
+      <p>Le regole tecniche non devi capirle tutte: le scrivi una volta e Claude le segue in ogni sessione. È questo il punto.</p>
+      <p class="capisci"><strong>Fatto quando:</strong> ci sono <code>CLAUDE.md</code>, <code>context/brief.md</code> e <code>DECISIONS.md</code>, e le tre righe finali parlano della tua app.</p>
+    </div>
+    <div class="parte">
+      <p><strong>Poi prova:</strong> «Mostrami context/brief.md», e correggi una cosa a voce: dilla a Claude, non riscriverla tu.</p>
+    </div>
+    <div class="parte">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+      <ul>
+        <li>Fa tutte le domande insieme: «Una alla volta».</li>
+        <li>Comincia a costruire: «Fermati: per ora solo i file».</li>
+        <li>Scrive troppo: «Più corto: solo quello che non trovi da solo».</li>
+      </ul>
+    </div>
+    <div class="parte bonus">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-bonus"/></svg>Bonus</h4>
+      <div class="copia" data-prompt="contesto-manca">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Cosa ti manca ancora per costruire questa app senza farmi altre domande?</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===== pausa (capitolo 6): the one timer of the page, started by the viewer ===== -->
+<section id="pausa" class="sezione" data-num="6">
+  <header class="testa">
+    <div class="testa-riga"><span class="etichetta">Capitolo 6</span></div>
+    <h2>Pausa</h2>
+  </header>
+  <p class="attacco">Si riparte quando lo dice Dan. Sei indietro? Chiudi il <a href="#contesto">capitolo 5</a>: da qui tutto parte dai tuoi file.</p>
+  <div class="carta pausa-scena">
+    <p class="pausa-numero"><span class="rullo" id="pausa-min">5</span><small>min</small></p>
+    <div class="filo"><span class="filo-pieno" id="pausa-filo" style="--p:1"></span></div>
+    <button type="button" class="btn quiet" id="pausa-btn"><span class="rullo">Avvia la pausa</span></button>
+  </div>
+</section>
+
+<!-- ===== app (capitolo 7) ===== -->
+<section id="app" class="sezione" data-num="7">
+  <header class="testa">
+    <div class="testa-riga"><span class="etichetta">Capitolo 7</span></div>
+    <h2>Dall'artifact a un'app tua</h2>
+  </header>
+  <article class="esercizio">
+    <header class="es-testa">
+      <span class="es-num" aria-hidden="true"><span class="es-cifra">7</span><svg class="ico"><use href="#i-spunta"/></svg></span>
+      <p class="impariamo"><strong>Cosa impariamo:</strong> un'app tua è una pagina, un database e un link, e la usa chiunque, senza Claude.</p>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="app"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 7</span></button>
+    </header>
+    <div class="parte">
+      <p>Prototipa come artifact; passa a un'app tua quando la devono usare persone senza Claude, quando altri sistemi toccano i dati, o quando qualcosa deve girare da solo. La pagina è <code>index.html</code> nella cartella, il database una tabella su Supabase, il link lo dà GitHub Pages.</p>
+      <div class="riquadro" style="background:var(--canvas);border-color:var(--line-warm)">
+        <p><strong>Pubblico, e va bene così.</strong> Gratis, GitHub Pages vuole un repository pubblico: chiunque può leggere i file della cartella, anche il brief, e il repository compare sul tuo profilo GitHub. Dentro c'è la chiave pubblicabile di Supabase, fatta per stare in pubblico; la chiave segreta mai. Il link si indovina dal tuo nome GitHub: sulle card metti solo quello che mostreresti a chiunque.</p>
+      </div>
+      <p class="spazio">Mai usato GitHub? Apri <a href="#github-da-zero" data-apri="github-da-zero">GitHub da zero</a>, in Prima del corso.</p>
+      <!-- three boxes in the order of the prompts: each one lights up when its prompt has worked; tap it to mark it -->
+      <figure class="figura spazio" id="tre-scatole">
+        <div class="catena">
+          <button type="button" class="nodo contorno" aria-pressed="false" data-tick="app-database"><span>Database</span><small>una tabella su Supabase</small><span class="tag">Prompt 1</span><i class="nodo-punto"></i></button>
+          <span class="filo" data-tra="app-database app-pagina" aria-hidden="true"><span class="filo-pieno" style="--p:0"></span></span>
+          <button type="button" class="nodo contorno" aria-pressed="false" data-tick="app-pagina"><span>Pagina</span><small>index.html</small><span class="tag">Prompt 2</span><i class="nodo-punto"></i></button>
+          <span class="filo" data-tra="app-pagina app-link" aria-hidden="true"><span class="filo-pieno" style="--p:0"></span></span>
+          <button type="button" class="nodo contorno" aria-pressed="false" data-tick="app-link"><span>Link</span><small>GitHub Pages</small><span class="tag">Prompt 3</span><i class="nodo-punto"></i></button>
+        </div>
+        <p class="figura-riga">Tocca una scatola quando il suo prompt ha funzionato.</p>
+      </figure>
+    </div>
+    <div class="parte">
+      <p><strong>Dove:</strong> scheda Code, cartella <code>viaggi</code>, stessa sessione o nuova: il contesto sta nei file. Quando Claude chiede il permesso per Supabase, consenti; se non capisci cosa fa, chiediglielo.</p>
+      <p class="dato">Prompt 1, il database:</p>
+      <div class="copia" data-prompt="app-database">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Porta i miei viaggi su Supabase. Trova viaggi.csv, in questa cartella o nella cartella Download, e mettilo qui. Poi nel progetto Supabase viaggi crea la tabella che serve all'app del brief, con un campo che dice in quale colonna sta ogni viaggio (all'inizio tutti nella prima). Segui le regole di CLAUDE.md: per ora la pagina può solo leggere. Carica le righe del file e dimmi quante sono.</p>
+      </div>
+      <p class="dato">Prompt 2, la pagina:</p>
+      <div class="copia" data-prompt="app-pagina">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Ora costruisci index.html come lo descrive il brief: legge i viaggi dalla tabella e li mostra nelle tre colonne. URL del progetto e chiave pubblicabile prendili con gli strumenti di Supabase. Per ora non si sposta niente. Aprila nell'anteprima e dimmi cosa hai controllato.</p>
+      </div>
+      <p class="cenno"><span class="tag prova">da provare</span>Che l'anteprima mostri la pagina con i dati di Supabase su un computer senza Node né Python.</p>
+      <p class="dato">Prompt 3, il link:</p>
+      <div class="copia" data-prompt="app-link">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Pubblica la pagina con GitHub Pages: crea sul mio GitHub un repository pubblico chiamato viaggi, con dentro questa cartella tranne viaggi.csv, e accendi Pages dal ramo main. Aspetta che il sito risponda e dammi il link.</p>
+      </div>
+      <p class="capisci"><strong>Fatto quando:</strong> <code>https://il-tuo-nome.github.io/viaggi/</code> si apre dal telefono e mostra i tuoi viaggi.</p>
+    </div>
+    <div class="parte">
+      <p><strong>Poi prova</strong></p>
+      <ul>
+        <li>Incolla il link nel gruppo e apri quello di un altro.</li>
+        <li>«Cerca nella cartella e nel repository una chiave segreta di Supabase o il file viaggi.csv. Non deve esserci niente: dimmi cosa trovi.»</li>
+      </ul>
+    </div>
+    <div class="parte">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+      <ul>
+        <li>La pagina non mostra i viaggi: «Controlla grant e policy della tabella.»</li>
+        <li>Il link dà 404: GitHub Pages può metterci fino a dieci minuti, di solito meno. Ricarica ogni tanto; se dopo dieci minuti resta 404, chiedi a Claude lo stato di Pages.</li>
+        <li>Non trova <code>viaggi.csv</code>: scrivi «Crea viaggi.csv con questo testo:», incolla il blocco copiato dalla chat, poi ripeti il prompt 1.</li>
+        <li>Non vede Supabase: sessione nuova; se non basta, «Perché non vedi Supabase? Guidami a ricollegarlo.»</li>
+        <li>Claude vuole installare Node o Python per l'anteprima: «No: apri index.html come file nell'anteprima.»</li>
+      </ul>
+    </div>
+    <div class="parte bonus">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-bonus"/></svg>Bonus</h4>
+      <div class="copia" data-prompt="app-advisor">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Controlla la tabella con gli advisor di Supabase e spiegami ogni avviso in una riga.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===== viva (capitolo 8) ===== -->
+<section id="viva" class="sezione" data-num="8">
+  <header class="testa">
+    <div class="testa-riga"><span class="etichetta">Capitolo 8</span></div>
+    <h2>Rendila viva</h2>
+  </header>
+  <article class="esercizio">
+    <header class="es-testa">
+      <span class="es-num" aria-hidden="true"><span class="es-cifra">8</span><svg class="ico"><use href="#i-spunta"/></svg></span>
+      <p class="impariamo"><strong>Cosa impariamo:</strong> una pagina che scrive nel database: quello che fai resta, anche dal telefono di un altro.</p>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="viva"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 8</span></button>
+    </header>
+    <div class="parte">
+      <p>Poco tempo? Salta al <a href="#sessione">capitolo 9</a>: è la prova della giornata, e funziona anche senza questo capitolo.</p>
+      <p>Sposti un viaggio e la pagina lo dice al database. Serve un permesso preciso: cambiare la colonna, nient'altro. Chi apre la pagina può spostare i tuoi viaggi: per oggi va bene, il login è un compito per casa.</p>
+      <p><strong>Dove:</strong> scheda Code, cartella <code>viaggi</code>.</p>
+    </div>
+    <div class="parte">
+      <div class="copia" data-prompt="viva">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Rendi viva la bacheca: sposto un viaggio da una colonna all'altra trascinandolo, e sul telefono con un pulsante sulla card. Ogni spostamento si salva nella tabella. Dai alla pagina il permesso di cambiare solo la colonna, niente altro, con grant e policy in una migrazione. Prova nell'anteprima: sposta un viaggio, ricarica e controlla che sia rimasto. Poi pubblica e dimmi quando il link è aggiornato.</p>
+      </div>
+      <p class="capisci"><strong>Fatto quando:</strong> sposti un viaggio dal telefono, ricarichi sul computer, ed è dove l'hai messo.</p>
+    </div>
+    <div class="parte">
+      <p><strong>Poi prova:</strong> chiedi a qualcuno del gruppo di spostare un tuo viaggio. Ricarica: lo vedi.</p>
+    </div>
+    <div class="parte">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+      <ul>
+        <li>Ricarichi e il viaggio torna indietro: «Il viaggio spostato torna indietro dopo il ricarico: trova perché e correggi.» Di solito manca il grant o la policy.</li>
+        <li>Il link mostra la versione vecchia: GitHub Pages può metterci fino a dieci minuti. Aspetta e ricarica.</li>
+      </ul>
+    </div>
+    <div class="parte bonus">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-bonus"/></svg>Bonus, per chi è avanti:</h4>
+      <div class="copia" data-prompt="viva-meteo">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Su ogni card aggiungi il meteo di oggi nella destinazione, preso da Open-Meteo, che per uso personale è gratis e non vuole chiavi. Trova le coordinate con la sua ricerca per nome, e in fondo alla pagina scrivi «Dati meteo: Open-Meteo.com», come chiede la sua licenza.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===== sessione (capitolo 9) ===== -->
+<section id="sessione" class="sezione" data-num="9">
+  <header class="testa">
+    <div class="testa-riga"><span class="etichetta">Capitolo 9</span></div>
+    <h2>Sessione nuova</h2>
+  </header>
+  <article class="esercizio">
+    <header class="es-testa">
+      <span class="es-num" aria-hidden="true"><span class="es-cifra">9</span><svg class="ico"><use href="#i-spunta"/></svg></span>
+      <p class="impariamo"><strong>Cosa impariamo:</strong> la prova del contesto. Una sessione che non sa niente riprende il progetto da sola.</p>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="sessione"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 9</span></button>
+    </header>
+    <div class="parte">
+      <p><strong>Dove:</strong> scheda Code, sessione nuova, cartella <code>viaggi</code>. Non incollare contesto, non spiegare, non salutare.</p>
+      <div class="copia" data-prompt="sessione">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Aggiungi un filtro per tipo di viaggio.</p>
+      </div>
+      <p class="capisci"><strong>Fatto quando:</strong> non ti fa domande, e la modifica somiglia al resto dell'app.</p>
+    </div>
+    <div class="parte">
+      <p><strong>Poi prova:</strong> guarda e spunta.</p>
+      <ul class="spunte spunte-dentro">
+        <li><p class="spunta-titolo">Ha letto CLAUDE.md e il brief senza che glielo chiedessi.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="sessione-brief" data-gruppo="sessione-prova"><span class="traccia"></span><span class="no">Da vedere</span><span class="si">Visto</span></button></li>
+        <li><p class="spunta-titolo">Il filtro usa i tuoi tipi, e lo stile è rimasto.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="sessione-filtro" data-gruppo="sessione-prova"><span class="traccia"></span><span class="no">Da vedere</span><span class="si">Visto</span></button></li>
+        <li><p class="spunta-titolo">C'è una riga nuova in DECISIONS.md.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="sessione-decisioni" data-gruppo="sessione-prova"><span class="traccia"></span><span class="no">Da vedere</span><span class="si">Visto</span></button></li>
+        <li><p class="spunta-titolo">Il link si è aggiornato da solo.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="sessione-link" data-gruppo="sessione-prova"><span class="traccia"></span><span class="no">Da vedere</span><span class="si">Visto</span></button></li>
+      </ul>
+      <p class="conto-riga conto"><span class="punti" data-punti="sessione-prova" aria-hidden="true"><i class="punto"></i><i class="punto"></i><i class="punto"></i><i class="punto"></i></span><span class="rullo" data-conto="sessione-prova">0 di 4</span></p>
+    </div>
+    <div class="parte">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+      <ul>
+        <li>Chiede una cosa che il brief poteva dire: rispondi, poi «Aggiungi al brief quello che ti ho detto». Così il contesto cresce.</li>
+        <li>Non ha seguito le regole: «Leggi CLAUDE.md e il brief prima di toccare qualsiasi cosa, poi riprova.»</li>
+        <li>Non sa niente del brief: «Controlla che in CLAUDE.md la riga @context/brief.md sia scritta da sola, senza backtick, poi riprova.»</li>
+        <li>Il filtro c'era già: chiedi un'altra cosa piccola, per esempio «Aggiungi in cima quanti viaggi ci sono in ogni colonna.»</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- the arrival: an ink band. A tick shows under a line's number once its chapter is done; the orbit dot moves one step per tick -->
+  <h3 class="sotto-titolo" id="tre-righe-titolo">Tre righe da portare a casa</h3>
+  <div class="inchiostro fascia" id="fascia">
+    <svg class="orbita" viewBox="0 0 460 300" aria-hidden="true" focusable="false">
+      <circle class="orbita-arco" cx="400" cy="-40" r="230"/>
+      <g class="orbita-giro" id="orbita-fine" style="--k:0"><circle class="orbita-punto" cx="183.9" cy="38.7" r="9"/></g>
+    </svg>
+    <ol class="tre-righe" aria-labelledby="tre-righe-titolo">
+      <li>
+        <span class="tre-numero" aria-hidden="true">1<svg class="ico" data-se-fatto="contesto" hidden><use href="#i-spunta"/></svg></span>
+        <p class="tre-frase"><span class="mask"><span class="mask-in">Code è dove Claude costruisce.</span></span></p>
+        <p class="tre-sotto">La chat risponde, Code lascia cose che restano.</p>
+      </li>
+      <li>
+        <span class="tre-numero" aria-hidden="true">2<svg class="ico" data-se-fatto="sessione" hidden><use href="#i-spunta"/></svg></span>
+        <p class="tre-frase"><span class="mask"><span class="mask-in">Il contesto è la chiave.</span></span></p>
+        <p class="tre-sotto">Stesso modello per tutti: quello che sa del tuo progetto fa la differenza.</p>
+      </li>
+      <li>
+        <span class="tre-numero" aria-hidden="true">3<svg class="ico" data-se-fatto="app" hidden><use href="#i-spunta"/></svg></span>
+        <p class="tre-frase"><span class="mask"><span class="mask-in">Un'app è una pagina, un database e un link.</span></span></p>
+        <p class="tre-sotto">E puoi averli tutti e tre gratis.</p>
+      </li>
+    </ol>
+    <div class="filo"><span class="filo-pieno" style="--p:1"></span></div>
+  </div>
+</section>
+
+<!-- ===== dopo ===== -->
+<section id="dopo" class="sezione">
+  <header class="testa">
+    <h2>Dopo</h2>
+  </header>
+
+  <div class="carta">
+    <div class="carta-testa">
+      <h3>Compiti</h3>
+      <span class="punti" data-punti="dopo" aria-hidden="true"><i class="punto"></i><i class="punto"></i><i class="punto"></i><i class="punto"></i></span>
+      <span class="conto"><span class="rullo" data-conto="dopo">0 di 4</span></span>
+    </div>
+    <ol class="spunte">
+      <li><p class="spunta-titolo"><strong>Un login:</strong> solo tu sposti i viaggi. In Code: «Aggiungi un login con Supabase: solo io sposto i viaggi, chi ha il link guarda.» <span class="tag prova">da provare</span></p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-login" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il login</span></button></li>
+      <li><p class="spunta-titolo"><strong>Il tuo primo agente.</strong> In chat: «Ogni lunedì alle 8:00 guarda la mia posta, trova le prenotazioni nuove e dimmi quali viaggi aggiungere.» Conferma con Pianifica. Gira nel cloud, anche a computer spento.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-agente" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il primo agente</span></button></li>
+      <li><p class="spunta-titolo"><strong>Una seconda app con lo stesso metodo:</strong> intervista, brief, tabella, link.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-seconda" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: una seconda app</span></button></li>
+      <li><p class="spunta-titolo"><strong>Tra una settimana</strong> rileggi CLAUDE.md e accorcialo.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-accorcia" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: rileggi CLAUDE.md</span></button></li>
+    </ol>
+  </div>
+
+  <h3 class="sotto-titolo">Dove imparare</h3>
+  <ul class="letture">
+    <li>Claude Academy, gratis: Claude 101, Claude Code 101, Introduction to agent skills, Introduction to Model Context Protocol. <a class="fuori" href="https://academy.claude.com">academy.claude.com<svg class="ico"><use href="#i-ne"/></svg></a></li>
+    <li>Documentazione di Claude Code, soprattutto «Best practices» e «How Claude remembers your project». <a class="fuori" href="https://code.claude.com/docs">code.claude.com/docs<svg class="ico"><use href="#i-ne"/></svg></a></li>
+    <li>Claude in Chrome. <a class="fuori" href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome">support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome<svg class="ico"><use href="#i-ne"/></svg></a></li>
+    <li>GitHub Pages. <a class="fuori" href="https://docs.github.com/en/pages">docs.github.com/en/pages<svg class="ico"><use href="#i-ne"/></svg></a></li>
+    <li>Supabase. <a class="fuori" href="https://supabase.com/docs">supabase.com/docs<svg class="ico"><use href="#i-ne"/></svg></a></li>
+  </ul>
+
+  <div class="piede">
+    <button type="button" class="btn quiet stretto" id="copia-tutti"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia tutti i prompt</span></button>
+    <button type="button" class="btn quiet stretto" id="azzera"><span class="rullo">Azzera le spunte</span></button>
+  </div>
+</section>
+
+</main>
+</div>
+
+<p class="sr" id="annuncio" aria-live="polite"></p>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== Config: the only values to edit in the script ===== */
+  const STORAGE_KEY = 'formazione-claude-guida-2-v1';
+  const PAUSA_MIN = 5;
+  // the six chapters with an exercise card, in order: their ticks are the progress shown in the top bar
+  const ESERCIZI = ['collegati', 'viaggi', 'contesto', 'app', 'viva', 'sessione'];
+  // the chapters that prove the three closing lines, in the order of the lines
+  const RIGHE = ['contesto', 'sessione', 'app'];
+  // the race: progress goes to this endpoint only from these hosts; anywhere else (the artifact, a file) no request at all
+  const CORSA_URL = 'https://rkuumbfnngunmxaigbnf.supabase.co/functions/v1/formazione-corsa';
+  const CORSA_HOST = ['telaioconsulting.com', 'www.telaioconsulting.com', 'localhost', '127.0.0.1'];
+  const NOMI_ANTEPRIMA = ['Andrea', 'Chiara', 'Luca', 'Sara'];
+  const NOME_KEY = 'formazione-claude-guida-2-nome';
+  // stickers: nine files beside the page, loaded at the first tick; the clips are opaque rectangles
+  const ADESIVI = ['01', '02', '03', '04', '05', '06', '07', '08', '09'];
+  const CLIP = ['06', '08', '09'];
+
+  /* ===== Helpers ===== */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const CAN = !REDUCE && typeof Element.prototype.animate === 'function';
+  const MAC = /Mac|iPhone|iPad/.test(navigator.platform || '');
+  const E_OUT = 'cubic-bezier(.16,1,.3,1)';
+  const E_UI = 'cubic-bezier(.2,0,0,1)';
+
+  /* ===== Motion: transform and opacity only; every helper ends on the resting CSS ===== */
+  function play(el, frames, opts) {
+    if (!CAN || !el) return null;
+    try { return el.animate(frames, Object.assign({ fill: 'backwards' }, opts)); } catch (e) { return null; }
+  }
+  function rise(els, o) {
+    o = Object.assign({ y: 8, from: .3, dur: 320, stagger: 55, cap: 8, delay: 0 }, o);
+    els.forEach((el, i) => play(el, [{ opacity: o.from, transform: 'translateY(' + o.y + 'px)' }, { opacity: 1, transform: 'none' }],
+      { duration: o.dur, delay: o.delay + Math.min(i, o.cap) * o.stagger, easing: E_UI }));
+  }
+  function maskRise(inner, o) {
+    o = Object.assign({ dur: 560, delay: 0 }, o);
+    return play(inner, [{ transform: 'translateY(calc(100% + .4em))' }, { transform: 'none' }], { duration: o.dur, delay: o.delay, easing: E_OUT });
+  }
+  function asse(fillEl) {
+    const t = fillEl.parentElement;
+    return t.offsetHeight > t.offsetWidth ? 'scaleY' : 'scaleX';
+  }
+  function setFill(fillEl, p, animate, dur) {
+    if (!fillEl) return;
+    const prev = parseFloat(fillEl.style.getPropertyValue('--p')) || 0;
+    p = Math.max(0, Math.min(1, p));
+    if (Math.abs(prev - p) < .0005) return;
+    fillEl.style.setProperty('--p', String(p));
+    if (!animate) return;
+    const a = asse(fillEl);
+    play(fillEl, [{ transform: a + '(' + prev + ')' }, { transform: a + '(' + p + ')' }], { duration: dur || 560, easing: E_OUT });
+  }
+  function fissa(cell, text) {
+    if (!cell) return;
+    cell.textContent = String(text);
+    cell.dataset.val = String(text);
+  }
+  function roll(cell, text) {
+    if (!cell) return;
+    text = String(text);
+    const now = cell.dataset.val != null ? cell.dataset.val : cell.textContent;
+    if (now === text) return;
+    cell.dataset.val = text;
+    if (!CAN) { cell.textContent = text; return; }
+    const old = document.createElement('span');
+    old.className = 'rullo-via';
+    old.setAttribute('aria-hidden', 'true');
+    old.textContent = now;
+    const neu = document.createElement('span');
+    neu.className = 'rullo-dentro';
+    neu.textContent = text;
+    cell.textContent = '';
+    cell.append(neu, old);
+    const done = () => { if (cell.dataset.val === text) cell.textContent = text; };
+    const a = play(old, [{ transform: 'none' }, { transform: 'translateY(-110%)' }], { duration: 320, easing: E_OUT, fill: 'forwards' });
+    play(neu, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 320, easing: E_OUT });
+    if (a) a.finished.then(done, done); else done();
+  }
+  // tick and stamp are for small marks only (a tick, a dot), never for text
+  function tick(el, delay) {
+    play(el, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: delay || 0, easing: E_UI });
+  }
+  function stamp(el, delay) {
+    play(el, [{ opacity: 0, transform: 'scale(1.4)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: delay || 0, easing: E_UI });
+  }
+
+  /* ===== State: one JSON value in localStorage, and the page is whole without it ===== */
+  function vuoto() { return { v: 1, ticks: {}, copied: {}, passo: 0, ultimo: '' }; }
+  let memoria = true;
+  function leggi() {
+    const base = vuoto();
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      const d = JSON.parse(raw);
+      if (!d || d.v !== 1) return base;
+      ['ticks', 'copied'].forEach(k => { if (d[k] && typeof d[k] === 'object') base[k] = d[k]; });
+      const p = parseInt(d.passo, 10);
+      if (p >= 0 && p <= 3) base.passo = p;
+      if (typeof d.ultimo === 'string' && /^[a-z0-9-]{1,40}$/.test(d.ultimo)) base.ultimo = d.ultimo;
+    } catch (e) { memoria = false; }
+    return base;
+  }
+  function notaMemoria() {
+    $$('.nota-memoria').forEach(el => { el.hidden = memoria; });
+  }
+  function salva() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stato)); }
+    catch (e) { if (memoria) { memoria = false; notaMemoria(); } }
+  }
+  let stato = leggi();
+
+  const nomi = {};
+  $$('main section[id]').forEach(s => {
+    const h = $('h1, h2', s);
+    const nome = h ? h.textContent.replace(/\s+/g, ' ').trim() : s.id;
+    nomi[s.id] = s.dataset.num ? s.dataset.num + ' · ' + nome : nome;
+  });
+  nomi.inizio = 'Inizio';
+
+  /* ===== Copy: clipboard inside the click, and a visible fallback that selects the text ===== */
+  function annuncia(testo) {
+    const el = $('#annuncio');
+    if (el) el.textContent = testo;
+  }
+  function seleziona(el) {
+    try {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) { /* selection is a convenience */ }
+  }
+  function copia(testo, btn, fonte, riuscito) {
+    const cella = btn ? $('.rullo', btn) : null;
+    const uso = btn ? $('use', btn) : null;
+    if (cella && !cella.dataset.base) cella.dataset.base = cella.dataset.val != null ? cella.dataset.val : cella.textContent;
+    if (uso && !uso.dataset.base) uso.dataset.base = uso.getAttribute('href');
+    const ok = () => {
+      if (cella) { roll(cella, 'Copiato'); setTimeout(() => roll(cella, cella.dataset.base), 2200); }
+      if (uso) { uso.setAttribute('href', '#i-spunta'); tick(uso.parentNode); setTimeout(() => uso.setAttribute('href', uso.dataset.base), 2200); }
+      annuncia('Copiato');
+      if (riuscito) riuscito();
+    };
+    const no = () => {
+      let dove = fonte;
+      if (!dove && btn) {
+        dove = btn.nextElementSibling && btn.nextElementSibling.classList.contains('ripiego') ? btn.nextElementSibling : null;
+        if (!dove) { dove = document.createElement('span'); dove.className = 'ripiego'; btn.insertAdjacentElement('afterend', dove); }
+        dove.textContent = testo;
+      }
+      if (dove) seleziona(dove);
+      const premi = MAC ? 'Premi Cmd+C' : 'Premi Ctrl+C';
+      if (cella) { roll(cella, premi); setTimeout(() => roll(cella, cella.dataset.base), 6000); }
+      annuncia('Testo selezionato: copialo dalla tastiera');
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(testo).then(ok, no);
+      else no();
+    } catch (e) { no(); }
+  }
+  function testoDi(p) { return p.textContent.replace(/\r\n?/g, '\n').trim(); }
+  function copiaRiga(riga) {
+    const p = $('.prompt', riga);
+    if (!p) return;
+    copia(testoDi(p), $('.copia-btn', riga), p, () => {
+      const id = riga.dataset.prompt;
+      if (id) { stato.copied[id] = true; salva(); }
+      const segno = $('.copia-segno', riga);
+      if (segno && segno.hidden) { segno.hidden = false; tick(segno); }
+      riga.classList.add('copiato');
+    });
+  }
+  function tuttiIPrompt() {
+    const out = [];
+    $$('main section[id]').forEach(s => {
+      const righe = $$('.copia .prompt', s);
+      if (!righe.length) return;
+      out.push(nomi[s.id].toUpperCase(), '');
+      righe.forEach(p => out.push(testoDi(p), ''));
+    });
+    return out.join('\n').trim();
+  }
+
+  /* ===== Drawing the page from the state. animate = false on load, so a reload is still ===== */
+  function gruppo(g) { return $$('[data-gruppo~="' + g + '"]'); }
+  function fatto(k) {
+    if (k === 'prima') { const u = gruppo('prima'); return u.length > 0 && u.every(b => stato.ticks[b.dataset.tick]); }
+    return !!stato.ticks[k];
+  }
+  function orbita(g, k, animate) {
+    if (!g) return;
+    const prev = parseFloat(g.style.getPropertyValue('--k')) || 0;
+    if (prev === k) return;
+    g.style.setProperty('--k', String(k));
+    if (animate) play(g, [{ transform: 'rotate(' + (prev * -13) + 'deg)' }, { transform: 'rotate(' + (k * -13) + 'deg)' }], { duration: 560, easing: E_OUT });
+  }
+  function disegna(animate) {
+    const scrivi = animate ? roll : fissa;
+    $$('[data-tick]').forEach(b => b.setAttribute('aria-pressed', stato.ticks[b.dataset.tick] ? 'true' : 'false'));
+
+    $$('.esercizio').forEach(es => {
+      const b = $('.es-testa [data-tick]', es);
+      const si = !!(b && stato.ticks[b.dataset.tick]);
+      if (animate && si && !es.classList.contains('fatto')) tick($('.es-num', es));
+      es.classList.toggle('fatto', si);
+    });
+    $$('.nodo[data-tick]').forEach(n => {
+      const si = !!stato.ticks[n.dataset.tick];
+      if (animate && si && !n.classList.contains('pieno')) tick($('.nodo-punto', n));
+      n.classList.toggle('pieno', si);
+      n.classList.toggle('contorno', !si);
+    });
+    $$('.filo[data-tra]').forEach(f => setFill($('.filo-pieno', f), f.dataset.tra.split(' ').every(k => stato.ticks[k]) ? 1 : 0, animate));
+    $$('[data-fatto]').forEach(el => {
+      const si = fatto(el.dataset.fatto);
+      if (animate && si && !el.classList.contains('passata')) stamp($('.punto-fatto', el));
+      el.classList.toggle('passata', si);
+    });
+    $$('[data-conto]').forEach(el => {
+      const g = el.dataset.conto, u = gruppo(g), n = u.filter(b => stato.ticks[b.dataset.tick]).length;
+      scrivi(el, n === u.length && el.dataset.tutto ? el.dataset.tutto : n + ' di ' + u.length);
+      const punti = $('[data-punti="' + g + '"]');
+      if (!punti) return;
+      Array.from(punti.children).forEach((d, i) => {
+        if (animate && i < n && !d.classList.contains('pieno')) tick(d);
+        d.classList.toggle('pieno', i < n);
+      });
+    });
+
+    const n = ESERCIZI.filter(k => stato.ticks[k]).length;
+    Array.from($('#punti-barra').children).forEach((d, i) => {
+      const si = !!stato.ticks[ESERCIZI[i]];
+      if (animate && si && !d.classList.contains('pieno')) tick(d);
+      d.classList.toggle('pieno', si);
+    });
+    scrivi($('#conto-barra'), String(n));
+    setFill($('#filo-barra'), n / ESERCIZI.length, animate);
+    orbita($('#orbita-inizio'), n, animate);
+    orbita($('#orbita-fine'), RIGHE.filter(k => stato.ticks[k]).length, animate);
+    $$('[data-se-fatto]').forEach(el => {
+      const si = !!stato.ticks[el.dataset.seFatto];
+      if (animate && si && el.hasAttribute('hidden')) tick(el);
+      el.toggleAttribute('hidden', !si);
+    });
+
+    $$('.copia[data-prompt]').forEach(riga => {
+      const si = !!stato.copied[riga.dataset.prompt];
+      riga.classList.toggle('copiato', si);
+      const segno = $('.copia-segno', riga);
+      if (segno) segno.hidden = !si;
+    });
+    notaMemoria();
+  }
+
+  /* ===== The map: four pieces, one at a time ===== */
+  const TABS = $$('#mappa-passi [role="tab"]');
+  const PANNELLI = $$('#mappa-passi [role="tabpanel"]');
+  function passo(i, animate, daBottone) {
+    i = Math.max(0, Math.min(TABS.length - 1, i));
+    const prima = stato.passo;
+    TABS.forEach((t, k) => {
+      t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+      t.tabIndex = k === i ? 0 : -1;
+      const li = t.parentElement, era = li.classList.contains('passato');
+      li.classList.toggle('passato', k <= i);
+      if (animate && k <= i && !era) stamp($('.passo-punto', t));
+    });
+    PANNELLI.forEach((p, k) => p.classList.toggle('mostra', k === i));
+    setFill($('#passi-filo'), TABS.length > 1 ? i / (TABS.length - 1) : 1, animate);
+    (animate ? roll : fissa)($('#passo-conto'), (i + 1) + ' di ' + TABS.length);
+    $('#passo-prima').setAttribute('aria-disabled', i === 0 ? 'true' : 'false');
+    $('#passo-dopo').setAttribute('aria-disabled', i === TABS.length - 1 ? 'true' : 'false');
+    if (animate && prima !== i) rise([PANNELLI[i]], { y: 6, dur: 240, from: .4 });
+    if (daBottone) {
+      const fig = $('#mappa-passi');
+      if (fig.getBoundingClientRect().top < 60) fig.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+    }
+    if (prima !== i) { stato.passo = i; salva(); }
+  }
+
+  /* ===== The context: formula, a new session with and without files, signal and noise ===== */
+  function formula(dentro, animate) {
+    const chip = $('#formula-chip'), casa = $('#formula-casa'), posto = $('#formula-posto'), buco = $('#formula-buco'), riga = $('#formula-riga');
+    if (!chip) return;
+    const aveva = document.activeElement === chip;
+    const a = chip.getBoundingClientRect();
+    if (dentro) { posto.appendChild(chip); buco.hidden = false; }
+    else { casa.insertBefore(chip, buco); buco.hidden = true; }
+    chip.setAttribute('aria-pressed', dentro ? 'true' : 'false');
+    if (aveva) chip.focus({ preventScroll: true });
+    if (animate) {
+      const b = chip.getBoundingClientRect();
+      play(chip, [{ transform: 'translate(' + (a.left - b.left) + 'px, ' + (a.top - b.top) + 'px)' }, { transform: 'none' }], { duration: 560, easing: E_OUT });
+    }
+    (animate ? roll : fissa)(riga, dentro ? riga.dataset.dentro : riga.dataset.fuori);
+  }
+  function simula(animate) {
+    const spenti = $$('#simula [data-file]').filter(b => b.getAttribute('aria-checked') !== 'true');
+    (animate ? roll : fissa)($('#simula-conto'), String(spenti.length));
+    $('#simula-parola').textContent = spenti.length === 1 ? 'domanda' : 'domande';
+    const box = $('#simula-risposta');
+    box.textContent = '';
+    if (spenti.length) {
+      const ul = document.createElement('ul');
+      spenti.forEach(b => { const li = document.createElement('li'); li.textContent = b.dataset.domanda; ul.appendChild(li); });
+      box.appendChild(ul);
+    } else {
+      const p = document.createElement('p');
+      p.textContent = box.dataset.fatto;
+      box.appendChild(p);
+    }
+    if (animate) rise(Array.from(box.querySelectorAll('p, li')), { y: 6, dur: 200, stagger: 40 });
+  }
+  // an invisible copy of the longest reply (all three questions) shares the reply's grid cell, so the figure keeps one height
+  function riservaRisposta() {
+    const box = $('#simula-risposta');
+    if (!box) return;
+    const misura = document.createElement('div');
+    misura.className = 'risposta';
+    misura.setAttribute('aria-hidden', 'true');
+    misura.style.visibility = 'hidden';
+    const ul = document.createElement('ul');
+    $$('#simula [data-file]').forEach(b => { const li = document.createElement('li'); li.textContent = b.dataset.domanda; ul.appendChild(li); });
+    misura.appendChild(ul);
+    box.after(misura);
+  }
+  function rumore(animate) {
+    const on = $('#rumore').getAttribute('aria-checked') === 'true';
+    setFill($('#barra-testo'), on ? 1 : .35, animate);
+    setFill($('#barra-segnale'), on ? .3 : 1, animate);
+  }
+
+  /* ===== The break: the one timer, started by the viewer and computed from an end time ===== */
+  let pausaFine = 0, pausaTimer = null;
+  function pausaFilo(resta) {
+    const f = $('#pausa-filo');
+    f.style.transition = 'none';
+    f.style.setProperty('--p', String(Math.max(0, Math.min(1, resta / (PAUSA_MIN * 60000)))));
+    if (REDUCE || resta <= 0 || !pausaFine) return;
+    void f.offsetWidth;
+    f.style.transition = 'transform ' + Math.round(resta) + 'ms linear';
+    f.style.setProperty('--p', '0');
+  }
+  function pausaFerma(finita) {
+    clearInterval(pausaTimer);
+    pausaTimer = null;
+    pausaFine = 0;
+    pausaFilo(finita ? 0 : PAUSA_MIN * 60000);
+    roll($('#pausa-min'), finita ? '0' : String(PAUSA_MIN));
+    roll($('#pausa-btn .rullo'), 'Avvia la pausa');
+  }
+  function pausaBatte() {
+    const resta = pausaFine - Date.now();
+    if (resta <= 0) { pausaFerma(true); return; }
+    roll($('#pausa-min'), String(Math.ceil(resta / 60000)));
+    if (REDUCE) pausaFilo(resta);
+  }
+  function pausaAvvia() {
+    pausaFine = Date.now() + PAUSA_MIN * 60000;
+    pausaFilo(PAUSA_MIN * 60000);
+    roll($('#pausa-btn .rullo'), 'Ferma la pausa');
+    pausaTimer = setInterval(pausaBatte, 1000);
+    pausaBatte();
+  }
+
+  /* ===== Stickers: a burst from the tick that flies off screen, then leaves the page. None with reduced motion ===== */
+  let scorta = null, strato = null, volo = [], giro = 0;
+  // the nine files are asked for at the first press on a tick, never at page open
+  function carica() {
+    if (scorta || REDUCE) return;
+    scorta = {};
+    ADESIVI.forEach(n => { const img = new Image(); img.decoding = 'async'; img.src = 'sticker/' + n + '.webp'; scorta[n] = img; });
+  }
+  // a cut-out's soft shadow, drawn once into a canvas that flies with it: no CSS filter on a moving element
+  function ombra(fonte, w, h) {
+    const p = 16, c = document.createElement('canvas');
+    const x = c.getContext ? c.getContext('2d') : null;
+    if (!x) return null;
+    c.width = w + 2 * p;
+    c.height = h + 2 * p;
+    c.className = 'adesivo-ombra';
+    c.style.left = c.style.top = -p + 'px';
+    x.shadowColor = 'rgba(46,32,77,.3)';
+    x.shadowBlur = 9;
+    x.shadowOffsetX = 4000;
+    x.shadowOffsetY = 6;
+    try { x.drawImage(fonte, p - 4000, p, w, h); } catch (e) { return null; }
+    return c;
+  }
+  function mescola(lista) {
+    const a = lista.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const k = a[i]; a[i] = a[j]; a[j] = k; }
+    return a;
+  }
+  function vola(ora) {
+    giro = 0;
+    const W = window.innerWidth, H = window.innerHeight;
+    volo = volo.filter(s => {
+      const t = Math.max(0, (ora - s.t0) / 1000);
+      const x = s.x0 + s.vx * t, y = s.y0 + s.vy * t + s.g * t * t / 2;
+      const scende = s.vy + s.g * t > 0;
+      if (t > s.fine + .15 || (scende && y - s.h / 2 > H) || x + s.w / 2 < 0 || x - s.w / 2 > W) { s.el.remove(); return false; }
+      const k = Math.min(1, t / .14);
+      s.el.style.transform = 'translate3d(' + (x - s.w / 2).toFixed(1) + 'px,' + (y - s.h / 2).toFixed(1) + 'px,0) rotate(' + (s.r0 + s.spin * t).toFixed(1) + 'deg) scale(' + (.4 + .6 * k).toFixed(3) + ')';
+      return true;
+    });
+    if (volo.length) giro = requestAnimationFrame(vola);
+    else if (strato) { strato.remove(); strato = null; }
+  }
+  function lancia(da, tutti) {
+    if (REDUCE || !da || typeof requestAnimationFrame !== 'function') return;
+    carica();
+    const r = da.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+    const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, t0 = performance.now();
+    const lato = Math.max(64, Math.min(120, Math.min(W, H) * .15));
+    const quanti = tutti ? ADESIVI.length : 3 + Math.floor(Math.random() * 3);
+    mescola(ADESIVI).slice(0, quanti).forEach((n, i) => {
+      const fonte = scorta[n];
+      const parti = () => {
+        // a file still on its way may follow late: up to 2.5 s after the tick in a throw of all nine, 0.9 s in a small one
+        if (!fonte.naturalWidth || performance.now() - t0 > (tutti ? 2500 : 900)) return;
+        const w = Math.round(lato * (.85 + Math.random() * .3)), h = Math.round(w * fonte.naturalHeight / fonte.naturalWidth);
+        const img = document.createElement('img');
+        img.alt = '';
+        img.draggable = false;
+        img.src = fonte.src;
+        let el = img;
+        if (CLIP.indexOf(n) >= 0) img.className = 'adesivo adesivo-clip';
+        else {
+          el = document.createElement('span');
+          el.className = 'adesivo adesivo-taglio';
+          const c = ombra(fonte, w, h);
+          if (c) el.appendChild(c);
+          el.appendChild(img);
+        }
+        el.style.width = w + 'px';
+        el.style.height = h + 'px';
+        // thrown outward and upward, mostly toward the wider side of the screen; gravity is chosen so it leaves the bottom at about "fine" seconds
+        const fine = 1.5 + Math.random() * .3;
+        const vy = -H * (.7 + Math.random() * .55);
+        const verso = Math.random() < x0 / Math.max(1, W) ? -1 : 1;
+        const s = { el, w, h, x0, y0, t0: performance.now() + i * 25, fine, vy, vx: verso * W * (.1 + Math.random() * .5),
+          g: 2 * (H + h - y0 - vy * fine) / (fine * fine), r0: (Math.random() * 2 - 1) * 20, spin: (Math.random() < .5 ? -1 : 1) * (160 + Math.random() * 380) };
+        if (!strato) {
+          strato = document.createElement('div');
+          strato.className = 'adesivi';
+          strato.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(strato);
+        }
+        el.style.transform = 'translate3d(' + (x0 - w / 2).toFixed(1) + 'px,' + (y0 - h / 2).toFixed(1) + 'px,0) scale(.4)';
+        strato.appendChild(el);
+        volo.push(s);
+        if (!giro) giro = requestAnimationFrame(vola);
+      };
+      if (fonte.complete && fonte.naturalWidth) parti(); else fonte.addEventListener('load', parti, { once: true });
+    });
+  }
+  // a tick that completes something throws all nine: an exercise's own tick, the last of a group, the last of a chapter
+  function completa(el) {
+    if (el.closest('.es-testa')) return true;
+    const gruppi = (el.dataset.gruppo || '').split(/\s+/).filter(Boolean);
+    if (gruppi.some(g => gruppo(g).every(b => stato.ticks[b.dataset.tick]))) return true;
+    const sez = el.closest('main > section');
+    return !!sez && $$('[data-tick]', sez).every(b => stato.ticks[b.dataset.tick]);
+  }
+
+  /* ===== The race: who you are, and your progress for the race page Dan shows ===== */
+  const RETE = typeof window.fetch === 'function' && CORSA_HOST.indexOf(location.hostname) >= 0;
+  // the race counts what can be done by the end of the course: every tickable activity but the homework in Dopo
+  const SPUNTE = Array.from(new Set($$('[data-tick]').filter(b => !b.closest('#dopo')).map(b => b.dataset.tick)));
+  let nome = '';
+  let reFormato = null, reSpazi = null;
+  const reVecchi = new RegExp('[' + String.fromCharCode(0x200B) + '-' + String.fromCharCode(0x200F) + String.fromCharCode(0x2060, 0xFEFF) + ']', 'g');
+  try { reFormato = new RegExp('\\p{Cf}', 'gu'); reSpazi = new RegExp('[\\p{Cc}\\s]+', 'gu'); } catch (e) { reFormato = null; }
+  // the name and the chapter are read as the endpoint reads them: NFC, no invisible format characters, one space, trimmed
+  function pulisci(s) {
+    s = String(s == null ? '' : s);
+    try { s = s.normalize('NFC'); } catch (e) { /* old browsers send it as typed */ }
+    if (reFormato) s = s.replace(reFormato, '').replace(reSpazi, ' ');
+    else s = s.replace(reVecchi, '').replace(/[\x00-\x1F\x7F\s]+/g, ' ');
+    return s.trim();
+  }
+  const lunghezza = s => Array.from(s).length;
+  function taglia(s, max) { const a = Array.from(s); return a.length > max ? a.slice(0, max).join('').trim() : s; }
+
+  function chiedi(url, opts) {
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    let limite = 0;
+    const tempo = new Promise((ok, no) => { limite = setTimeout(() => { if (ctrl) ctrl.abort(); no(new Error('tempo')); }, 10000); });
+    const o = Object.assign({ credentials: 'omit' }, opts);
+    if (ctrl) o.signal = ctrl.signal;
+    let r;
+    try { r = window.fetch(url, o); } catch (e) { r = Promise.reject(e); }
+    return Promise.race([r, tempo]).then(v => { clearTimeout(limite); return v; }, e => { clearTimeout(limite); throw e; });
+  }
+
+  function corsaCorpo() {
+    const fatti = SPUNTE.filter(k => stato.ticks[k]).length;
+    // the chapter of the latest tick; once that tick is undone, the furthest chapter that still has a counted tick
+    const conta = s => !!s && $$('[data-tick]', s).some(b => stato.ticks[b.dataset.tick] && SPUNTE.indexOf(b.dataset.tick) >= 0);
+    let sez = stato.ultimo ? document.getElementById(stato.ultimo) : null;
+    if (!conta(sez)) sez = $$('main > section[id]').filter(conta).pop() || null;
+    const h = sez ? $('h2', sez) : null;
+    const capitolo = h ? taglia(pulisci(h.textContent), 60) : '';
+    return JSON.stringify({ nome: nome, fatti: Math.min(fatti, 99), totale: Math.max(1, Math.min(SPUNTE.length, 99)), capitolo: capitolo || null, sito: '' });
+  }
+  let corsaTimer = 0, corsaInVolo = false, corsaAncora = false;
+  function corsaPianifica(ms) {
+    if (!RETE || !nome) return;
+    clearTimeout(corsaTimer);
+    corsaTimer = setTimeout(() => corsaManda(false, false), ms == null ? 800 : ms);
+  }
+  // one quiet retry, built from the state of that moment: 4 s after a network failure or a 503, a minute after a 429; a 400 waits for the next tick
+  function corsaManda(riprova, uscita) {
+    corsaTimer = 0;
+    if (!RETE || !nome) return;
+    if (corsaInVolo && !uscita) { corsaAncora = true; return; }
+    corsaInVolo = true;
+    const fine = codice => {
+      corsaInVolo = false;
+      if (corsaAncora) { corsaAncora = false; corsaPianifica(0); return; }
+      if (riprova || corsaTimer) return;
+      if (codice === 0 || codice >= 500) corsaTimer = setTimeout(() => corsaManda(true, false), 4000);
+      else if (codice === 429) corsaTimer = setTimeout(() => corsaManda(true, false), 60000);
+    };
+    chiedi(CORSA_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: corsaCorpo(), keepalive: !!uscita })
+      .then(r => fine(r.status), () => fine(0));
+  }
+
+  const chiSel = $('#chi-nome'), chiNuovo = $('#chi-nuovo'), chiTesto = $('#chi-testo'), chiAggiungi = $('#chi-aggiungi');
+  function opzione(n) {
+    const o = document.createElement('option');
+    o.value = n;
+    o.textContent = n;
+    return o;
+  }
+  function riempi(lista) {
+    const visti = new Set(), nomi = [];
+    (Array.isArray(lista) ? lista : []).forEach(x => {
+      if (typeof x !== 'string' || nomi.length >= 80) return;
+      const n = pulisci(x);
+      const k = n.toLowerCase();
+      if (!n || lunghezza(n) > 40 || visti.has(k)) return;
+      visti.add(k);
+      nomi.push(n);
+    });
+    Array.from(chiSel.options).forEach(o => { if (o.value && o !== chiAggiungi) o.remove(); });
+    nomi.forEach(n => chiSel.insertBefore(opzione(n), chiAggiungi));
+    mostraNome();
+  }
+  function mostraNome() {
+    const k = nome.toLowerCase();
+    let o = nome ? Array.from(chiSel.options).find(x => x.value && x !== chiAggiungi && x.value.toLowerCase() === k) : null;
+    if (nome && !o) { o = opzione(nome); chiSel.insertBefore(o, chiAggiungi); }
+    if (o) o.selected = true;
+    else if (chiNuovo.hidden) chiSel.selectedIndex = 0;
+    $('#barra-chi-testo').textContent = nome || 'Chi sei?';
+    $('#chi-dentro').hidden = !(RETE && nome);
+    $('#chi-anteprima').hidden = RETE;
+  }
+  function nuovoNome(apri) {
+    chiNuovo.hidden = !apri;
+    if (!apri) { $('#chi-errore').hidden = true; chiTesto.removeAttribute('aria-invalid'); }
+  }
+  function scegli(n, posta) {
+    n = pulisci(n);
+    if (!n || lunghezza(n) > 40) return false;
+    nome = n;
+    try { window.localStorage.setItem(NOME_KEY, n); } catch (e) { /* the name stays for this visit only */ }
+    mostraNome();
+    if (posta !== false) corsaPianifica();
+    return true;
+  }
+  function corsaNomi(riprova) {
+    chiedi(CORSA_URL + '?vista=nomi', { method: 'GET' })
+      .then(r => r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
+      .then(d => { if (!d || !Array.isArray(d.nomi)) throw new Error('dati'); riempi(d.nomi); })
+      .catch(() => { if (!riprova) setTimeout(() => corsaNomi(true), 3000); });
+  }
+  function avviaCorsa() {
+    try { nome = pulisci(window.localStorage.getItem(NOME_KEY) || ''); } catch (e) { nome = ''; }
+    if (lunghezza(nome) > 40) nome = '';
+    if (RETE) { mostraNome(); corsaNomi(false); } else riempi(NOMI_ANTEPRIMA);
+  }
+
+  /* ===== Finding your place: the current chapter in the rail and the top bar ===== */
+  let corrente = '';
+  function impostaCorrente(id) {
+    if (!id || id === corrente) return;
+    corrente = id;
+    $$('#tappe-lista a').forEach(a => {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    const nav = $('#tappe'), a = $('a[aria-current="true"]', nav);
+    if (a && nav.clientHeight && nav.scrollHeight > nav.clientHeight) {
+      const li = a.closest('li');
+      if (li.offsetTop < nav.scrollTop || li.offsetTop + li.offsetHeight > nav.scrollTop + nav.clientHeight) nav.scrollTop = Math.max(0, li.offsetTop - nav.clientHeight / 2);
+    }
+    roll($('#stato-qui'), nomi[id] || id);
+  }
+  function tappe(apri, focus) {
+    const nav = $('#tappe'), btn = $('#tappe-btn');
+    nav.classList.toggle('aperta', apri);
+    btn.setAttribute('aria-expanded', apri ? 'true' : 'false');
+    if (apri) {
+      play(nav, [{ opacity: .3, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: E_UI });
+      const a = $('a[aria-current="true"]', nav) || $('a', nav);
+      if (a) a.focus({ preventScroll: true });
+    } else if (focus) btn.focus();
+  }
+  function osserva() {
+    if (!('IntersectionObserver' in window)) return;
+    const vede = entries => { entries.forEach(en => { if (en.isIntersecting) impostaCorrente(en.target.id); }); };
+    const riga = { rootMargin: '-40% 0px -60% 0px', threshold: 0 };
+    let qui;
+    // root: document makes the margin hold inside a sandboxed frame too; browsers that refuse it get the implicit root
+    try { qui = new IntersectionObserver(vede, Object.assign({ root: document }, riga)); }
+    catch (e) { qui = new IntersectionObserver(vede, riga); }
+    $$('main > section[id]').forEach(s => qui.observe(s));
+  }
+
+  /* ===== Events ===== */
+  let azzeraArmato = null;
+  document.addEventListener('click', e => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    let el;
+
+    const nav = $('#tappe');
+    if (nav.classList.contains('aperta') && !t.closest('#tappe') && !t.closest('#tappe-btn')) { tappe(false); return; }
+
+    if ((el = t.closest('.copia'))) {
+      const sel = window.getSelection();
+      const haSelezione = sel && !sel.isCollapsed && el.contains(sel.anchorNode);
+      if (t.closest('.copia-btn') || !haSelezione) copiaRiga(el);
+      return;
+    }
+    if ((el = t.closest('[data-tick]'))) {
+      const id = el.dataset.tick, acceso = !stato.ticks[id];
+      if (acceso) {
+        stato.ticks[id] = true;
+        const sez = el.closest('main > section[id]');
+        if (sez) stato.ultimo = sez.id;
+      } else delete stato.ticks[id];
+      salva();
+      disegna(true);
+      if (acceso) lancia(el, completa(el));
+      corsaPianifica();
+      return;
+    }
+    if ((el = t.closest('a[data-apri]'))) { const d = document.getElementById(el.dataset.apri); if (d) d.open = true; return; }
+    if (t.closest('#barra-chi')) { setTimeout(() => chiSel.focus({ preventScroll: true }), 0); return; }
+    if ((el = t.closest('[role="switch"]'))) {
+      el.setAttribute('aria-checked', el.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+      if (el.closest('#simula')) simula(true);
+      else if (el.id === 'rumore') rumore(true);
+      return;
+    }
+    if ((el = t.closest('#mappa-passi [role="tab"]'))) { passo(TABS.indexOf(el), true); return; }
+    if ((el = t.closest('#passo-prima, #passo-dopo'))) {
+      if (el.getAttribute('aria-disabled') === 'true') return;
+      passo(stato.passo + (el.id === 'passo-dopo' ? 1 : -1), true, true);
+      return;
+    }
+    if (t.closest('#formula-chip')) { formula($('#formula-chip').getAttribute('aria-pressed') !== 'true', true); return; }
+    if (t.closest('#pausa-btn')) { if (pausaFine) pausaFerma(false); else pausaAvvia(); return; }
+    if ((el = t.closest('#copia-tutti'))) { copia(tuttiIPrompt(), el); return; }
+    if ((el = t.closest('#azzera'))) {
+      const cella = $('.rullo', el);
+      if (!azzeraArmato) {
+        roll(cella, 'Sicuro? Clicca ancora');
+        azzeraArmato = setTimeout(() => { azzeraArmato = null; roll(cella, 'Azzera le spunte'); }, 4000);
+        return;
+      }
+      clearTimeout(azzeraArmato);
+      azzeraArmato = null;
+      stato = vuoto();
+      try { window.localStorage.removeItem(STORAGE_KEY); } catch (err) { memoria = false; }
+      disegna(false);
+      passo(0, false);
+      corsaPianifica();
+      roll(cella, 'Azzerate');
+      setTimeout(() => roll(cella, 'Azzera le spunte'), 2200);
+      annuncia('Spunte azzerate');
+      return;
+    }
+    if (t.closest('#tappe-btn')) { tappe(!nav.classList.contains('aperta')); return; }
+    if (t.closest('#tappe-lista a')) { tappe(false); return; }
+  });
+
+  $('#mappa-passi [role="tablist"]').addEventListener('keydown', e => {
+    const i = TABS.indexOf(document.activeElement);
+    if (i < 0) return;
+    let j = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % TABS.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + TABS.length) % TABS.length;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = TABS.length - 1;
+    if (j < 0) return;
+    e.preventDefault();
+    TABS[j].focus();
+    passo(j, true);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('#tappe').classList.contains('aperta')) tappe(false, true);
+  });
+  // the press on a tick, a moment before its click, starts loading the stickers
+  const premuto = e => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (t && t.closest('[data-tick]') && (e.type === 'pointerdown' || e.key === 'Enter' || e.key === ' ')) carica();
+  };
+  document.addEventListener('pointerdown', premuto, { passive: true });
+  document.addEventListener('keydown', premuto);
+
+  // a listed name is remembered at once but sent once the picker is left: a wrong pick put right, or arrowing through the names, sends nothing
+  let nomeDaMandare = false;
+  chiSel.addEventListener('change', () => {
+    const o = chiSel.options[chiSel.selectedIndex];
+    nomeDaMandare = false;
+    if (o === chiAggiungi) { nuovoNome(true); return; }
+    nuovoNome(false);
+    if (o && o.value) nomeDaMandare = scegli(o.value, false);
+  });
+  chiSel.addEventListener('blur', () => { if (nomeDaMandare) { nomeDaMandare = false; corsaPianifica(1500); } });
+  chiNuovo.addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = scegli(chiTesto.value);
+    $('#chi-errore').hidden = ok;
+    chiTesto.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (!ok) { chiTesto.focus(); return; }
+    chiTesto.value = '';
+    nuovoNome(false);
+    mostraNome();
+    chiSel.focus();
+  });
+  // leaving the page with a change still waiting: send it now, as a keepalive request
+  window.addEventListener('pagehide', () => { if (corsaTimer) { clearTimeout(corsaTimer); corsaManda(true, true); } });
+
+  function apriDaHash() {
+    const d = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  }
+  window.addEventListener('hashchange', apriDaHash);
+
+  const dida = $('#didascalia'), segnali = $('#segnali'), DIDA = dida.textContent;
+  $$('.segnale').forEach(a => {
+    const mostra = () => roll(dida, $('.sr', a).textContent.replace('Capitolo ', '').replace(': ', ' · '));
+    a.addEventListener('pointerenter', mostra);
+    a.addEventListener('focus', mostra);
+  });
+  segnali.addEventListener('pointerleave', () => roll(dida, DIDA));
+  segnali.addEventListener('focusout', e => { if (!segnali.contains(e.relatedTarget)) roll(dida, DIDA); });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !pausaFine) return;
+    pausaBatte();
+    if (pausaFine) pausaFilo(pausaFine - Date.now());
+  });
+
+  /* ===== Start: only the cover moves on load, once ===== */
+  try { window.localStorage.setItem(STORAGE_KEY + '-prova', '1'); window.localStorage.removeItem(STORAGE_KEY + '-prova'); }
+  catch (e) { memoria = false; }
+  fissa($('#pausa-min'), String(PAUSA_MIN));
+  riservaRisposta();
+  disegna(false);
+  passo(stato.passo, false);
+  formula(false, false);
+  simula(false);
+  rumore(false);
+  avviaCorsa();
+  apriDaHash();
+  $$('#titolo .mask-in').forEach((w, i) => maskRise(w, { delay: i * 40 }));
+  rise($$('.segnale-punto'), { y: 6, dur: 300, stagger: 35, cap: 9, delay: 240 });
+  osserva();
+  document.documentElement.dataset.pronta = '1';
+})();
+</script>
+<!-- if the script above did not reach its end, drop the js class so the rail and every panel of the map show -->
+<script>if (!document.documentElement.dataset.pronta) document.documentElement.classList.remove('js');</script>
+</body>
+</html>
