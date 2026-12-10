@@ -282,19 +282,57 @@ strong { font-weight: 600; color: var(--ink); }
 .passi-nav { display: flex; align-items: center; gap: 12px; padding: 12px 20px 16px; border-top: 1px solid var(--hair); }
 .passi-nav .conto { margin-right: auto; }
 .quadro { margin: 0 0 16px; padding: 16px; border-radius: 12px; background: var(--canvas); }
-.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.duo-pezzo { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-.duo-pezzo .ico { width: 24px; height: 24px; margin-bottom: 6px; color: var(--coral); }
-.duo-pezzo b { color: var(--ink); font: 500 22px/1.15 var(--font-display); letter-spacing: -.02em; }
-.duo-pezzo span { color: var(--soft); }
-.duo-pezzo.scuro { border-color: var(--ink); background: var(--ink); }
-.duo-pezzo.scuro b { color: #fff; }
-.duo-pezzo.scuro span { color: var(--on-ink-soft); }
-.presa { display: grid; grid-template-columns: auto 28px minmax(0, 1fr); align-items: center; gap: 14px 0; }
-.presa-filo { height: 2px; background: var(--coral); }
-.presa-servizi { display: flex; flex-wrap: wrap; gap: 8px; }
-.pacchetto { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border: 1px dashed var(--purple); border-radius: 12px; }
-.pacchetto-nome { margin-right: 4px; color: var(--ink); font-weight: 600; }
+.banchi-testa { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 14px; color: var(--soft); font: 500 14px/1.35 var(--font-body); text-align: center; }
+.banchi { display: grid; grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); gap: 10px; align-items: center; }
+.banco { display: grid; align-content: start; align-self: stretch; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.banco p { margin: 0; }
+.banco-nome { display: flex; align-items: center; gap: 8px; }
+.banco-nome .ico { width: 22px; height: 22px; color: var(--coral); }
+.banco-nome b { color: var(--ink); font: 500 22px/1.15 var(--font-display); letter-spacing: -.02em; }
+.banco-cosa { color: var(--soft); }
+.banco .banco-lab { margin: 10px 0 4px; color: var(--soft); font: 600 13px/1.3 var(--font-body); }
+.banco-chip { display: flex; flex-wrap: wrap; gap: 6px; }
+.banco .chip { min-height: 28px; padding: 0 10px; font-size: 13px; }
+.chip.file { background: var(--coral-700); box-shadow: none; color: #fff; }
+.banco .tag { justify-self: start; min-height: 24px; margin-top: 12px; font-size: 13px; }
+.banco.scuro { border-color: var(--ink); background: var(--ink); }
+.banco.scuro .banco-nome b { color: #fff; }
+.banco.scuro .banco-cosa, .banco.scuro .banco-lab { color: var(--on-ink-soft); }
+.banco.scuro .chip.quieta { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); color: #fff; }
+.banco.scuro .tag { background: rgba(255,255,255,.12); color: #fff; }
+.banchi-passa { display: grid; justify-items: center; gap: 4px; color: var(--soft); font: 500 13px/1.35 var(--font-body); text-align: center; }
+.banchi-passa .ico { width: 28px; height: 28px; color: var(--coral-700); stroke-width: 2; }
+.nota-sotto { font-size: 15px; }
+.mp { display: grid; justify-items: center; max-width: 480px; margin: 0 auto; }
+.mp p { margin: 0; }
+.mp-lab { color: var(--soft); font: 600 13px/1.3 var(--font-body); }
+.mp-chiedi { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.mp-chiedi .chip .ico { width: 18px; height: 18px; margin-right: 6px; color: var(--coral); }
+.mp .mp-giu { transform: rotate(90deg); }
+.mp .mp-su { transform: rotate(-90deg); }
+.mp > .mp-giu { margin: 4px 0; color: var(--ink); }
+.mp-due { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; margin: 6px 0; }
+.mp-due > span { display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--soft); font: 500 13px/1.3 var(--font-body); }
+.mp-due .ico { width: 20px; height: 20px; color: var(--ink); }
+.mp-due .oggi, .mp-due .oggi .ico { color: var(--coral-700); }
+.mp-cassetta { width: 100%; padding: 12px; border: 1.5px dashed var(--purple); border-radius: 12px; }
+.mp-pezzi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mp-pezzo { display: grid; align-content: start; gap: 2px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; }
+.mp-pezzo .ico { width: 22px; height: 22px; margin-bottom: 4px; color: var(--soft); }
+.mp-pezzo b { color: var(--ink); font: 500 18px/1.2 var(--font-display); letter-spacing: -.01em; }
+.mp-pezzo em { color: var(--coral-700); font: 600 13px/1.3 var(--font-body); font-style: normal; }
+.mp-pezzo span { color: var(--soft); font-size: 13px; line-height: 1.35; }
+.mp-pezzo.acceso { padding: 9px 11px; border: 2px solid var(--coral); }
+.mp-pezzo.acceso .ico { color: var(--coral); }
+.mp .mp-cassetta-nome { margin-top: 10px; color: var(--soft); font: 500 13px/1.4 var(--font-body); }
+.mp-cassetta-nome b { color: var(--ink); font-weight: 600; }
+.mp-servizi { display: grid; gap: 8px; width: 100%; }
+.mp-servizi-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tag.oggi { background: var(--coral-soft); color: var(--coral-700); font-size: 13px; }
+.mp-servizio { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--soft); font: 400 14px/1.35 var(--font-body); }
+.mp-servizio .chip { min-height: 30px; box-shadow: inset 0 0 0 1.5px var(--coral); }
+.mp .mp-account { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line-warm); color: var(--soft); font: 400 14px/1.4 var(--font-body); }
+.mp-account .ico { color: var(--coral); }
 .finestra { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; }
 .finestra-barra { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-bottom: 1px solid var(--line); background: #F4F1EC; color: var(--soft); font: 600 13px/1 var(--font-body); }
 .finestra-barra i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); opacity: .6; }
@@ -311,7 +349,7 @@ strong { font-weight: 600; color: var(--ink); }
 .demo { margin-top: 16px; border-left: 2px solid var(--coral); border-radius: 0 12px 12px 0; }
 .demo .riquadro-titolo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .demo ol { padding-left: 1.3em; color: var(--soft); margin: 0 0 4px; }
-@media (max-width: 519px) { .duo { grid-template-columns: 1fr; } .browser-corpo { grid-template-columns: minmax(0, 1fr) 42%; } }
+@media (max-width: 519px) { .banchi { grid-template-columns: minmax(0, 1fr); } .banchi-passa .ico { transform: rotate(90deg); } .mp-cassetta { padding: 10px; } .mp-pezzi { gap: 8px; } .mp-pezzo { padding: 9px 10px; } .mp-pezzo.acceso { padding: 8px 9px; } .mp-pezzo b { font-size: 16px; } .mp-servizio { display: grid; justify-items: start; gap: 4px; } .browser-corpo { grid-template-columns: minmax(0, 1fr) 42%; } }
 
 /* context: the formula, a new session with and without files, signal and noise */
 .formula-carta { padding: 16px 18px; }
@@ -457,6 +495,9 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
   <symbol id="i-avanti" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-indietro" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-giu" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-freccia" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-manuale" viewBox="0 0 24 24"><path d="M12 6.5C10.4 5.3 8 4.8 4 5v13c4-.2 6.4.3 8 1.5 1.6-1.2 4-1.7 8-1.5V5c-4-.2-6.4.3-8 1.5zM12 6.5v13"/></symbol>
+  <symbol id="i-chiave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.9 12.1L19 4M15.5 7.5l2.5 2.5M13.5 9.5l2 2"/></symbol>
   <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"/></symbol>
 </svg>
 
@@ -721,25 +762,67 @@ Se ti serve un mio clic o la password del computer, fermati e dimmi esattamente 
     <div class="pannello mostra" role="tabpanel" id="passo-1" aria-labelledby="passo-1-tab">
       <h3><svg class="ico"><use href="#i-chat"/></svg>Chat e Code</h3>
       <div class="quadro" aria-hidden="true">
-        <div class="duo">
-          <div class="duo-pezzo"><svg class="ico"><use href="#i-chat"/></svg><b>Chat</b><span>risponde</span></div>
-          <div class="duo-pezzo scuro"><svg class="ico"><use href="#i-cartella"/></svg><b>Code</b><span>costruisce</span></div>
+        <p class="banchi-testa"><span class="chip piena">Claude</span><span>stesso Claude, due banchi di lavoro</span></p>
+        <div class="banchi">
+          <div class="banco">
+            <p class="banco-nome"><svg class="ico"><use href="#i-chat"/></svg><b>Chat</b></p>
+            <p class="banco-cosa">lavora sulle tue cose</p>
+            <p class="banco-lab">Parte da</p>
+            <p class="banco-chip"><span class="chip quieta">la tua posta</span></p>
+            <p class="banco-lab">Ti consegna</p>
+            <p class="banco-chip"><span class="chip quieta">tabella</span><span class="chip quieta">artifact</span><span class="chip file">viaggi.csv</span></p>
+            <span class="tag">capitoli 3 e 4</span>
+          </div>
+          <div class="banchi-passa"><svg class="ico"><use href="#i-freccia"/></svg><span>il file passa nella cartella viaggi</span></div>
+          <div class="banco scuro">
+            <p class="banco-nome"><svg class="ico"><use href="#i-cartella"/></svg><b>Code</b></p>
+            <p class="banco-cosa">lavora su un progetto di codice</p>
+            <p class="banco-lab">Parte da</p>
+            <p class="banco-chip"><span class="chip file">viaggi.csv</span><span class="chip quieta">cartella viaggi</span><span class="chip quieta">CLAUDE.md</span></p>
+            <p class="banco-lab">Ti consegna</p>
+            <p class="banco-chip"><span class="chip quieta">una pagina</span><span class="chip quieta">un database</span><span class="chip quieta">un link</span></p>
+            <span class="tag">capitoli 5, 7, 8 e 9</span>
+          </div>
         </div>
       </div>
-      <p>La chat è la casella dei messaggi: chiedi, deleghi, e le affidi lavori da fare da sola a orari fissi. Code è una scheda dell'app desktop che lavora in una cartella del tuo computer: crea file, esegue comandi, controlla nell'anteprima, e il lavoro resta lì. La chat risponde, Code costruisce.</p>
+      <p>Stesso Claude, due banchi di lavoro. La chat lavora sulle tue cose: legge posta, calendario e documenti, e ti consegna risposte e artifact, che restano in Claude, e file da scaricare. Code lavora su un progetto di codice, in una cartella tua: legge il CLAUDE.md, scrive, prova nell'anteprima e pubblica. Ne esce un'app tua, che vive fuori da Claude. Oggi il ponte è viaggi.csv: lo scarichi dalla chat e Code lo porta nella cartella viaggi.</p>
+      <p class="nota-sotto">Vedi anche Cowork? Sta dalla parte della chat: lavori lunghi che Claude fa da solo, anche a orari fissi (da Pro in su). In molti account è già dentro la chat.</p>
     </div>
 
     <!-- passo 2 -->
     <div class="pannello" role="tabpanel" id="passo-2" aria-labelledby="passo-2-tab">
-      <h3><svg class="ico"><use href="#i-spina"/></svg>Plugin e connettori</h3>
-      <div class="quadro presa" aria-hidden="true">
-        <span class="chip piena">Claude</span>
-        <span class="presa-filo"></span>
-        <span class="presa-servizi"><span class="chip">Gmail</span><span class="chip">Google Calendar</span><span class="chip">Supabase</span></span>
-        <span class="pacchetto"><span class="pacchetto-nome">Plugin</span><span class="chip quieta">connettori</span><span class="chip quieta">skill</span></span>
+      <h3><svg class="ico"><use href="#i-spina"/></svg>Connettori, skill e plugin</h3>
+      <div class="quadro" aria-hidden="true">
+        <div class="mp">
+          <p class="mp-chiedi"><span class="mp-lab">Chiedi in</span><span class="chip"><svg class="ico"><use href="#i-chat"/></svg>Chat</span><span class="chip"><svg class="ico"><use href="#i-cartella"/></svg>Code</span></p>
+          <svg class="ico mp-giu"><use href="#i-freccia"/></svg>
+          <span class="chip piena">Claude</span>
+          <div class="mp-due">
+            <span><svg class="ico mp-su"><use href="#i-freccia"/></svg>la legge quando serve</span>
+            <span class="oggi"><svg class="ico mp-giu"><use href="#i-freccia"/></svg>lo chiama</span>
+          </div>
+          <div class="mp-cassetta">
+            <div class="mp-pezzi">
+              <div class="mp-pezzo"><svg class="ico"><use href="#i-manuale"/></svg><b>Skill</b><em>il manuale</em><span>come fai tu un lavoro</span></div>
+              <div class="mp-pezzo acceso"><svg class="ico"><use href="#i-chiave"/></svg><b>Connettore</b><em>la chiave</em><span>apre un tuo servizio</span></div>
+            </div>
+            <p class="mp-cassetta-nome"><b>Plugin</b> facoltativo: la cassetta che li installa insieme. Oggi non serve.</p>
+          </div>
+          <div class="mp-due">
+            <span></span>
+            <span class="oggi"><svg class="ico mp-giu"><use href="#i-freccia"/></svg>legge e agisce, coi permessi che scegli tu</span>
+          </div>
+          <div class="mp-servizi">
+            <p class="mp-servizi-testa"><span class="mp-lab">I tuoi servizi</span><span class="tag oggi">oggi: tre connettori, senza plugin</span></p>
+            <p class="mp-servizio"><span class="chip">Gmail</span>trova le conferme dei viaggi</p>
+            <p class="mp-servizio"><span class="chip">Google Calendar</span>vede gli impegni di oggi e domani</p>
+            <p class="mp-servizio"><span class="chip">Supabase</span>tiene la tabella dei viaggi (capitolo 7)</p>
+          </div>
+          <p class="mp-account"><svg class="ico"><use href="#i-persona"/></svg>Sul tuo account: li aggiungi una volta e valgono in chat e in Code.</p>
+        </div>
       </div>
-      <p>Un connettore collega Claude a un tuo servizio: posta, calendario, database. Un plugin è un pacchetto pronto che mette insieme connettori e istruzioni per fare un lavoro (le skill). Si aggiungono una volta, da Personalizza, e valgono anche in Code. Oggi colleghi tre connettori: Gmail, Google Calendar e Supabase.</p>
-      <p>Piccola nota: «Verificato da Anthropic» vuol dire provato, non garantito. Aggiungi solo quello che ti serve.</p>
+      <p>Un connettore è la chiave di un tuo servizio: con quella Claude legge e, coi permessi che scegli tu, agisce. Una skill è un manuale: come fai tu un lavoro, e Claude lo apre solo quando serve. Un plugin è una cassetta, facoltativa, che li installa insieme. Si aggiungono una volta, sul tuo account, e valgono in chat e in Code. Oggi colleghi tre connettori, senza plugin: Gmail, Google Calendar e Supabase.</p>
+      <p>Piccola nota: «Verificato» vuol dire che Anthropic l'ha provato, non che lo garantisce. Dai solo le chiavi che servono.</p>
     </div>
 
     <!-- passo 3 -->
@@ -796,7 +879,7 @@ Se ti serve un mio clic o la password del computer, fermati e dimmi esattamente 
     <ul>
       <li><strong>Memoria.</strong> Claude può ricordare cose di te tra una chat e l'altra, e si può correggere. Il CLAUDE.md di oggi è la memoria che scrivi tu.</li>
       <li><strong>Progetti.</strong> Uno spazio con istruzioni e file che ogni chat del progetto legge: il cugino, in chat, della cartella con CLAUDE.md.</li>
-      <li><strong>Piani e limiti.</strong> Il piano Free non ha Code. Il limite di cinque ore e quello settimanale valgono insieme per chat e Code. In Code il modello predefinito è Opus: oggi il selettore non si tocca.</li>
+      <li><strong>Piani e limiti.</strong> Il piano Free non ha Code, né Cowork e le attività pianificate, né i connettori Gmail e Google Calendar: per oggi serve un piano a pagamento. Il limite di cinque ore e quello settimanale valgono insieme per chat e Code, e i lavori lunghi li consumano prima. In Code il modello predefinito è Opus: oggi il selettore non si tocca.</li>
     </ul>
   </div>
 </section>
@@ -810,12 +893,12 @@ Se ti serve un mio clic o la password del computer, fermati e dimmi esattamente 
   <article class="esercizio">
     <header class="es-testa">
       <span class="es-num" aria-hidden="true"><span class="es-cifra">3</span><svg class="ico"><use href="#i-spunta"/></svg></span>
-      <p class="impariamo"><strong>Cosa impariamo:</strong> un connettore si collega una volta, da Personalizza, e da lì Claude può leggere posta e calendario in ogni chat, e anche in Code.</p>
+      <p class="impariamo"><strong>Cosa impariamo:</strong> un connettore si collega una volta, sul tuo account, e da lì Claude può leggere posta e calendario in ogni chat, e anche in Code.</p>
       <button type="button" class="interruttore" aria-pressed="false" data-tick="collegati"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 3</span></button>
     </header>
     <div class="parte">
       <p>Entri dal browser con il tuo account: nessuna password o token in chat.</p>
-      <p><strong>Dove:</strong> app Claude, barra laterale, <strong>Personalizza</strong>, poi <strong>Connettori</strong>. Se la barra mostra <strong>Plugin</strong>, apri Plugin. Oppure, nel browser, <a class="fuori" target="_blank" rel="noopener" href="https://claude.ai/customize/connectors">claude.ai/customize/connectors<svg class="ico"><use href="#i-ne"/></svg></a>.</p>
+      <p><strong>Dove:</strong> app Claude, barra laterale, <strong>Plugin</strong>, e filtra per connettori. Se la barra mostra <strong>Personalizza</strong>, apri Personalizza, poi <strong>Connettori</strong>; se mostra <strong>Esplora</strong>, apri Esplora. Oppure, nel browser, <a class="fuori" target="_blank" rel="noopener" href="https://claude.ai/customize/connectors">claude.ai/customize/connectors<svg class="ico"><use href="#i-ne"/></svg></a>.</p>
       <ol>
         <li>Se vedi <strong>Scopri</strong>, aprilo e cerca il servizio.</li>
         <li>Aggiungi Gmail, poi Google Calendar, con il tuo account Google.</li>
@@ -836,14 +919,14 @@ Se ti serve un mio clic o la password del computer, fermati e dimmi esattamente 
     <div class="parte">
       <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
       <ul>
-        <li>Non vede la posta: nella casella premi <strong>+</strong>, poi Connettori, e controlla che Gmail sia acceso in questa chat. Se Claude chiede il permesso per uno strumento, scegli «Consenti sempre». Se non basta, chat nuova, poi rifai l'accesso a Gmail.</li>
+        <li>Non vede la posta: nella casella premi <strong>+</strong>, poi Connettori (o Plugin), e controlla che Gmail sia acceso in questa chat. Se Claude chiede il permesso per uno strumento, scegli «Consenti sempre». Se non basta, chat nuova, poi rifai l'accesso a Gmail.</li>
         <li>Account Google di lavoro: l'amministratore può bloccare i connettori. Usa quello personale.</li>
         <li>Troppo rumore: aggiungi «escludi il marketing e le mail automatiche».</li>
       </ul>
     </div>
     <div class="parte bonus">
       <h4 class="parte-nome"><svg class="ico"><use href="#i-bonus"/></svg>Bonus</h4>
-      <p>Le attività programmate girano nel cloud, anche a computer spento. Scrivi la riga qui sotto, controlla la proposta di Claude e premi <strong>Pianifica</strong>. Perché giri da sola, nella pagina del connettore Gmail metti gli strumenti di lettura su «Consenti sempre».</p>
+      <p>Le attività pianificate (da Pro in su) girano nel cloud, anche a computer spento. Scrivi la riga qui sotto, controlla la proposta di Claude e premi <strong>Pianifica</strong>. Se Pianifica non compare, la tua app ha ancora Chat e Cowork separati: apri <strong>Pianificate</strong> nella barra laterale (nel nuovo aspetto: Esplora, poi Pianificato), premi <strong>Nuova attività</strong>, incolla il prompt di questo capitolo e scegli ogni giorno feriale alle 8:00. Perché giri da sola, nelle pagine dei connettori Gmail e Google Calendar metti gli strumenti di lettura su «Consenti sempre».</p>
       <div class="copia" data-prompt="collegati-ogni-giorno">
         <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
         <p class="prompt">Fallo ogni giorno feriale alle 8:00.</p>
@@ -1215,8 +1298,8 @@ Chiudi dicendomi in tre righe cosa hai capito della mia app.</p>
     <ol class="tre-righe" aria-labelledby="tre-righe-titolo">
       <li>
         <span class="tre-numero" aria-hidden="true">1<svg class="ico" data-se-fatto="contesto" hidden><use href="#i-spunta"/></svg></span>
-        <p class="tre-frase"><span class="mask"><span class="mask-in">Code è dove Claude costruisce.</span></span></p>
-        <p class="tre-sotto">La chat risponde, Code lascia cose che restano.</p>
+        <p class="tre-frase"><span class="mask"><span class="mask-in">Stesso Claude, due banchi di lavoro.</span></span></p>
+        <p class="tre-sotto">La chat lavora sulle tue cose; Code su un progetto tuo, che vive fuori da Claude.</p>
       </li>
       <li>
         <span class="tre-numero" aria-hidden="true">2<svg class="ico" data-se-fatto="sessione" hidden><use href="#i-spunta"/></svg></span>
@@ -1247,7 +1330,7 @@ Chiudi dicendomi in tre righe cosa hai capito della mia app.</p>
     </div>
     <ol class="spunte">
       <li><p class="spunta-titolo"><strong>Un login:</strong> solo tu sposti i viaggi. In Code: «Aggiungi un login con Supabase: solo io sposto i viaggi, chi ha il link guarda.» <span class="tag prova">da provare</span></p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-login" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il login</span></button></li>
-      <li><p class="spunta-titolo"><strong>Il tuo primo agente.</strong> In chat: «Ogni lunedì alle 8:00 guarda la mia posta, trova le prenotazioni nuove e dimmi quali viaggi aggiungere.» Conferma con Pianifica. Gira nel cloud, anche a computer spento.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-agente" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il primo agente</span></button></li>
+      <li><p class="spunta-titolo"><strong>Il tuo primo agente.</strong> In chat: «Ogni lunedì alle 8:00 guarda la mia posta, trova le prenotazioni nuove e dimmi quali viaggi aggiungere.» Conferma con Pianifica (se non c'è, creala da Pianificate). Gira nel cloud, anche a computer spento.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-agente" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il primo agente</span></button></li>
       <li><p class="spunta-titolo"><strong>Una seconda app con lo stesso metodo:</strong> intervista, brief, tabella, link.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-seconda" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: una seconda app</span></button></li>
       <li><p class="spunta-titolo"><strong>Tra una settimana</strong> rileggi CLAUDE.md e accorcialo.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-accorcia" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: rileggi CLAUDE.md</span></button></li>
     </ol>
