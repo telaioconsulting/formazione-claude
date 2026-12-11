@@ -175,14 +175,14 @@ strong { font-weight: 600; color: var(--ink); }
 .copertina .attacco { max-width: 34em; margin-top: 22px; font-size: 20px; line-height: 1.5; }
 .promessa { max-width: 60ch; margin: 0; color: var(--soft); font-size: 18px; }
 .cap-fig { margin: 32px 0 0; }
-.segnali { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); height: 112px; }
+.segnali { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); height: 112px; }
 .segnale { position: relative; display: block; height: 100%; border-radius: 6px; text-decoration: none; }
 .segnale::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed rgba(46,32,77,.42); }
 .segnale-punto { position: absolute; left: 50%; bottom: calc(var(--h, .3) * 100%); width: 14px; height: 14px; margin: 0 0 -7px -7px; border-radius: 50%; background: var(--canvas); box-shadow: inset 0 0 0 1.5px var(--coral); transition: background-color .15s var(--ease-ui), transform .15s var(--ease-ui); }
 .segnale.guarda .segnale-punto { width: 8px; height: 8px; margin: 0 0 -4px -4px; background: var(--line-strong); box-shadow: none; }
 .segnale.passata .segnale-punto { background: var(--coral); }
 @media (hover: hover) and (pointer: fine) { .segnale:hover .segnale-punto { transform: scale(1.3); } }
-.asse { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin-top: 8px; color: var(--muted); font: 500 14px/1 var(--font-body); text-align: center; font-variant-numeric: tabular-nums; }
+.asse { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 8px; color: var(--muted); font: 500 14px/1 var(--font-body); text-align: center; font-variant-numeric: tabular-nums; }
 .cap-fig figcaption { margin: 12px 0 0; color: var(--ink); font: 500 16px/1.45 var(--font-body); }
 .leggere { margin-top: 32px; }
 .leggere ul { list-style: none; padding: 0; display: grid; gap: 8px; }
@@ -482,6 +482,12 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
 .esempio { padding: 10px 14px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: 500 15px/1.5 var(--font-body); }
 .esempio.buono { box-shadow: inset 0 0 0 1.5px var(--coral); }
 .esempio b { font-weight: 600; }
+/* every "Se si rompe" is closed until clicked */
+.rompe summary { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: -10px 0 !important; cursor: pointer; list-style: none; }
+.rompe summary::-webkit-details-marker { display: none; }
+.rompe .rompe-giu { margin-left: auto; color: var(--soft) !important; transition: transform .2s var(--ease-ui, ease); }
+.rompe[open] .rompe-giu { transform: rotate(180deg); }
+.rompe[open] summary { margin-bottom: 4px !important; }
 .esempio i { font-style: normal; text-decoration: underline; text-decoration-color: var(--purple-200); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 </style>
 </head>
@@ -518,8 +524,8 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
     <span class="barra-nome">Due ore con Claude</span>
     <p class="barra-stato"><span class="rullo" id="stato-qui">Inizio</span></p>
     <div class="barra-conto">
-      <span class="punti" id="punti-barra" aria-hidden="true"><i class="punto"></i><i class="punto"></i><i class="punto"></i><i class="punto"></i><i class="punto"></i><i class="punto"></i></span>
-      <span><span class="rullo" id="conto-barra">0</span> di 6 <span class="barra-parola">fatti</span><span class="sr"> capitoli con esercizio</span></span>
+      <span class="punti" id="punti-barra" aria-hidden="true"><i class="punto"></i><i class="punto"></i><i class="punto"></i><i class="punto"></i></span>
+      <span><span class="rullo" id="conto-barra">0</span> di 4 <span class="barra-parola">fatti</span><span class="sr"> capitoli con esercizio</span></span>
     </div>
     <a class="barra-chi" href="#chi-sei" id="barra-chi"><svg class="ico" aria-hidden="true"><use href="#i-persona"/></svg><span class="barra-chi-testo" id="barra-chi-testo">Chi sei?</span></a>
     <button type="button" class="btn quiet stretto" id="tappe-btn" aria-expanded="false" aria-controls="tappe">Capitoli</button>
@@ -535,16 +541,13 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
     <li><a href="#inizio"><i class="tappa-punto"></i><span class="tappa-num"></span><span>Inizio</span></a></li>
     <li class="tappa-es" data-fatto="prima"><a href="#prima"><i class="tappa-punto punto-fatto"></i><span class="tappa-num"></span><span>Prima del corso</span></a></li>
     <li><a href="#capitoli"><i class="tappa-punto"></i><span class="tappa-num"></span><span>I capitoli</span></a></li>
-    <li><a href="#apertura"><i class="tappa-punto"></i><span class="tappa-num">1</span><span>Apertura</span></a></li>
-    <li><a href="#concetti"><i class="tappa-punto"></i><span class="tappa-num">2</span><span>I concetti</span></a></li>
-    <li class="tappa-es" data-fatto="collegati"><a href="#collegati"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">3</span><span>Collegati</span></a></li>
-    <li class="tappa-es" data-fatto="chrome"><a href="#chrome"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">4</span><span>Claude in Chrome</span></a></li>
-    <li class="tappa-es" data-fatto="profilo"><a href="#profilo"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">5</span><span>Il tuo profilo</span></a></li>
-    <li><a href="#pausa"><i class="tappa-punto"></i><span class="tappa-num">6</span><span>Pausa</span></a></li>
-    <li class="tappa-es" data-fatto="voli"><a href="#voli"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">7</span><span>Cerca voli</span></a></li>
-    <li class="tappa-es" data-fatto="skill"><a href="#skill"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">8</span><span>La tua skill</span></a></li>
-    <li class="tappa-es" data-fatto="agente"><a href="#agente"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">9</span><span>Il tuo agente</span></a></li>
-    <li><a href="#chiusura"><i class="tappa-punto"></i><span class="tappa-num">10</span><span>Chiusura</span></a></li>
+    <li><a href="#concetti"><i class="tappa-punto"></i><span class="tappa-num">1</span><span>Teoria</span></a></li>
+    <li class="tappa-es" data-fatto="collegati"><a href="#collegati"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">2</span><span>Connettori</span></a></li>
+    <li class="tappa-es" data-fatto="chrome"><a href="#chrome"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">3</span><span>Claude in Chrome</span></a></li>
+    <li class="tappa-es" data-fatto="profilo"><a href="#profilo"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">4</span><span>Contesto</span></a></li>
+    <li><a href="#pausa"><i class="tappa-punto"></i><span class="tappa-num">5</span><span>Pausa</span></a></li>
+    <li class="tappa-es" data-fatto="skill"><a href="#skill"><i class="tappa-punto punto-fatto"></i><span class="tappa-num">6</span><span>Skill</span></a></li>
+    <li><a href="#chiusura"><i class="tappa-punto"></i><span class="tappa-num">7</span><span>Chiusura</span></a></li>
     <li><a href="#dopo"><i class="tappa-punto"></i><span class="tappa-num"></span><span>Dopo</span></a></li>
   </ol>
 </nav>
@@ -583,20 +586,17 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
   <!-- the nine chapters as signal lines: a high filled-ring dot is a chapter with an exercise, a small grey one is a chapter you watch -->
   <figure class="cap-fig">
     <div class="segnali" id="segnali">
-      <a class="segnale guarda" href="#apertura" style="--h:.46"><i class="segnale-punto"></i><span class="sr">Capitolo 1: Apertura</span></a>
-      <a class="segnale guarda" href="#concetti" style="--h:.46"><i class="segnale-punto"></i><span class="sr">Capitolo 2: I concetti</span></a>
-      <a class="segnale" href="#collegati" data-fatto="collegati" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 3: Collegati</span></a>
-      <a class="segnale" href="#chrome" data-fatto="chrome" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 4: Claude in Chrome</span></a>
-      <a class="segnale" href="#profilo" data-fatto="profilo" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 5: Il tuo profilo</span></a>
-      <a class="segnale guarda" href="#pausa" style="--h:.2"><i class="segnale-punto"></i><span class="sr">Capitolo 6: Pausa</span></a>
-      <a class="segnale" href="#voli" data-fatto="voli" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 7: Cerca voli</span></a>
-      <a class="segnale" href="#skill" data-fatto="skill" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 8: La tua skill</span></a>
-      <a class="segnale" href="#agente" data-fatto="agente" style="--h:.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 9: Il tuo agente</span></a>
-      <a class="segnale guarda" href="#chiusura" style="--h:.46"><i class="segnale-punto"></i><span class="sr">Capitolo 10: Chiusura</span></a>
+      <a class="segnale guarda" href="#concetti" style="--h:0.46"><i class="segnale-punto"></i><span class="sr">Capitolo 1: Teoria</span></a>
+      <a class="segnale" href="#collegati" data-fatto="collegati" style="--h:0.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 2: Connettori</span></a>
+      <a class="segnale" href="#chrome" data-fatto="chrome" style="--h:0.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 3: Claude in Chrome</span></a>
+      <a class="segnale" href="#profilo" data-fatto="profilo" style="--h:0.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 4: Contesto</span></a>
+      <a class="segnale guarda" href="#pausa" style="--h:0.2"><i class="segnale-punto"></i><span class="sr">Capitolo 5: Pausa</span></a>
+      <a class="segnale" href="#skill" data-fatto="skill" style="--h:0.78"><i class="segnale-punto punto-fatto"></i><span class="sr">Capitolo 6: Skill</span></a>
+      <a class="segnale guarda" href="#chiusura" style="--h:0.46"><i class="segnale-punto"></i><span class="sr">Capitolo 7: Chiusura</span></a>
     </div>
     <div class="filo" aria-hidden="true"></div>
-    <div class="asse" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
-    <figcaption><span class="rullo" id="didascalia">10 capitoli</span></figcaption>
+    <div class="asse" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+    <figcaption><span class="rullo" id="didascalia">7 capitoli</span></figcaption>
   </figure>
 
   <div class="riquadro leggere">
@@ -650,7 +650,7 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
       <li>
         <div>
           <p class="spunta-titolo"><strong>L'estensione Claude in Chrome</strong>, installata e con l'accesso fatto.</p>
-          <p class="spunta-come">Aggiungila dal Chrome Web Store e fissala nella barra in alto: la usi al capitolo 4.</p>
+          <p class="spunta-come">Aggiungila dal Chrome Web Store e fissala nella barra in alto: la usi al capitolo 3.</p>
           <p class="spunta-link"><a class="fuori" target="_blank" rel="noopener" href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome">support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome<svg class="ico"><use href="#i-ne"/></svg></a></p>
         </div>
         <button type="button" class="interruttore" aria-pressed="false" data-tick="prima-chrome" data-gruppo="prima prima-cose"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: Claude in Chrome</span></button>
@@ -665,50 +665,21 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
     <h2>I capitoli</h2>
   </header>
   <ol class="indice">
-    <li><a href="#apertura"><span class="indice-num">1</span><span>Apertura</span></a></li>
-    <li><a href="#concetti"><span class="indice-num">2</span><span>I concetti</span></a></li>
-    <li class="indice-es" data-fatto="collegati"><a href="#collegati"><span class="indice-num punto-fatto">3</span><span>Collegati</span></a></li>
-    <li class="indice-es" data-fatto="chrome"><a href="#chrome"><span class="indice-num punto-fatto">4</span><span>Claude in Chrome</span></a></li>
-    <li class="indice-es" data-fatto="profilo"><a href="#profilo"><span class="indice-num punto-fatto">5</span><span>Il tuo profilo</span></a></li>
-    <li><a href="#pausa"><span class="indice-num">6</span><span>Pausa</span></a></li>
-    <li class="indice-es" data-fatto="voli"><a href="#voli"><span class="indice-num punto-fatto">7</span><span>Cerca voli</span></a></li>
-    <li class="indice-es" data-fatto="skill"><a href="#skill"><span class="indice-num punto-fatto">8</span><span>La tua skill</span></a></li>
-    <li class="indice-es" data-fatto="agente"><a href="#agente"><span class="indice-num punto-fatto">9</span><span>Il tuo agente</span></a></li>
-    <li><a href="#chiusura"><span class="indice-num">10</span><span>Chiusura</span></a></li>
+    <li><a href="#concetti"><span class="indice-num">1</span><span>Teoria</span></a></li>
+    <li class="indice-es" data-fatto="collegati"><a href="#collegati"><span class="indice-num punto-fatto">2</span><span>Connettori</span></a></li>
+    <li class="indice-es" data-fatto="chrome"><a href="#chrome"><span class="indice-num punto-fatto">3</span><span>Claude in Chrome</span></a></li>
+    <li class="indice-es" data-fatto="profilo"><a href="#profilo"><span class="indice-num punto-fatto">4</span><span>Contesto</span></a></li>
+    <li><a href="#pausa"><span class="indice-num">5</span><span>Pausa</span></a></li>
+    <li class="indice-es" data-fatto="skill"><a href="#skill"><span class="indice-num punto-fatto">6</span><span>Skill</span></a></li>
+    <li><a href="#chiusura"><span class="indice-num">7</span><span>Chiusura</span></a></li>
   </ol>
-  <p class="testo spazio">E alla fine: <a href="#dopo">Dopo</a>, compiti e dove imparare.</p>
-
-  <div class="riquadro spazio">
-    <h3 class="riquadro-titolo">Se ti blocchi</h3>
-    <ul>
-      <li>Un errore che non capisci: incollalo a Claude così com'è e chiedi cosa vuol dire.</li>
-      <li>Sei indietro: non saltare il passo, chiedi a chi l'ha finito di condividere lo schermo.</li>
-      <li>Scrivi nella chat della chiamata a che capitolo sei.</li>
-    </ul>
-  </div>
 </section>
 
-<!-- ===== apertura (capitolo 1) ===== -->
-<section id="apertura" class="sezione" data-num="1">
+<!-- ===== concetti (capitolo 1): five pieces, one at a time. Without the script every panel shows, in order ===== -->
+<section id="concetti" class="sezione" data-num="1">
   <header class="testa">
     <div class="testa-riga"><span class="etichetta">Capitolo 1</span></div>
-    <h2>Apertura</h2>
-  </header>
-  <p class="cenno"><span class="tag">dal vivo</span>Claude legge le risposte del sondaggio dal database dove sono finite.</p>
-  <div class="carta">
-    <div class="copia" data-prompt="apertura">
-      <div class="copia-testa"><span class="tag">la usa Dan</span><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
-      <p class="prompt">Leggi le risposte del sondaggio da Supabase e dimmi in cinque righe che gruppo siamo oggi: quanti per livello e cosa vogliono costruire. Niente nomi.</p>
-    </div>
-  </div>
-  <p class="attacco spazio">Oggi costruisci un agente che ti cerca i voli più economici, in quattro mosse: lo colleghi alla tua posta, gli dici chi sei, gli insegni un metodo, lo fai lavorare da solo. Lungo la strada vedi Claude usare il tuo browser, dove un connettore non c'è.</p>
-</section>
-
-<!-- ===== concetti (capitolo 2): five pieces, one at a time. Without the script every panel shows, in order ===== -->
-<section id="concetti" class="sezione" data-num="2">
-  <header class="testa">
-    <div class="testa-riga"><span class="etichetta">Capitolo 2</span></div>
-    <h2>I concetti</h2>
+    <h2>Teoria</h2>
   </header>
 
   <figure class="figura carta" id="mappa-passi">
@@ -825,16 +796,16 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
         <div class="mp">
           <div class="mp-cassetta">
             <div class="mp-pezzi">
-              <div class="mp-pezzo acceso"><svg class="ico"><use href="#i-persona"/></svg><b>CLAUDE.md</b><em>chi sei</em><span>capitolo 5</span></div>
-              <div class="mp-pezzo acceso"><svg class="ico"><use href="#i-manuale"/></svg><b>Skill</b><em>come si fa</em><span>capitolo 8</span></div>
-              <div class="mp-pezzo acceso"><svg class="ico"><use href="#i-chiave"/></svg><b>Connettori</b><em>le chiavi</em><span>capitolo 3</span></div>
-              <div class="mp-pezzo acceso"><svg class="ico"><use href="#i-orologio"/></svg><b>Un orario</b><em>quando parte</em><span>capitolo 9</span></div>
+              <div class="mp-pezzo acceso"><svg class="ico"><use href="#i-persona"/></svg><b>CLAUDE.md</b><em>chi sei</em><span>capitolo 4</span></div>
+              <div class="mp-pezzo acceso"><svg class="ico"><use href="#i-manuale"/></svg><b>Skill</b><em>come si fa</em><span>capitolo 6</span></div>
+              <div class="mp-pezzo acceso"><svg class="ico"><use href="#i-chiave"/></svg><b>Connettori</b><em>le chiavi</em><span>capitolo 2</span></div>
+              <div class="mp-pezzo acceso"><svg class="ico"><use href="#i-orologio"/></svg><b>Un orario</b><em>quando parte</em><span>nei compiti</span></div>
             </div>
             <p class="mp-cassetta-nome"><b>Il tuo agente</b> lavora nella cartella agente-viaggi.</p>
           </div>
         </div>
       </div>
-      <p>Un agente è Claude che lavora da solo: sa chi sei, sa come si fa, ha le chiavi e parte a un orario. Oggi lo costruisci un pezzo alla volta.</p>
+      <p>Un agente è Claude che lavora da solo: sa chi sei, sa come si fa, ha le chiavi e parte a un orario. Oggi costruisci i primi tre pezzi; l'orario è nei compiti.</p>
     </div>
 
     <div class="passi-nav" id="passi-nav">
@@ -847,17 +818,17 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
   <p class="testo spazio"><strong>Limiti.</strong> Chat e Code consumano lo stesso limite, che si rinnova ogni cinque ore.</p>
 </section>
 
-<!-- ===== collegati (capitolo 3) ===== -->
-<section id="collegati" class="sezione" data-num="3">
+<!-- ===== collegati (capitolo 2) ===== -->
+<section id="collegati" class="sezione" data-num="2">
   <header class="testa">
-    <div class="testa-riga"><span class="etichetta">Capitolo 3</span></div>
-    <h2>Collegati</h2>
+    <div class="testa-riga"><span class="etichetta">Capitolo 2</span></div>
+    <h2>Connettori</h2>
   </header>
   <article class="esercizio">
     <header class="es-testa">
-      <span class="es-num" aria-hidden="true"><span class="es-cifra">3</span><svg class="ico"><use href="#i-spunta"/></svg></span>
+      <span class="es-num" aria-hidden="true"><span class="es-cifra">2</span><svg class="ico"><use href="#i-spunta"/></svg></span>
       <p class="impariamo"><strong>Obiettivo:</strong> Claude legge la tua posta e trova i tuoi ultimi 10 viaggi.</p>
-      <button type="button" class="interruttore" aria-pressed="false" data-tick="collegati"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 3</span></button>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="collegati"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 2</span></button>
     </header>
     <div class="parte">
       <ol>
@@ -875,14 +846,14 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
       </div>
       <p class="capisci"><strong>Fatto quando:</strong> in <code>viaggi.md</code> ci sono i tuoi viaggi veri («Mostrami viaggi.md»).</p>
     </div>
-    <div class="parte">
-      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+    <details class="parte rompe">
+      <summary class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe<svg class="ico rompe-giu" aria-hidden="true"><use href="#i-giu"/></svg></summary>
       <ul>
         <li>Non vede la posta: premi <strong>+</strong> accanto alla casella, poi Connettori, e controlla che Gmail sia acceso.</li>
         <li>Account Google di lavoro: può bloccare i connettori. Usa quello personale.</li>
         <li>Trova meno di 10 viaggi: va bene, lavora con quelli.</li>
       </ul>
-    </div>
+    </details>
   </article>
 
   <!-- the connectors deep-dive: closed until clicked -->
@@ -898,55 +869,56 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
   </details>
 </section>
 
-<!-- ===== chrome (capitolo 4) ===== -->
-<section id="chrome" class="sezione" data-num="4">
+<!-- ===== chrome (capitolo 3) ===== -->
+<section id="chrome" class="sezione" data-num="3">
   <header class="testa">
-    <div class="testa-riga"><span class="etichetta">Capitolo 4</span></div>
+    <div class="testa-riga"><span class="etichetta">Capitolo 3</span></div>
     <h2>Claude in Chrome</h2>
   </header>
   <article class="esercizio">
     <header class="es-testa">
-      <span class="es-num" aria-hidden="true"><span class="es-cifra">4</span><svg class="ico"><use href="#i-spunta"/></svg></span>
-      <p class="impariamo"><strong>Obiettivo:</strong> Claude usa un sito senza connettore, nel tuo browser, come faresti tu.</p>
-      <button type="button" class="interruttore" aria-pressed="false" data-tick="chrome"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 4</span></button>
+      <span class="es-num" aria-hidden="true"><span class="es-cifra">3</span><svg class="ico"><use href="#i-spunta"/></svg></span>
+      <p class="impariamo"><strong>Obiettivo:</strong> da Code, Claude usa un sito senza connettore nel tuo Chrome, come faresti tu.</p>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="chrome"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 3</span></button>
     </header>
     <div class="parte">
       <ol>
-        <li>In Chrome apri <a class="fuori" target="_blank" rel="noopener" href="https://www.google.com/travel/flights">Google Voli<svg class="ico"><use href="#i-ne"/></svg></a>. <span class="tag prova">da provare</span></li>
-        <li>Clicca l'icona di Claude in alto a destra: il pannello si apre accanto alla pagina.</li>
-        <li>Incolla il prompt, con il tuo aeroporto al posto di Milano. Se chiede il permesso per il sito, consenti; il banner dei cookie chiudilo tu. Poi guarda: cerca, clicca e legge da solo.</li>
+        <li>Chrome aperto, con l'estensione Claude e l'accesso fatto.</li>
+        <li>Scheda Code, la sessione della cartella <code>agente-viaggi</code>.</li>
+        <li>Incolla il prompt, con il tuo aeroporto al posto di Milano. <span class="tag prova">da provare</span></li>
+        <li>Guarda Chrome: Claude apre una scheda, cerca, clicca e legge da solo. Se chiede il permesso per il sito, consenti.</li>
       </ol>
       <div class="copia" data-prompt="chrome">
         <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
-        <p class="prompt">Su questa pagina cerca un volo da Milano a Barcellona per un weekend di gennaio e dimmi le tre opzioni più economiche, con orari e prezzo. Non prenotare niente: fermati alla pagina dei risultati.</p>
+        <p class="prompt">Usa Claude in Chrome: apri Google Voli, cerca un volo da Milano a Barcellona per un weekend di gennaio e dimmi le tre opzioni più economiche, con orari e prezzo. Non prenotare niente: fermati alla pagina dei risultati.</p>
       </div>
-      <p class="capisci"><strong>Fatto quando:</strong> Claude ha cercato da solo e ti dà tre voli con il prezzo.</p>
+      <p class="capisci"><strong>Fatto quando:</strong> Claude ha cercato da solo in Chrome e ti dà tre voli con il prezzo.</p>
     </div>
     <div class="parte">
-      <p><strong>Connettore o Chrome?</strong> Il connettore è più veloce e lavora anche quando non ci sei: per l'agente userai Kiwi.com. Chrome serve dove il connettore non c'è, e lavora mentre guardi.</p>
+      <p><strong>Connettore o Chrome?</strong> Il connettore è più veloce e lavora anche quando non ci sei: per la skill userai Kiwi.com. Chrome serve dove il connettore non c'è, e lavora mentre guardi.</p>
       <p class="testo">La regola di casa: acquisti e pagamenti non li fa mai, e non crea account. Prima di inserire dati sensibili o concedere permessi, chiede a te.</p>
     </div>
-    <div class="parte">
-      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+    <details class="parte rompe">
+      <summary class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe<svg class="ico rompe-giu" aria-hidden="true"><use href="#i-giu"/></svg></summary>
       <ul>
-        <li>Non vedi l'icona: clicca l'icona del puzzle in alto a destra e fissa Claude.</li>
+        <li>Code non trova Chrome: controlla che l'estensione sia installata, con l'accesso fatto con lo stesso account, poi riapri Chrome.</li>
         <li>Il sito mostra un controllo antirobot (CAPTCHA): Claude si ferma, ed è giusto. Prova un altro sito di voli.</li>
       </ul>
-    </div>
+    </details>
   </article>
 </section>
 
-<!-- ===== profilo (capitolo 5) ===== -->
-<section id="profilo" class="sezione" data-num="5">
+<!-- ===== profilo (capitolo 4) ===== -->
+<section id="profilo" class="sezione" data-num="4">
   <header class="testa">
-    <div class="testa-riga"><span class="etichetta">Capitolo 5</span></div>
-    <h2>Il tuo profilo</h2>
+    <div class="testa-riga"><span class="etichetta">Capitolo 4</span></div>
+    <h2>Contesto</h2>
   </header>
   <article class="esercizio">
     <header class="es-testa">
-      <span class="es-num" aria-hidden="true"><span class="es-cifra">5</span><svg class="ico"><use href="#i-spunta"/></svg></span>
+      <span class="es-num" aria-hidden="true"><span class="es-cifra">4</span><svg class="ico"><use href="#i-spunta"/></svg></span>
       <p class="impariamo"><strong>Obiettivo:</strong> Claude sa che viaggiatore sei, e non te lo chiede più.</p>
-      <button type="button" class="interruttore" aria-pressed="false" data-tick="profilo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 5</span></button>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="profilo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 4</span></button>
     </header>
     <div class="parte">
       <p>Ogni sessione parte vuota: resta solo quello che è scritto. Code legge da solo il file <code>CLAUDE.md</code> della cartella, all'inizio di ogni sessione. Lì scrivi chi sei come viaggiatore.</p>
@@ -977,7 +949,7 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
     </div>
 
     <div class="parte">
-      <p><strong>Dove:</strong> la sessione Code del capitolo 3, cartella <code>agente-viaggi</code>. Rispondi a voce se puoi: Win+H su Windows, Dettatura su Mac.</p>
+      <p><strong>Dove:</strong> la sessione Code del capitolo 2, cartella <code>agente-viaggi</code>. Rispondi a voce se puoi: Win+H su Windows, Dettatura su Mac.</p>
       <div class="copia" data-prompt="profilo">
         <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
         <p class="prompt">Leggi viaggi.md e dimmi in cinque righe che viaggiatore sono. Poi fammi le domande a cui viaggi.md non risponde, una alla volta, al massimo sette: se viaggio da solo o con qualcuno; se porto solo il bagaglio a mano piccolo, il trolley o anche una valigia in stiva; se il posto lo pago o mi va bene quello che capita, e se preferisco finestrino o corridoio; aeroporto e orari che preferisco; quanto voglio spendere; compagnie da evitare; se accetto biglietti separati con compagnie diverse. Alla fine scrivi CLAUDE.md, sotto le 40 righe: chi sono come viaggiatore e le regole per cercarmi voli. Niente documenti, niente dati di pagamento.</p>
@@ -987,23 +959,23 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
     <div class="parte">
       <p><strong>Poi prova:</strong> «Mostrami CLAUDE.md», e correggi una cosa a voce: dilla a Claude, non riscriverla tu.</p>
     </div>
-    <div class="parte">
-      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+    <details class="parte rompe">
+      <summary class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe<svg class="ico rompe-giu" aria-hidden="true"><use href="#i-giu"/></svg></summary>
       <ul>
         <li>Fa tutte le domande insieme: «Una alla volta».</li>
         <li>Scrive troppo: «Più corto: solo quello che serve per cercarmi voli».</li>
       </ul>
-    </div>
+    </details>
   </article>
 </section>
 
-<!-- ===== pausa (capitolo 6): the one timer of the page, started by the viewer ===== -->
-<section id="pausa" class="sezione" data-num="6">
+<!-- ===== pausa (capitolo 5): the one timer of the page, started by the viewer ===== -->
+<section id="pausa" class="sezione" data-num="5">
   <header class="testa">
-    <div class="testa-riga"><span class="etichetta">Capitolo 6</span></div>
+    <div class="testa-riga"><span class="etichetta">Capitolo 5</span></div>
     <h2>Pausa</h2>
   </header>
-  <p class="attacco">Si riparte quando lo dice Dan. Sei indietro? Chiudi il <a href="#profilo">capitolo 5</a>: da qui tutto parte dal tuo profilo.</p>
+  <p class="attacco">Si riparte quando lo dice Dan. Sei indietro? Chiudi il <a href="#profilo">capitolo 4</a>: da qui tutto parte dal tuo profilo.</p>
   <div class="carta pausa-scena">
     <p class="pausa-numero"><span class="rullo" id="pausa-min">5</span><small>min</small></p>
     <div class="filo"><span class="filo-pieno" id="pausa-filo" style="--p:1"></span></div>
@@ -1011,32 +983,41 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
   </div>
 </section>
 
-<!-- ===== voli (capitolo 7) ===== -->
-<section id="voli" class="sezione" data-num="7">
+<!-- ===== skill (capitolo 6) ===== -->
+<section id="skill" class="sezione" data-num="6">
   <header class="testa">
-    <div class="testa-riga"><span class="etichetta">Capitolo 7</span></div>
-    <h2>Cerca voli</h2>
+    <div class="testa-riga"><span class="etichetta">Capitolo 6</span></div>
+    <h2>Skill</h2>
   </header>
   <article class="esercizio">
     <header class="es-testa">
-      <span class="es-num" aria-hidden="true"><span class="es-cifra">7</span><svg class="ico"><use href="#i-spunta"/></svg></span>
-      <p class="impariamo"><strong>Obiettivo:</strong> la stessa domanda, senza e con il tuo profilo. Guarda la differenza.</p>
-      <button type="button" class="interruttore" aria-pressed="false" data-tick="voli"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 7</span></button>
+      <span class="es-num" aria-hidden="true"><span class="es-cifra">6</span><svg class="ico"><use href="#i-spunta"/></svg></span>
+      <p class="impariamo"><strong>Obiettivo:</strong> il tuo modo di cercare voli diventa una skill, e Claude lo riusa da solo.</p>
+      <button type="button" class="interruttore" aria-pressed="false" data-tick="skill"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 6</span></button>
     </header>
     <div class="parte">
-      <ol>
-        <li>Una chat normale, nuova: incolla il prompt. Al posto di Barcellona metti la tua meta.</li>
-        <li>Scheda Code, sessione nuova, cartella <code>agente-viaggi</code>: incolla lo stesso prompt. Quando chiede il permesso per Calendar e Kiwi.com, «Consenti sempre». <span class="tag prova">da provare</span></li>
-        <li>Confronta le due risposte: l'unica differenza è il tuo profilo.</li>
-      </ol>
-      <div class="copia" data-prompt="voli">
-        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
-        <p class="prompt">Trovami il volo più economico per Barcellona in un weekend di gennaio in cui sono libero. Guarda il mio calendario e cerca con Kiwi.com. Dammi le tre opzioni migliori in tabella, con prezzo totale e link.</p>
-      </div>
-      <p class="capisci"><strong>Fatto quando:</strong> in Code non ti chiede quello che il profilo sa già.</p>
+      <dl class="glossario">
+        <div><dt>CLAUDE.md</dt><dd>Chi sei. Claude lo legge sempre.</dd></div>
+        <div><dt>Skill</dt><dd>Come si fa un lavoro. Claude la apre solo quando serve: la riconosce dalla descrizione.</dd></div>
+      </dl>
     </div>
     <div class="parte">
-      <p><strong>Poi prova:</strong> guarda e spunta.</p>
+      <p><strong>Dove:</strong> la sessione Code della cartella <code>agente-viaggi</code>.</p>
+      <div class="copia" data-prompt="skill">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Crea in questa cartella una skill per cercarmi voli, in .claude/skills/cerca-voli/SKILL.md. In cima nome e descrizione: la descrizione dice quando usarla, con parole semplici. Nel testo, i passi: leggi il mio profilo in CLAUDE.md, guarda il calendario, cerca con Kiwi.com con un giorno di margine sulle date, includi nel prezzo il bagaglio del mio profilo, dammi tre opzioni in tabella con prezzo totale e link. Sotto le 40 righe.</p>
+      </div>
+    </div>
+    <div class="parte">
+      <p><strong>Poi prova:</strong> sessione nuova, stessa cartella. Non nominare la skill. Quando chiede il permesso per Calendar e Kiwi.com, «Consenti sempre». <span class="tag prova">da provare</span></p>
+      <div class="copia" data-prompt="skill-prova">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Voli per Lisbona a febbraio?</p>
+      </div>
+      <p class="capisci"><strong>Fatto quando:</strong> Claude usa cerca-voli da solo, e la risposta è la tua tabella.</p>
+    </div>
+    <div class="parte">
+      <p><strong>Guarda e spunta.</strong></p>
       <ul class="spunte spunte-dentro">
         <li><p class="spunta-titolo">Parte dal tuo aeroporto.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="voli-aeroporto" data-gruppo="voli-prova"><span class="traccia"></span><span class="no">Da vedere</span><span class="si">Visto</span></button></li>
         <li><p class="spunta-titolo">Il prezzo include il tuo bagaglio.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="voli-bagaglio" data-gruppo="voli-prova"><span class="traccia"></span><span class="no">Da vedere</span><span class="si">Visto</span></button></li>
@@ -1046,14 +1027,15 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
       <p class="conto-riga conto"><span class="punti" data-punti="voli-prova" aria-hidden="true"><i class="punto"></i><i class="punto"></i><i class="punto"></i><i class="punto"></i></span><span class="rullo" data-conto="voli-prova">0 di 4</span></p>
       <p class="testo spazio">Claude non prenota e non paga: il link apre Kiwi.com, e lì decidi tu.</p>
     </div>
-    <div class="parte">
-      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
+    <details class="parte rompe">
+      <summary class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe<svg class="ico rompe-giu" aria-hidden="true"><use href="#i-giu"/></svg></summary>
       <ul>
-        <li>Non usa Kiwi.com: premi <strong>+</strong> accanto alla casella, poi Connettori, controlla che sia acceso, poi «Cerca con Kiwi.com».</li>
-        <li>Nessun volo: allarga le date o gli aeroporti.</li>
+        <li>Non la trovi: scrivi <code>/</code> nella casella, deve comparire cerca-voli.</li>
+        <li>Non la usa: «Riscrivi la descrizione di cerca-voli in modo che tu la usi da solo», poi riprova in una sessione nuova.</li>
+        <li>Non usa Kiwi.com: premi <strong>+</strong> accanto alla casella, poi Connettori, e controlla che sia acceso.</li>
         <li>Ti chiede quello che il profilo sa: «Leggi CLAUDE.md e riprova».</li>
       </ul>
-    </div>
+    </details>
     <div class="parte bonus">
       <h4 class="parte-nome"><svg class="ico"><use href="#i-bonus"/></svg>Bonus</h4>
       <p>Copia la tabella in una chat nuova e chiedi un artifact: una piccola app dentro Claude, fatta con un prompt.</p>
@@ -1065,86 +1047,10 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
   </article>
 </section>
 
-<!-- ===== skill (capitolo 8) ===== -->
-<section id="skill" class="sezione" data-num="8">
+<!-- ===== chiusura (capitolo 7) ===== -->
+<section id="chiusura" class="sezione" data-num="7">
   <header class="testa">
-    <div class="testa-riga"><span class="etichetta">Capitolo 8</span></div>
-    <h2>La tua skill</h2>
-  </header>
-  <article class="esercizio">
-    <header class="es-testa">
-      <span class="es-num" aria-hidden="true"><span class="es-cifra">8</span><svg class="ico"><use href="#i-spunta"/></svg></span>
-      <p class="impariamo"><strong>Obiettivo:</strong> il tuo modo di cercare voli diventa una skill, e Claude lo riusa da solo.</p>
-      <button type="button" class="interruttore" aria-pressed="false" data-tick="skill"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 8</span></button>
-    </header>
-    <div class="parte">
-      <dl class="glossario">
-        <div><dt>CLAUDE.md</dt><dd>Chi sei. Claude lo legge sempre.</dd></div>
-        <div><dt>Skill</dt><dd>Come si fa un lavoro. Claude la apre solo quando serve: la riconosce dalla descrizione.</dd></div>
-      </dl>
-    </div>
-    <div class="parte">
-      <p><strong>Dove:</strong> la sessione del capitolo 7, dopo la ricerca.</p>
-      <div class="copia" data-prompt="skill">
-        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
-        <p class="prompt">Trasforma il modo in cui abbiamo cercato i voli in una skill di questa cartella, in .claude/skills/cerca-voli/SKILL.md. In cima nome e descrizione: la descrizione dice quando usarla, con parole semplici. Nel testo, i passi: guarda il calendario, cerca con Kiwi.com con un giorno di margine sulle date, includi nel prezzo il bagaglio del mio profilo, dammi tre opzioni in tabella con prezzo totale e link. Sotto le 40 righe.</p>
-      </div>
-    </div>
-    <div class="parte">
-      <p><strong>Poi prova:</strong> sessione nuova, stessa cartella. Non nominare la skill.</p>
-      <div class="copia" data-prompt="skill-prova">
-        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
-        <p class="prompt">Voli per Lisbona a febbraio?</p>
-      </div>
-      <p class="capisci"><strong>Fatto quando:</strong> Claude usa cerca-voli da solo, e la risposta è la tua tabella.</p>
-    </div>
-    <div class="parte">
-      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
-      <ul>
-        <li>Non la trovi: scrivi <code>/</code> nella casella, deve comparire cerca-voli.</li>
-        <li>Non la usa: «Riscrivi la descrizione di cerca-voli in modo che tu la usi da solo», poi riprova in una sessione nuova.</li>
-      </ul>
-    </div>
-  </article>
-</section>
-
-<!-- ===== agente (capitolo 9) ===== -->
-<section id="agente" class="sezione" data-num="9">
-  <header class="testa">
-    <div class="testa-riga"><span class="etichetta">Capitolo 9</span></div>
-    <h2>Il tuo agente</h2>
-  </header>
-  <article class="esercizio">
-    <header class="es-testa">
-      <span class="es-num" aria-hidden="true"><span class="es-cifra">9</span><svg class="ico"><use href="#i-spunta"/></svg></span>
-      <p class="impariamo"><strong>Obiettivo:</strong> l'agente lavora da solo, ogni lunedì, e ti lascia il risultato.</p>
-      <button type="button" class="interruttore" aria-pressed="false" data-tick="agente"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 9</span></button>
-    </header>
-    <div class="parte">
-      <p><strong>Dove:</strong> scheda Code, sessione nuova, cartella <code>agente-viaggi</code>. Cambia meta e prezzo con i tuoi.</p>
-      <div class="copia" data-prompt="agente">
-        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
-        <p class="prompt">Crea un'attività pianificata per questa cartella, ogni lunedì alle 8:00, con questa istruzione: «Usa la skill cerca-voli per i miei prossimi due weekend liberi verso Barcellona. Se trovi un volo sotto i 100 euro, mettilo in cima con il link; se no, scrivi solo che non c'è niente sotto i 100 euro.»</p>
-      </div>
-      <p>Claude ti propone l'attività: controlla giorno, ora e cartella, e conferma. Se non la crea, falla a mano: in Code, barra laterale, <strong>Pianificate</strong> (Scheduled), <strong>Nuova attività</strong> (New task), cartella <code>agente-viaggi</code>, ogni lunedì alle 8:00, e come istruzione la frase tra virgolette. <span class="tag prova">da provare</span></p>
-      <p>Subito dopo premi <strong>Esegui ora</strong> (Run now) e, a ogni richiesta di permesso, scegli «Consenti sempre»: così lunedì non si ferma ad aspettarti.</p>
-      <p>Gira sul tuo computer: solo se è acceso e l'app Claude è aperta.</p>
-      <p class="capisci"><strong>Fatto quando:</strong> la prima prova è andata, e l'attività compare in Pianificate. Lì, ogni lunedì, trovi il risultato.</p>
-    </div>
-    <div class="parte">
-      <h4 class="parte-nome"><svg class="ico"><use href="#i-rompe"/></svg>Se si rompe</h4>
-      <ul>
-        <li>Si ferma ad aspettare: apri l'attività in Pianificate, poi l'ultima esecuzione, e rispondi al permesso con «Consenti sempre».</li>
-        <li>Lunedì non è partita: il computer era spento, in standby o con l'app chiusa. Al risveglio recupera l'ultima esecuzione saltata, entro 7 giorni.</li>
-      </ul>
-    </div>
-  </article>
-</section>
-
-<!-- ===== chiusura (capitolo 10) ===== -->
-<section id="chiusura" class="sezione" data-num="10">
-  <header class="testa">
-    <div class="testa-riga"><span class="etichetta">Capitolo 10</span></div>
+    <div class="testa-riga"><span class="etichetta">Capitolo 7</span></div>
     <h2>Chiusura</h2>
   </header>
 
@@ -1167,9 +1073,9 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
         <p class="tre-sotto">Stesso modello per tutti: quello che sa di te cambia il risultato.</p>
       </li>
       <li>
-        <span class="tre-numero" aria-hidden="true">3<svg class="ico" data-se-fatto="agente" hidden><use href="#i-spunta"/></svg></span>
-        <p class="tre-frase"><span class="mask"><span class="mask-in">Un agente è chi sei, come si fa, le chiavi e un orario.</span></span></p>
-        <p class="tre-sotto">CLAUDE.md, una skill, i connettori e un'attività pianificata.</p>
+        <span class="tre-numero" aria-hidden="true">3<svg class="ico" data-se-fatto="skill" hidden><use href="#i-spunta"/></svg></span>
+        <p class="tre-frase"><span class="mask"><span class="mask-in">Una skill è un metodo che Claude riusa.</span></span></p>
+        <p class="tre-sotto">La scrivi una volta; Claude la apre quando serve.</p>
       </li>
     </ol>
     <div class="filo"><span class="filo-pieno" style="--p:1"></span></div>
@@ -1194,7 +1100,7 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
       <span class="conto"><span class="rullo" data-conto="dopo">0 di 3</span></span>
     </div>
     <ol class="spunte">
-      <li><p class="spunta-titolo"><strong>Una seconda meta:</strong> in una sessione Code di <code>agente-viaggi</code>, «Aggiungi Lisbona all'attività del lunedì, con le stesse regole».</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-meta" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: una seconda meta</span></button></li>
+      <li><p class="spunta-titolo"><strong>Il tuo agente:</strong> in Code, cartella <code>agente-viaggi</code>, «Crea un'attività pianificata ogni lunedì alle 8:00: usa la skill cerca-voli per i miei prossimi due weekend liberi verso Barcellona e metti in cima il volo sotto i 100 euro, se c'è». Gira solo con il computer acceso e l'app aperta. <span class="tag prova">da provare</span></p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-agente" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il tuo agente</span></button></li>
       <li><p class="spunta-titolo"><strong>Una skill per un lavoro tuo:</strong> scegli una cosa che fai ogni settimana, spiegala a Claude e chiedi «Trasformala in una skill».</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-skill" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: una skill tua</span></button></li>
       <li><p class="spunta-titolo"><strong>Tra una settimana</strong> rileggi CLAUDE.md e correggi quello che non è più vero.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-rileggi" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: rileggi CLAUDE.md</span></button></li>
     </ol>
@@ -1225,10 +1131,10 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
   /* ===== Config: the only values to edit in the script ===== */
   const STORAGE_KEY = 'formazione-claude-principianti-v1';
   const PAUSA_MIN = 5;
-  // the six chapters with an exercise card, in order: their ticks are the progress shown in the top bar
-  const ESERCIZI = ['collegati', 'chrome', 'profilo', 'voli', 'skill', 'agente'];
+  // the four chapters with an exercise card, in order: their ticks are the progress shown in the top bar
+  const ESERCIZI = ['collegati', 'chrome', 'profilo', 'skill'];
   // the chapters that prove the three closing lines, in the order of the lines
-  const RIGHE = ['collegati', 'profilo', 'agente'];
+  const RIGHE = ['collegati', 'profilo', 'skill'];
   // the race: progress goes to this endpoint only from these hosts; anywhere else (the artifact, a file) no request at all
   const CORSA_URL = 'https://rkuumbfnngunmxaigbnf.supabase.co/functions/v1/formazione-corsa';
   const CORSA_HOST = ['telaioconsulting.com', 'www.telaioconsulting.com', 'localhost', '127.0.0.1'];
