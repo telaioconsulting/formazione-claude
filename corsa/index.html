@@ -243,19 +243,20 @@ const ENDPOINT = "https://rkuumbfnngunmxaigbnf.supabase.co/functions/v1/formazio
 
 // The guide's chapters that have activities to tick, in order, each written as the guide sends it in "capitolo"
 // (the h2 title of the chapter whose activity was ticked last) and with "fatti", how many activities are done once
-// its activities and all those before it are ticked. The last one is the guide's total: 17, every tickable activity
+// its activities and all those before it are ticked. The last one is the guide's total: 14, every tickable activity
 // outside Dopo. The chapter's post stands at fatti of the guide's total, its name along the stretch that leads to it,
 // so the posts are right even when the page opens in the middle of the course. A chapter the guide sends under a
 // name that is not here still gets a post, where the runners show it. When the guide changes its ticks or its
-// chapter titles, change this list too.
+// chapter titles, change this list too. Since 11 December 2026 the course follows the beginners guide
+// (../principianti/); the full guide (../guida/, total 17) is no longer the one this list follows.
 const CAPITOLI = [
   { nome: "Prima del corso", fatti: 4 },
   { nome: "Collegati", fatti: 5 },
-  { nome: "I miei viaggi, in chat", fatti: 6 },
-  { nome: "Il contesto", fatti: 7 },
-  { nome: "Dall'artifact a un'app tua", fatti: 11 },
-  { nome: "Rendila viva", fatti: 12 },
-  { nome: "Sessione nuova", fatti: 17 }
+  { nome: "Claude in Chrome", fatti: 6 },
+  { nome: "Il tuo profilo", fatti: 7 },
+  { nome: "Cerca voli", fatti: 12 },
+  { nome: "La tua skill", fatti: 13 },
+  { nome: "Il tuo agente", fatti: 14 }
 ];
 
 (function () {
