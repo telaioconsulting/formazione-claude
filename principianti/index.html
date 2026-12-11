@@ -579,7 +579,8 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
       <button type="submit" class="btn stretto">Conferma</button>
     </form>
     <p class="chi-errore" id="chi-errore" hidden>Scrivi un nome da 1 a 40 caratteri.</p>
-    <p class="chi-nota" id="chi-dentro" hidden>Sei nella corsa: Dan la mostra sullo schermo. <a class="fuori" target="_blank" rel="noopener" href="../corsa/">Guarda la corsa<svg class="ico"><use href="#i-ne"/></svg></a></p>
+    <p class="chi-nota" id="chi-dentro" hidden>Sei nella corsa: Dan la mostra sullo schermo.</p>
+    <p class="chi-nota"><a class="fuori" target="_blank" rel="noopener" href="../corsa/">Guarda la corsa<svg class="ico"><use href="#i-ne"/></svg></a></p>
     <p class="chi-nota" id="chi-anteprima" hidden>Anteprima: la corsa vera funziona sulla pagina del corso.</p>
   </div>
 
@@ -599,16 +600,6 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
     <figcaption><span class="rullo" id="didascalia">7 capitoli</span></figcaption>
   </figure>
 
-  <div class="riquadro leggere">
-    <h2 class="riquadro-titolo">Come leggere questa pagina</h2>
-    <ul>
-      <li>Ogni esercizio ha un obiettivo, pochi passi e un prompt da copiare intero. Quando hai finito, premi <strong>Fatto</strong>.</li>
-      <li><span class="tag prova">da provare</span> Dan lo prova prima del corso: se non funziona, non sei tu.</li>
-      <li><span class="tag">dal vivo</span> lo fa Dan, tu guardi. <span class="tag">esempio</span> risposte inventate.</li>
-      <li>Stato all'11 dicembre 2026. Se la tua app mostra altri nomi, vale la tua app.</li>
-    </ul>
-    <p class="nota-memoria" hidden>Su questo dispositivo le spunte non si salvano.</p>
-  </div>
 </section>
 
 <!-- ===== prima ===== -->
@@ -885,7 +876,7 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
       <ol>
         <li>Chrome aperto, con l'estensione Claude e l'accesso fatto.</li>
         <li>Scheda Code, la sessione della cartella <code>agente-viaggi</code>.</li>
-        <li>Incolla il prompt, con il tuo aeroporto al posto di Milano. <span class="tag prova">da provare</span></li>
+        <li>Incolla il prompt, con il tuo aeroporto al posto di Milano.</li>
         <li>Guarda Chrome: Claude apre una scheda, cerca, clicca e legge da solo. Se chiede il permesso per il sito, consenti.</li>
       </ol>
       <div class="copia" data-prompt="chrome">
@@ -1009,7 +1000,7 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
       </div>
     </div>
     <div class="parte">
-      <p><strong>Poi prova:</strong> sessione nuova, stessa cartella. Non nominare la skill. Quando chiede il permesso per Calendar e Kiwi.com, «Consenti sempre». <span class="tag prova">da provare</span></p>
+      <p><strong>Poi prova:</strong> sessione nuova, stessa cartella. Non nominare la skill. Quando chiede il permesso per Calendar e Kiwi.com, «Consenti sempre».</p>
       <div class="copia" data-prompt="skill-prova">
         <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
         <p class="prompt">Voli per Lisbona a febbraio?</p>
@@ -1100,7 +1091,7 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
       <span class="conto"><span class="rullo" data-conto="dopo">0 di 3</span></span>
     </div>
     <ol class="spunte">
-      <li><p class="spunta-titolo"><strong>Il tuo agente:</strong> in Code, cartella <code>agente-viaggi</code>, «Crea un'attività pianificata ogni lunedì alle 8:00: usa la skill cerca-voli per i miei prossimi due weekend liberi verso Barcellona e metti in cima il volo sotto i 100 euro, se c'è». Gira solo con il computer acceso e l'app aperta. <span class="tag prova">da provare</span></p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-agente" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il tuo agente</span></button></li>
+      <li><p class="spunta-titolo"><strong>Il tuo agente:</strong> in Code, cartella <code>agente-viaggi</code>, «Crea un'attività pianificata ogni lunedì alle 8:00: usa la skill cerca-voli per i miei prossimi due weekend liberi verso Barcellona e metti in cima il volo sotto i 100 euro, se c'è». Gira solo con il computer acceso e l'app aperta.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-agente" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il tuo agente</span></button></li>
       <li><p class="spunta-titolo"><strong>Una skill per un lavoro tuo:</strong> scegli una cosa che fai ogni settimana, spiegala a Claude e chiedi «Trasformala in una skill».</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-skill" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: una skill tua</span></button></li>
       <li><p class="spunta-titolo"><strong>Tra una settimana</strong> rileggi CLAUDE.md e correggi quello che non è più vero.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-rileggi" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: rileggi CLAUDE.md</span></button></li>
     </ol>
