@@ -498,6 +498,7 @@ select.campo { -webkit-appearance: none; appearance: none; padding-right: 40px; 
   <symbol id="i-freccia" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="i-manuale" viewBox="0 0 24 24"><path d="M12 6.5C10.4 5.3 8 4.8 4 5v13c4-.2 6.4.3 8 1.5 1.6-1.2 4-1.7 8-1.5V5c-4-.2-6.4.3-8 1.5zM12 6.5v13"/></symbol>
   <symbol id="i-chiave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.9 12.1L19 4M15.5 7.5l2.5 2.5M13.5 9.5l2 2"/></symbol>
+  <symbol id="i-orologio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"/></symbol>
 </svg>
 
@@ -737,7 +738,7 @@ Se ti serve un mio clic o la password del computer, fermati e dimmi esattamente 
       <p class="prompt">Leggi le risposte del sondaggio da Supabase e dimmi in cinque righe che gruppo siamo oggi: quanti per livello e cosa vogliono costruire. Niente nomi.</p>
     </div>
   </div>
-  <p class="attacco spazio">Il sondaggio è il tipo di app che costruisci oggi: una pagina, un database, un link. E i vostri tre obiettivi ci sono tutti: un sito pubblicato (<a href="#app">capitolo 7</a>), un'app tipo Todoist (<a href="#viva">capitolo 8</a>), e il primo pezzo di un agente, Claude che legge la tua posta e lavora da solo a orari fissi (<a href="#collegati">capitolo 3</a>, e i <a href="#dopo">compiti</a>).</p>
+  <p class="attacco spazio">Il sondaggio è il tipo di app che costruisci oggi: una pagina, un database, un link. E i vostri tre obiettivi ci sono tutti: un sito pubblicato (<a href="#app">capitolo 7</a>), un'app tipo Todoist (<a href="#viva">capitolo 8</a>), e il tuo primo agente, Claude che legge la tua posta e lavora da solo ogni mattina (<a href="#collegati">capitolo 3</a>, e i <a href="#dopo">compiti</a>).</p>
 </section>
 
 <!-- ===== mappa (capitolo 2): four pieces, one at a time. Without the script every panel shows, in order ===== -->
@@ -893,7 +894,7 @@ Se ti serve un mio clic o la password del computer, fermati e dimmi esattamente 
   <article class="esercizio">
     <header class="es-testa">
       <span class="es-num" aria-hidden="true"><span class="es-cifra">3</span><svg class="ico"><use href="#i-spunta"/></svg></span>
-      <p class="impariamo"><strong>Cosa impariamo:</strong> un connettore si collega una volta, sul tuo account, e da lì Claude può leggere posta e calendario in ogni chat, e anche in Code.</p>
+      <p class="impariamo"><strong>Cosa impariamo:</strong> un connettore si collega una volta, sul tuo account, e da lì Claude può leggere posta e calendario in ogni chat, e anche in Code. Poi lo fai lavorare da solo, ogni mattina: il tuo primo agente.</p>
       <button type="button" class="interruttore" aria-pressed="false" data-tick="collegati"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: capitolo 3</span></button>
     </header>
     <div class="parte">
@@ -914,6 +915,16 @@ Se ti serve un mio clic o la password del computer, fermati e dimmi esattamente 
       <p class="capisci"><strong>Fatto quando:</strong> hai una lista corta, con mittenti e appuntamenti veri.</p>
     </div>
     <div class="parte">
+      <h4 class="parte-nome"><svg class="ico"><use href="#i-orologio"/></svg>Il tuo agente</h4>
+      <p>Un agente è Claude che lavora da solo: parte a un orario fisso, usa i tuoi connettori e ti lascia il risultato. Il riepilogo che hai appena avuto diventa il tuo primo agente con una riga in più. Copiala nella stessa chat, controlla la proposta di Claude e premi <strong>Pianifica</strong>. Gira nel cloud, anche a computer spento (da Pro in su).</p>
+      <div class="copia" data-prompt="collegati-ogni-giorno">
+        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
+        <p class="prompt">Fammi questo riepilogo ogni giorno feriale alle 8:00.</p>
+      </div>
+      <p>Perché giri da solo, nelle pagine dei connettori Gmail e Google Calendar metti gli strumenti di lettura su «Consenti sempre». Se Pianifica non compare, la tua app ha ancora Chat e Cowork separati: apri <strong>Pianificate</strong> nella barra laterale (nel nuovo aspetto: Esplora, poi Pianificato), premi <strong>Nuova attività</strong>, incolla il prompt della posta qui sopra e scegli ogni giorno feriale alle 8:00.</p>
+      <p class="capisci"><strong>Fatto quando:</strong> lo vedi in <strong>Pianificate</strong>, ogni giorno feriale alle 8:00. Domattina trovi lì com'è andata.</p>
+    </div>
+    <div class="parte">
       <p><strong>Poi prova:</strong> «Elenca i miei progetti Supabase.» Deve comparire <code>viaggi</code>, attivo. Se è in pausa: «Riattivalo.» Ci mette qualche minuto: intanto vai avanti.</p>
     </div>
     <div class="parte">
@@ -923,14 +934,6 @@ Se ti serve un mio clic o la password del computer, fermati e dimmi esattamente 
         <li>Account Google di lavoro: l'amministratore può bloccare i connettori. Usa quello personale.</li>
         <li>Troppo rumore: aggiungi «escludi il marketing e le mail automatiche».</li>
       </ul>
-    </div>
-    <div class="parte bonus">
-      <h4 class="parte-nome"><svg class="ico"><use href="#i-bonus"/></svg>Bonus</h4>
-      <p>Le attività pianificate (da Pro in su) girano nel cloud, anche a computer spento. Scrivi la riga qui sotto, controlla la proposta di Claude e premi <strong>Pianifica</strong>. Se Pianifica non compare, la tua app ha ancora Chat e Cowork separati: apri <strong>Pianificate</strong> nella barra laterale (nel nuovo aspetto: Esplora, poi Pianificato), premi <strong>Nuova attività</strong>, incolla il prompt di questo capitolo e scegli ogni giorno feriale alle 8:00. Perché giri da sola, nelle pagine dei connettori Gmail e Google Calendar metti gli strumenti di lettura su «Consenti sempre».</p>
-      <div class="copia" data-prompt="collegati-ogni-giorno">
-        <div class="copia-testa"><span class="copia-segno" hidden><svg class="ico"><use href="#i-spunta"/></svg>copiato</span><button type="button" class="btn quiet stretto copia-btn"><svg class="ico"><use href="#i-copia"/></svg><span class="rullo">Copia</span></button></div>
-        <p class="prompt">Fallo ogni giorno feriale alle 8:00.</p>
-      </div>
     </div>
   </article>
 </section>
@@ -1330,7 +1333,7 @@ Chiudi dicendomi in tre righe cosa hai capito della mia app.</p>
     </div>
     <ol class="spunte">
       <li><p class="spunta-titolo"><strong>Un login:</strong> solo tu sposti i viaggi. In Code: «Aggiungi un login con Supabase: solo io sposto i viaggi, chi ha il link guarda.» <span class="tag prova">da provare</span></p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-login" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il login</span></button></li>
-      <li><p class="spunta-titolo"><strong>Il tuo primo agente.</strong> In chat: «Ogni lunedì alle 8:00 guarda la mia posta, trova le prenotazioni nuove e dimmi quali viaggi aggiungere.» Conferma con Pianifica (se non c'è, creala da Pianificate). Gira nel cloud, anche a computer spento.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-agente" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il primo agente</span></button></li>
+      <li><p class="spunta-titolo"><strong>Il tuo secondo agente.</strong> In chat: «Ogni lunedì alle 8:00 guarda la mia posta, trova le prenotazioni nuove e dimmi quali viaggi aggiungere.» Conferma con Pianifica (se non c'è, creala da Pianificate). Gira nel cloud, anche a computer spento.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-agente" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: il secondo agente</span></button></li>
       <li><p class="spunta-titolo"><strong>Una seconda app con lo stesso metodo:</strong> intervista, brief, tabella, link.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-seconda" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: una seconda app</span></button></li>
       <li><p class="spunta-titolo"><strong>Tra una settimana</strong> rileggi CLAUDE.md e accorcialo.</p><button type="button" class="interruttore" aria-pressed="false" data-tick="dopo-accorcia" data-gruppo="dopo"><span class="traccia"></span><span class="no">Da fare</span><span class="si">Fatto</span><span class="sr">: rileggi CLAUDE.md</span></button></li>
     </ol>
